@@ -344,6 +344,18 @@ def get_all_document_types() -> tuple[str, ...]:
     return DOCUMENT_TYPES
 
 
+SLA_BREACH_SEVERITIES = (
+    "warning",
+    "breached",
+    "critical",
+)
+
+
+def is_valid_sla_breach_severity(sev: str | None) -> bool:
+    """Return True if SLA breach severity matches defined escalation levels."""
+    return sev in SLA_BREACH_SEVERITIES
+
+
 
 
 
