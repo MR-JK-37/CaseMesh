@@ -43,6 +43,7 @@ from rules.overlap import (
     get_latest_case_receipt_time,
     get_resolution_score_range,
     get_unique_bureau_ids,
+    has_any_high_confidence_match,
     is_high_confidence_match,
     get_highest_scoring_candidate,
     get_known_abbreviations,
@@ -961,3 +962,11 @@ def test_get_candidate_districts():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district="  ")
     assert get_candidate_districts([c1, c2, c3, c1]) == ("Bengaluru", "Pune")
     assert get_candidate_districts([]) == ()
+
+
+def test_has_any_high_confidence_match():
+    m1 = ResolutionMatch("i1", 75.0, "name")
+    m2 = ResolutionMatch("i2", 92.0, "permanent_id")
+    assert has_any_high_confidence_match([m1, m2]) is True
+    assert has_any_high_confidence_match([m1]) is False
+    assert has_any_high_confidence_match([]) is False
