@@ -9,6 +9,7 @@ from rules.overlap import (
     calculate_token_jaccard,
     count_cases_by_matter_type,
     count_cases_with_description,
+    count_distinct_bureaus,
     count_candidates_with_permanent_id,
     count_shared_references,
     count_total_external_refs,
@@ -924,3 +925,12 @@ def test_is_high_confidence_match():
     assert is_high_confidence_match(m_high) is True
     assert is_high_confidence_match(m_low) is False
     assert is_high_confidence_match(None) is False
+
+
+def test_count_distinct_bureaus():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert count_distinct_bureaus([c1, c2, c3, c1]) == 2
+    assert count_distinct_bureaus([]) == 0
