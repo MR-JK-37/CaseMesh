@@ -879,3 +879,11 @@ def has_any_high_confidence_match(
 ) -> bool:
     """Return True if at least one match meets or exceeds the confidence threshold."""
     return any(m.score >= threshold for m in matches)
+
+
+def count_matches_above_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> int:
+    """Count resolution matches meeting or exceeding min_score."""
+    return sum(1 for m in matches if m.score >= min_score)
