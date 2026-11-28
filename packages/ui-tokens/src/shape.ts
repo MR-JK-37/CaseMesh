@@ -144,3 +144,9 @@ export function getBadgeHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidBadgeSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getButtonHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 32;
+  if (size === "lg") return 48;
+  return 40;
+}
