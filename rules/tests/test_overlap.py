@@ -10,6 +10,7 @@ from rules.overlap import (
     count_cases_by_matter_type,
     count_cases_with_description,
     count_distinct_bureaus,
+    count_matches_above_score,
     count_candidates_with_permanent_id,
     count_shared_references,
     count_total_external_refs,
@@ -970,3 +971,11 @@ def test_has_any_high_confidence_match():
     assert has_any_high_confidence_match([m1, m2]) is True
     assert has_any_high_confidence_match([m1]) is False
     assert has_any_high_confidence_match([]) is False
+
+
+def test_count_matches_above_score():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 85.0, "name")
+    m3 = ResolutionMatch("i3", 95.0, "permanent_id")
+    assert count_matches_above_score([m1, m2, m3], 85.0) == 2
+    assert count_matches_above_score([], 50.0) == 0
