@@ -500,3 +500,8 @@ def can_confirm_overlaps(role: str) -> bool:
 def can_dismiss_overlaps(role: str) -> bool:
     """Return True if role has authority to dismiss false-positive overlaps."""
     return can(role, "overlap:dismiss")
+
+
+def can_list_bureaus(role: str) -> bool:
+    """Return True if role has authority to list AICTE bureaus."""
+    return can(role, "bureau:list")
