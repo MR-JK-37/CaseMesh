@@ -18,6 +18,7 @@ from rules.overlap import (
     filter_candidates_by_permanent_id,
     filter_candidates_by_district,
     filter_candidates_by_state,
+    filter_candidates_with_permanent_id,
     filter_cases_by_bureau,
     filter_cases_by_date_range,
     filter_cases_by_matter_type,
@@ -934,3 +935,11 @@ def test_count_distinct_bureaus():
     c3 = CaseFacts(case_id="c3", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
     assert count_distinct_bureaus([c1, c2, c3, c1]) == 2
     assert count_distinct_bureaus([]) == 0
+
+
+def test_filter_candidates_with_permanent_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-100")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
+    c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id="  ")
+    assert filter_candidates_with_permanent_id([c1, c2, c3]) == [c1]
+    assert filter_candidates_with_permanent_id([]) == []
