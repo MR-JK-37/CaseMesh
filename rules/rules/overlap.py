@@ -857,3 +857,10 @@ def filter_candidates_with_permanent_id(
 ) -> list[InstitutionCandidate]:
     """Filter institution candidates to those carrying a non-empty permanent ID."""
     return [c for c in candidates if c.permanent_id is not None and bool(c.permanent_id.strip())]
+
+
+def get_candidate_states(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> tuple[str, ...]:
+    """Return sorted unique non-empty state names from institution candidates."""
+    return tuple(sorted({c.state.strip() for c in candidates if c.state and c.state.strip()}))
