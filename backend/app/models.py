@@ -361,6 +361,18 @@ def get_all_sla_breach_severities() -> tuple[str, ...]:
     return SLA_BREACH_SEVERITIES
 
 
+EXPORT_SCOPES = (
+    "filtered",
+    "all_bureau",
+    "selected",
+)
+
+
+def is_valid_export_scope(scope: str | None) -> bool:
+    """Return True if export scope matches supported export boundaries."""
+    return scope in EXPORT_SCOPES
+
+
 
 
 
