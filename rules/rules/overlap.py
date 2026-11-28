@@ -850,3 +850,10 @@ def count_distinct_bureaus(
 ) -> int:
     """Count unique non-empty bureau IDs represented in cases."""
     return len({c.bureau_id for c in cases if c.bureau_id})
+
+
+def filter_candidates_with_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates to those carrying a non-empty permanent ID."""
+    return [c for c in candidates if c.permanent_id is not None and bool(c.permanent_id.strip())]
