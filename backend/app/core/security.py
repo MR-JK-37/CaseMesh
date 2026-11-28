@@ -384,3 +384,10 @@ def is_valid_year_format(year: str) -> bool:
     import re
 
     return bool(re.match(r"^(19|20)\d{2}$", year.strip()))
+
+
+def is_valid_gstin_format(gstin: str) -> bool:
+    """Validate whether string conforms to standard 15-character Indian GSTIN format."""
+    import re
+
+    return bool(re.match(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$", gstin.strip().upper()))
