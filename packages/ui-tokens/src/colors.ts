@@ -112,7 +112,10 @@ export function getSurfaceColor(
   return surface[theme][key];
 }
 
-
-
-
-
+export function getBrandToneColor(
+  tone: BrandToneKey,
+  theme: "light" | "dark" = "light"
+): string {
+  const val = brand[tone];
+  return typeof val === "string" ? val : val[theme];
+}
