@@ -398,3 +398,11 @@ def is_valid_pan_format(pan: str) -> bool:
     import re
 
     return bool(re.match(r"^[A-Z]{5}[0-9]{4}[A-Z]$", pan.strip().upper()))
+
+
+def mask_pan_number(pan: str) -> str:
+    """Mask PAN number leaving only first 2 and last 2 characters visible."""
+    cleaned = pan.strip().upper()
+    if len(cleaned) != 10:
+        return "****"
+    return f"{cleaned[:2]}******{cleaned[-2:]}"
