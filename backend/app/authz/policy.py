@@ -495,3 +495,8 @@ def can_read_case_events(role: str) -> bool:
 def can_confirm_overlaps(role: str) -> bool:
     """Return True if role has authority to confirm detected case overlaps."""
     return can(role, "overlap:confirm")
+
+
+def can_dismiss_overlaps(role: str) -> bool:
+    """Return True if role has authority to dismiss false-positive overlaps."""
+    return can(role, "overlap:dismiss")
