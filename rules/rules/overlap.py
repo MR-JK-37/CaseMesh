@@ -843,3 +843,10 @@ def is_high_confidence_match(
 ) -> bool:
     """Return True if match exists and meets or exceeds the confidence threshold."""
     return match is not None and match.score >= threshold
+
+
+def count_distinct_bureaus(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count unique non-empty bureau IDs represented in cases."""
+    return len({c.bureau_id for c in cases if c.bureau_id})
