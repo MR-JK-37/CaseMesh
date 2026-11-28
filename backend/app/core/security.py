@@ -391,3 +391,10 @@ def is_valid_gstin_format(gstin: str) -> bool:
     import re
 
     return bool(re.match(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$", gstin.strip().upper()))
+
+
+def is_valid_pan_format(pan: str) -> bool:
+    """Validate whether string conforms to standard 10-character Indian PAN format."""
+    import re
+
+    return bool(re.match(r"^[A-Z]{5}[0-9]{4}[A-Z]$", pan.strip().upper()))
