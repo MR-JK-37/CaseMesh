@@ -887,3 +887,12 @@ def count_matches_above_score(
 ) -> int:
     """Count resolution matches meeting or exceeding min_score."""
     return sum(1 for m in matches if m.score >= min_score)
+
+
+def filter_cases_by_case_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    case_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[CaseFacts]:
+    """Filter cases to those whose case_id is in the provided collection."""
+    id_set = set(case_ids)
+    return [c for c in cases if c.case_id in id_set]
