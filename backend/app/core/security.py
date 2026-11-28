@@ -406,3 +406,8 @@ def mask_pan_number(pan: str) -> str:
     if len(cleaned) != 10:
         return "****"
     return f"{cleaned[:2]}******{cleaned[-2:]}"
+
+
+def normalize_email(email: str) -> str:
+    """Normalize email address by trimming surrounding whitespace and lowercasing."""
+    return email.strip().lower()
