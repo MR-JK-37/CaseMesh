@@ -490,3 +490,8 @@ def can_read_institutions(role: str) -> bool:
 def can_read_case_events(role: str) -> bool:
     """Return True if role has authority to read case timeline events."""
     return can(role, "case:read_events")
+
+
+def can_confirm_overlaps(role: str) -> bool:
+    """Return True if role has authority to confirm detected case overlaps."""
+    return can(role, "overlap:confirm")
