@@ -33,6 +33,7 @@ from rules.overlap import (
     get_candidate_ids,
     get_candidate_institution_names,
     get_candidate_permanent_ids,
+    get_candidate_states,
     get_case_age_days,
     get_compatible_categories,
     get_default_weights,
@@ -943,3 +944,11 @@ def test_filter_candidates_with_permanent_id():
     c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id="  ")
     assert filter_candidates_with_permanent_id([c1, c2, c3]) == [c1]
     assert filter_candidates_with_permanent_id([]) == []
+
+
+def test_get_candidate_states():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state="Delhi")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", state=None)
+    assert get_candidate_states([c1, c2, c3, c1]) == ("Delhi", "Karnataka")
+    assert get_candidate_states([]) == ()
