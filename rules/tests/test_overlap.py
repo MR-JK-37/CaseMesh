@@ -47,6 +47,7 @@ from rules.overlap import (
     get_unique_bureau_ids,
     has_any_high_confidence_match,
     is_high_confidence_match,
+    sort_matches_by_score_desc,
     get_highest_scoring_candidate,
     get_known_abbreviations,
     get_matter_type,
@@ -988,3 +989,11 @@ def test_filter_cases_by_case_ids():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_by_case_ids([c1, c2], ["c2"]) == [c2]
     assert filter_cases_by_case_ids([c1, c2], set()) == []
+
+
+def test_sort_matches_by_score_desc():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    m3 = ResolutionMatch("i3", 82.0, "name")
+    assert sort_matches_by_score_desc([m1, m2, m3]) == [m2, m3, m1]
+    assert sort_matches_by_score_desc([]) == []
