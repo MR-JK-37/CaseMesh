@@ -896,3 +896,10 @@ def filter_cases_by_case_ids(
     """Filter cases to those whose case_id is in the provided collection."""
     id_set = set(case_ids)
     return [c for c in cases if c.case_id in id_set]
+
+
+def sort_matches_by_score_desc(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> list[ResolutionMatch]:
+    """Return resolution matches sorted by descending confidence score."""
+    return sorted(matches, key=lambda m: m.score, reverse=True)
