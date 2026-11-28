@@ -871,3 +871,11 @@ def get_candidate_districts(
 ) -> tuple[str, ...]:
     """Return sorted unique non-empty district names from institution candidates."""
     return tuple(sorted({c.district.strip() for c in candidates if c.district and c.district.strip()}))
+
+
+def has_any_high_confidence_match(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    threshold: float = 90.0,
+) -> bool:
+    """Return True if at least one match meets or exceeds the confidence threshold."""
+    return any(m.score >= threshold for m in matches)
