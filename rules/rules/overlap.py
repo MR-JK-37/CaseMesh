@@ -864,3 +864,10 @@ def get_candidate_states(
 ) -> tuple[str, ...]:
     """Return sorted unique non-empty state names from institution candidates."""
     return tuple(sorted({c.state.strip() for c in candidates if c.state and c.state.strip()}))
+
+
+def get_candidate_districts(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> tuple[str, ...]:
+    """Return sorted unique non-empty district names from institution candidates."""
+    return tuple(sorted({c.district.strip() for c in candidates if c.district and c.district.strip()}))
