@@ -373,6 +373,11 @@ def is_valid_export_scope(scope: str | None) -> bool:
     return scope in EXPORT_SCOPES
 
 
+def get_all_export_scopes() -> tuple[str, ...]:
+    """Return all supported report export scopes."""
+    return EXPORT_SCOPES
+
+
 
 
 
