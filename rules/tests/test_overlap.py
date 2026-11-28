@@ -30,6 +30,7 @@ from rules.overlap import (
     get_average_resolution_score,
     get_candidate_by_id,
     get_candidate_by_permanent_id,
+    get_candidate_districts,
     get_candidate_ids,
     get_candidate_institution_names,
     get_candidate_permanent_ids,
@@ -952,3 +953,11 @@ def test_get_candidate_states():
     c3 = InstitutionCandidate(institution_id="i3", name="C", state=None)
     assert get_candidate_states([c1, c2, c3, c1]) == ("Delhi", "Karnataka")
     assert get_candidate_states([]) == ()
+
+
+def test_get_candidate_districts():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district="Bengaluru")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", district="  ")
+    assert get_candidate_districts([c1, c2, c3, c1]) == ("Bengaluru", "Pune")
+    assert get_candidate_districts([]) == ()
