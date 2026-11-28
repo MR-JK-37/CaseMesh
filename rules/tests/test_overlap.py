@@ -21,6 +21,7 @@ from rules.overlap import (
     filter_candidates_by_state,
     filter_candidates_with_permanent_id,
     filter_cases_by_bureau,
+    filter_cases_by_case_ids,
     filter_cases_by_date_range,
     filter_cases_by_matter_type,
     filter_cases_with_external_refs,
@@ -979,3 +980,11 @@ def test_count_matches_above_score():
     m3 = ResolutionMatch("i3", 95.0, "permanent_id")
     assert count_matches_above_score([m1, m2, m3], 85.0) == 2
     assert count_matches_above_score([], 50.0) == 0
+
+
+def test_filter_cases_by_case_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_case_ids([c1, c2], ["c2"]) == [c2]
+    assert filter_cases_by_case_ids([c1, c2], set()) == []
