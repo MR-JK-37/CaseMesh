@@ -356,6 +356,11 @@ def is_valid_sla_breach_severity(sev: str | None) -> bool:
     return sev in SLA_BREACH_SEVERITIES
 
 
+def get_all_sla_breach_severities() -> tuple[str, ...]:
+    """Return all defined SLA breach severity tiers."""
+    return SLA_BREACH_SEVERITIES
+
+
 
 
 
