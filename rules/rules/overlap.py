@@ -910,3 +910,10 @@ def get_distinct_matter_types_count(
 ) -> int:
     """Count distinct normalized non-empty matter types across cases."""
     return len({c.matter_type.strip().lower() for c in cases if c.matter_type and c.matter_type.strip()})
+
+
+def filter_candidates_without_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates missing a non-empty permanent ID."""
+    return [c for c in candidates if c.permanent_id is None or not c.permanent_id.strip()]
