@@ -181,3 +181,7 @@ export function getModalMaxWidth(size: "sm" | "md" | "lg" | "xl" = "md"): number
   if (size === "xl") return 960;
   return 560;
 }
+
+export function isValidModalSizeKey(size: string): size is "sm" | "md" | "lg" | "xl" {
+  return size === "sm" || size === "md" || size === "lg" || size === "xl";
+}
