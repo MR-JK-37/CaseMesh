@@ -515,3 +515,8 @@ def can_list_users(role: str) -> bool:
 def can_read_users(role: str) -> bool:
     """Return True if role has authority to read user profile details."""
     return can(role, "user:read")
+
+
+def can_list_regions(role: str) -> bool:
+    """Return True if role has authority to list AICTE regional offices."""
+    return can(role, "region:list")
