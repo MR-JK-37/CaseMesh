@@ -917,3 +917,14 @@ def filter_candidates_without_permanent_id(
 ) -> list[InstitutionCandidate]:
     """Filter institution candidates missing a non-empty permanent ID."""
     return [c for c in candidates if c.permanent_id is None or not c.permanent_id.strip()]
+
+
+def count_candidates_by_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    state: str,
+) -> int:
+    """Count institution candidates located in the specified state (case-insensitive)."""
+    target = state.strip().lower()
+    if not target:
+        return 0
+    return sum(1 for c in candidates if c.state and c.state.strip().lower() == target)
