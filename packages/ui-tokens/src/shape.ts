@@ -164,3 +164,9 @@ export function getInputHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidInputSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getChipHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 24;
+  if (size === "lg") return 32;
+  return 28;
+}
