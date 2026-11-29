@@ -170,3 +170,7 @@ export function getChipHeight(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 32;
   return 28;
 }
+
+export function isValidChipSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
