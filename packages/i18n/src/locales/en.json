@@ -33,6 +33,7 @@
   "common.selectAll": "Select all",
   "common.deselectAll": "Deselect all",
   "common.expandAll": "Expand all",
+  "common.collapseAll": "Collapse all",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
