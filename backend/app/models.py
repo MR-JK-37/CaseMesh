@@ -390,6 +390,11 @@ def is_valid_retention_policy(policy: str | None) -> bool:
     return policy in RETENTION_POLICIES
 
 
+def get_all_retention_policies() -> tuple[str, ...]:
+    """Return all supported archival retention policies."""
+    return RETENTION_POLICIES
+
+
 
 
 
