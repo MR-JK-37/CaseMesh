@@ -20,6 +20,7 @@ from rules.overlap import (
     filter_candidates_by_district,
     filter_candidates_by_state,
     filter_candidates_with_permanent_id,
+    filter_candidates_without_permanent_id,
     filter_cases_by_bureau,
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
@@ -1007,3 +1008,11 @@ def test_get_distinct_matter_types_count():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="Fee Refund", external_refs=(), description=None, received_at=now)
     assert get_distinct_matter_types_count([c1, c2, c3]) == 2
     assert get_distinct_matter_types_count([]) == 0
+
+
+def test_filter_candidates_without_permanent_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-100")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
+    c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id="  ")
+    assert filter_candidates_without_permanent_id([c1, c2, c3]) == [c2, c3]
+    assert filter_candidates_without_permanent_id([]) == []
