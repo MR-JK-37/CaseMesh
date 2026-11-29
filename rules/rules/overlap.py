@@ -939,3 +939,10 @@ def count_candidates_by_district(
     if not target:
         return 0
     return sum(1 for c in candidates if c.district and c.district.strip().lower() == target)
+
+
+def get_lowest_scoring_match(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> ResolutionMatch | None:
+    """Return the resolution match with the lowest score, or None if empty."""
+    return min(matches, key=lambda m: m.score, default=None)
