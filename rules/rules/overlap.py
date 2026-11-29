@@ -928,3 +928,14 @@ def count_candidates_by_state(
     if not target:
         return 0
     return sum(1 for c in candidates if c.state and c.state.strip().lower() == target)
+
+
+def count_candidates_by_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    district: str,
+) -> int:
+    """Count institution candidates located in the specified district (case-insensitive)."""
+    target = district.strip().lower()
+    if not target:
+        return 0
+    return sum(1 for c in candidates if c.district and c.district.strip().lower() == target)
