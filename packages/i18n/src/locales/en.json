@@ -34,6 +34,7 @@
   "common.deselectAll": "Deselect all",
   "common.expandAll": "Expand all",
   "common.collapseAll": "Collapse all",
+  "common.sortBy": "Sort by",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
