@@ -408,6 +408,11 @@ def is_valid_integration_mode(mode: str | None) -> bool:
     return mode in INTEGRATION_MODES
 
 
+def get_all_integration_modes() -> tuple[str, ...]:
+    """Return all supported external integration ingestion modes."""
+    return INTEGRATION_MODES
+
+
 
 
 
