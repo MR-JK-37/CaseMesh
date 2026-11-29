@@ -40,6 +40,7 @@ from rules.overlap import (
     get_case_age_days,
     get_compatible_categories,
     get_default_weights,
+    get_distinct_matter_types_count,
     get_earliest_case_receipt_time,
     get_external_references_count,
     get_latest_case_receipt_time,
@@ -997,3 +998,12 @@ def test_sort_matches_by_score_desc():
     m3 = ResolutionMatch("i3", 82.0, "name")
     assert sort_matches_by_score_desc([m1, m2, m3]) == [m2, m3, m1]
     assert sort_matches_by_score_desc([]) == []
+
+
+def test_get_distinct_matter_types_count():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="Admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type=" admission ", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="Fee Refund", external_refs=(), description=None, received_at=now)
+    assert get_distinct_matter_types_count([c1, c2, c3]) == 2
+    assert get_distinct_matter_types_count([]) == 0
