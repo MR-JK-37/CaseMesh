@@ -411,3 +411,8 @@ def mask_pan_number(pan: str) -> str:
 def normalize_email(email: str) -> str:
     """Normalize email address by trimming surrounding whitespace and lowercasing."""
     return email.strip().lower()
+
+
+def is_valid_url_scheme_https(url: str) -> bool:
+    """Return True if URL begins with a valid HTTPS scheme."""
+    return url.strip().lower().startswith("https://")
