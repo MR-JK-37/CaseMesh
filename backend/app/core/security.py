@@ -416,3 +416,11 @@ def normalize_email(email: str) -> str:
 def is_valid_url_scheme_https(url: str) -> bool:
     """Return True if URL begins with a valid HTTPS scheme."""
     return url.strip().lower().startswith("https://")
+
+
+def mask_gstin_number(gstin: str) -> str:
+    """Mask GSTIN leaving only the 2-digit state code and final 3 characters visible."""
+    cleaned = gstin.strip().upper()
+    if len(cleaned) != 15:
+        return "****"
+    return f"{cleaned[:2]}**********{cleaned[-3:]}"
