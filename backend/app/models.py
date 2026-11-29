@@ -378,6 +378,18 @@ def get_all_export_scopes() -> tuple[str, ...]:
     return EXPORT_SCOPES
 
 
+RETENTION_POLICIES = (
+    "standard_7y",
+    "extended_10y",
+    "permanent",
+)
+
+
+def is_valid_retention_policy(policy: str | None) -> bool:
+    """Return True if retention policy matches defined archival tiers."""
+    return policy in RETENTION_POLICIES
+
+
 
 
 
