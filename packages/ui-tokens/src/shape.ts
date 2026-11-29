@@ -174,3 +174,10 @@ export function getChipHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidChipSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getModalMaxWidth(size: "sm" | "md" | "lg" | "xl" = "md"): number {
+  if (size === "sm") return 400;
+  if (size === "lg") return 720;
+  if (size === "xl") return 960;
+  return 560;
+}
