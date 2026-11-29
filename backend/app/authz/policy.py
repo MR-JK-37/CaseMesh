@@ -520,3 +520,8 @@ def can_read_users(role: str) -> bool:
 def can_list_regions(role: str) -> bool:
     """Return True if role has authority to list AICTE regional offices."""
     return can(role, "region:list")
+
+
+def can_list_own_sessions(role: str) -> bool:
+    """Return True if role has authority to list active own login sessions."""
+    return can(role, "session:list_own")
