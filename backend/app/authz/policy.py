@@ -510,3 +510,8 @@ def can_list_bureaus(role: str) -> bool:
 def can_list_users(role: str) -> bool:
     """Return True if role has authority to list user accounts."""
     return can(role, "user:list")
+
+
+def can_read_users(role: str) -> bool:
+    """Return True if role has authority to read user profile details."""
+    return can(role, "user:read")
