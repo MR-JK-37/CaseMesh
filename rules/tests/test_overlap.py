@@ -47,6 +47,7 @@ from rules.overlap import (
     get_earliest_case_receipt_time,
     get_external_references_count,
     get_latest_case_receipt_time,
+    get_lowest_scoring_match,
     get_resolution_score_range,
     get_unique_bureau_ids,
     has_any_high_confidence_match,
@@ -1034,3 +1035,10 @@ def test_count_candidates_by_district():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district=None)
     assert count_candidates_by_district([c1, c2, c3], "Pune") == 2
     assert count_candidates_by_district([c1, c2, c3], "") == 0
+
+
+def test_get_lowest_scoring_match():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert get_lowest_scoring_match([m1, m2]) == m1
+    assert get_lowest_scoring_match([]) is None
