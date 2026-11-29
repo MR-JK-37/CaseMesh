@@ -946,3 +946,10 @@ def get_lowest_scoring_match(
 ) -> ResolutionMatch | None:
     """Return the resolution match with the lowest score, or None if empty."""
     return min(matches, key=lambda m: m.score, default=None)
+
+
+def filter_cases_without_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases to those missing a non-empty description."""
+    return [c for c in cases if c.description is None or not c.description.strip()]
