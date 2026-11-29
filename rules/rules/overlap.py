@@ -961,3 +961,10 @@ def filter_cases_excluding_bureau(
 ) -> list[CaseFacts]:
     """Filter cases excluding those belonging to the specified bureau_id."""
     return [c for c in cases if c.bureau_id != bureau_id]
+
+
+def sort_cases_by_received_at_desc(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Return cases sorted by most recent received_at timestamp first."""
+    return sorted(cases, key=lambda c: c.received_at, reverse=True)
