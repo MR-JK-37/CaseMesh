@@ -119,3 +119,7 @@ export function getBrandToneColor(
   const val = brand[tone];
   return typeof val === "string" ? val : val[theme];
 }
+
+export function getOutlineColor(theme: "light" | "dark" = "light"): string {
+  return outline[theme];
+}
