@@ -54,6 +54,7 @@ from rules.overlap import (
     get_unique_bureau_ids,
     has_any_high_confidence_match,
     is_high_confidence_match,
+    sort_cases_by_received_at_desc,
     sort_matches_by_score_desc,
     get_highest_scoring_candidate,
     get_known_abbreviations,
@@ -1061,3 +1062,12 @@ def test_filter_cases_excluding_bureau():
     c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_excluding_bureau([c1, c2], "b1") == [c2]
     assert filter_cases_excluding_bureau([], "b1") == []
+
+
+def test_sort_cases_by_received_at_desc():
+    t1 = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 15, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert sort_cases_by_received_at_desc([c1, c2]) == [c2, c1]
+    assert sort_cases_by_received_at_desc([]) == []
