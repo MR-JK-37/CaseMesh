@@ -424,3 +424,8 @@ def mask_gstin_number(gstin: str) -> str:
     if len(cleaned) != 15:
         return "****"
     return f"{cleaned[:2]}**********{cleaned[-3:]}"
+
+
+def strip_control_characters(text: str) -> str:
+    """Remove non-printable ASCII control characters while preserving tabs and newlines."""
+    return "".join(ch for ch in text if ord(ch) >= 32 or ch in "\n\r\t")
