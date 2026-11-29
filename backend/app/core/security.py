@@ -429,3 +429,10 @@ def mask_gstin_number(gstin: str) -> str:
 def strip_control_characters(text: str) -> str:
     """Remove non-printable ASCII control characters while preserving tabs and newlines."""
     return "".join(ch for ch in text if ord(ch) >= 32 or ch in "\n\r\t")
+
+
+def is_valid_iso_date_format(value: str) -> bool:
+    """Validate whether string conforms to YYYY-MM-DD calendar date format."""
+    import re
+
+    return bool(re.match(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$", value.strip()))
