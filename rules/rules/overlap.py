@@ -953,3 +953,11 @@ def filter_cases_without_description(
 ) -> list[CaseFacts]:
     """Filter cases to those missing a non-empty description."""
     return [c for c in cases if c.description is None or not c.description.strip()]
+
+
+def filter_cases_excluding_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> list[CaseFacts]:
+    """Filter cases excluding those belonging to the specified bureau_id."""
+    return [c for c in cases if c.bureau_id != bureau_id]
