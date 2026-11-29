@@ -903,3 +903,10 @@ def sort_matches_by_score_desc(
 ) -> list[ResolutionMatch]:
     """Return resolution matches sorted by descending confidence score."""
     return sorted(matches, key=lambda m: m.score, reverse=True)
+
+
+def get_distinct_matter_types_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count distinct normalized non-empty matter types across cases."""
+    return len({c.matter_type.strip().lower() for c in cases if c.matter_type and c.matter_type.strip()})
