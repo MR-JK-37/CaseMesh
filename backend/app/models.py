@@ -395,6 +395,19 @@ def get_all_retention_policies() -> tuple[str, ...]:
     return RETENTION_POLICIES
 
 
+INTEGRATION_MODES = (
+    "webhook",
+    "polling",
+    "manual_csv",
+    "api_sync",
+)
+
+
+def is_valid_integration_mode(mode: str | None) -> bool:
+    """Return True if integration mode matches supported ingestion channels."""
+    return mode in INTEGRATION_MODES
+
+
 
 
 
