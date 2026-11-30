@@ -444,6 +444,11 @@ def is_valid_digest_interval(interval: str | None) -> bool:
     return interval in DIGEST_INTERVALS
 
 
+def get_all_digest_intervals() -> tuple[str, ...]:
+    """Return all supported notification digest intervals."""
+    return DIGEST_INTERVALS
+
+
 
 
 
