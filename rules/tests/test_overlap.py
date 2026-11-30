@@ -54,6 +54,7 @@ from rules.overlap import (
     get_external_references_count,
     get_latest_case_receipt_time,
     get_lowest_scoring_match,
+    get_median_resolution_score,
     get_resolution_score_range,
     get_unique_bureau_ids,
     get_unique_match_reasons,
@@ -1136,3 +1137,12 @@ def test_has_candidate_with_permanent_id():
     assert has_candidate_with_permanent_id([c1, c2], " 1-100 ") is True
     assert has_candidate_with_permanent_id([c1, c2], "1-999") is False
     assert has_candidate_with_permanent_id([c1, c2], "  ") is False
+
+
+def test_get_median_resolution_score():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 90.0, "name")
+    m3 = ResolutionMatch("i3", 80.0, "name")
+    assert get_median_resolution_score([m1, m2, m3]) == 80.0
+    assert get_median_resolution_score([m1, m2]) == 80.0
+    assert get_median_resolution_score([]) is None
