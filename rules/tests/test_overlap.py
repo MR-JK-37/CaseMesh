@@ -32,6 +32,7 @@ from rules.overlap import (
     filter_cases_with_external_refs,
     filter_cases_without_description,
     filter_matches_by_min_score,
+    filter_matches_by_reason,
     format_case_reference_summary,
     format_overlap_summary,
     get_all_category_names,
@@ -1100,3 +1101,10 @@ def test_filter_cases_with_description():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description="  ", received_at=now)
     assert filter_cases_with_description([c1, c2, c3]) == [c1]
     assert filter_cases_with_description([]) == []
+
+
+def test_filter_matches_by_reason():
+    m1 = ResolutionMatch("i1", 95.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name_similarity")
+    assert filter_matches_by_reason([m1, m2], "permanent_id") == [m1]
+    assert filter_matches_by_reason([], "permanent_id") == []
