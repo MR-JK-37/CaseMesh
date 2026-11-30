@@ -1023,3 +1023,16 @@ def has_candidate_with_permanent_id(
     if not target:
         return False
     return any(c.permanent_id is not None and c.permanent_id.strip() == target for c in candidates)
+
+
+def get_median_resolution_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> float | None:
+    """Return median resolution score across matches, or None if empty."""
+    if not matches:
+        return None
+    scores = sorted(m.score for m in matches)
+    mid = len(scores) // 2
+    if len(scores) % 2 == 1:
+        return float(scores[mid])
+    return (scores[mid - 1] + scores[mid]) / 2.0
