@@ -426,6 +426,11 @@ def is_valid_verification_method(method: str | None) -> bool:
     return method in VERIFICATION_METHODS
 
 
+def get_all_verification_methods() -> tuple[str, ...]:
+    """Return all supported identity verification methods."""
+    return VERIFICATION_METHODS
+
+
 
 
 
