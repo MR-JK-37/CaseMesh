@@ -185,3 +185,9 @@ export function getModalMaxWidth(size: "sm" | "md" | "lg" | "xl" = "md"): number
 export function isValidModalSizeKey(size: string): size is "sm" | "md" | "lg" | "xl" {
   return size === "sm" || size === "md" || size === "lg" || size === "xl";
 }
+
+export function getDrawerWidth(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 280;
+  if (size === "lg") return 480;
+  return 360;
+}
