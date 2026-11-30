@@ -58,6 +58,7 @@ from rules.overlap import (
     get_unique_bureau_ids,
     get_unique_match_reasons,
     has_any_high_confidence_match,
+    has_candidate_with_permanent_id,
     is_high_confidence_match,
     sort_cases_by_received_at_asc,
     sort_cases_by_received_at_desc,
@@ -1127,3 +1128,11 @@ def test_count_cases_by_bureau():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert count_cases_by_bureau([c1, c2, c3], "b1") == 2
     assert count_cases_by_bureau([], "b1") == 0
+
+
+def test_has_candidate_with_permanent_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-100")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
+    assert has_candidate_with_permanent_id([c1, c2], " 1-100 ") is True
+    assert has_candidate_with_permanent_id([c1, c2], "1-999") is False
+    assert has_candidate_with_permanent_id([c1, c2], "  ") is False
