@@ -431,6 +431,19 @@ def get_all_verification_methods() -> tuple[str, ...]:
     return VERIFICATION_METHODS
 
 
+DIGEST_INTERVALS = (
+    "hourly",
+    "daily",
+    "weekly",
+    "disabled",
+)
+
+
+def is_valid_digest_interval(interval: str | None) -> bool:
+    """Return True if digest interval matches supported notification cadences."""
+    return interval in DIGEST_INTERVALS
+
+
 
 
 
