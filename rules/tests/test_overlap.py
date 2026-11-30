@@ -28,6 +28,7 @@ from rules.overlap import (
     filter_cases_by_date_range,
     filter_cases_by_matter_type,
     filter_cases_excluding_bureau,
+    filter_cases_with_description,
     filter_cases_with_external_refs,
     filter_cases_without_description,
     filter_matches_by_min_score,
@@ -1090,3 +1091,12 @@ def test_get_case_ids():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_ids([c1, c2]) == ("c1", "c2")
     assert get_case_ids([]) == ()
+
+
+def test_filter_cases_with_description():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Details", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description="  ", received_at=now)
+    assert filter_cases_with_description([c1, c2, c3]) == [c1]
+    assert filter_cases_with_description([]) == []
