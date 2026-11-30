@@ -191,3 +191,7 @@ export function getDrawerWidth(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 480;
   return 360;
 }
+
+export function isValidDrawerSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
