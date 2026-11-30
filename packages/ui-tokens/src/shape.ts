@@ -195,3 +195,9 @@ export function getDrawerWidth(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidDrawerSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getTableRowHeight(density: "compact" | "comfortable" | "spacious" = "comfortable"): number {
+  if (density === "compact") return 36;
+  if (density === "spacious") return 60;
+  return 48;
+}
