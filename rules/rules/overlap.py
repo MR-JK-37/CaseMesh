@@ -982,3 +982,10 @@ def get_case_ids(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of case_id strings from cases."""
     return tuple(c.case_id for c in cases)
+
+
+def filter_cases_with_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases to those containing a non-empty description."""
+    return [c for c in cases if c.description is not None and bool(c.description.strip())]
