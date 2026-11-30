@@ -413,6 +413,19 @@ def get_all_integration_modes() -> tuple[str, ...]:
     return INTEGRATION_MODES
 
 
+VERIFICATION_METHODS = (
+    "totp",
+    "email_otp",
+    "manual_review",
+    "digilocker",
+)
+
+
+def is_valid_verification_method(method: str | None) -> bool:
+    """Return True if verification method matches supported identity assurance channels."""
+    return method in VERIFICATION_METHODS
+
+
 
 
 
