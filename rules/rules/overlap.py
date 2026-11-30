@@ -997,3 +997,10 @@ def filter_matches_by_reason(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches to those matching the specified reason string."""
     return [m for m in matches if m.reason == reason]
+
+
+def get_unique_match_reasons(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[str, ...]:
+    """Return sorted unique non-empty match reason strings."""
+    return tuple(sorted({m.reason for m in matches if m.reason}))
