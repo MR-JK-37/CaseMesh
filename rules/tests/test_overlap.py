@@ -43,6 +43,7 @@ from rules.overlap import (
     get_candidate_permanent_ids,
     get_candidate_states,
     get_case_age_days,
+    get_case_ids,
     get_compatible_categories,
     get_default_weights,
     get_distinct_matter_types_count,
@@ -1081,3 +1082,11 @@ def test_sort_cases_by_received_at_asc():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert sort_cases_by_received_at_asc([c2, c1]) == [c1, c2]
     assert sort_cases_by_received_at_asc([]) == []
+
+
+def test_get_case_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_ids([c1, c2]) == ("c1", "c2")
+    assert get_case_ids([]) == ()
