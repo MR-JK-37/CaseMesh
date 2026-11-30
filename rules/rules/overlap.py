@@ -975,3 +975,10 @@ def sort_cases_by_received_at_asc(
 ) -> list[CaseFacts]:
     """Return cases sorted by earliest received_at timestamp first."""
     return sorted(cases, key=lambda c: c.received_at)
+
+
+def get_case_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of case_id strings from cases."""
+    return tuple(c.case_id for c in cases)
