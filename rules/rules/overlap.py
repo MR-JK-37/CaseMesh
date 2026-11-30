@@ -1004,3 +1004,11 @@ def get_unique_match_reasons(
 ) -> tuple[str, ...]:
     """Return sorted unique non-empty match reason strings."""
     return tuple(sorted({m.reason for m in matches if m.reason}))
+
+
+def count_cases_by_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> int:
+    """Count cases belonging to the specified bureau_id."""
+    return sum(1 for c in cases if c.bureau_id == bureau_id)
