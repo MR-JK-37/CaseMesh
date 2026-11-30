@@ -35,6 +35,7 @@
   "common.expandAll": "Expand all",
   "common.collapseAll": "Collapse all",
   "common.sortBy": "Sort by",
+  "common.ascending": "Ascending",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
