@@ -201,3 +201,7 @@ export function getTableRowHeight(density: "compact" | "comfortable" | "spacious
   if (density === "spacious") return 60;
   return 48;
 }
+
+export function isValidTableDensityKey(density: string): density is "compact" | "comfortable" | "spacious" {
+  return density === "compact" || density === "comfortable" || density === "spacious";
+}
