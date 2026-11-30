@@ -535,3 +535,8 @@ def can_update_user_roles(role: str) -> bool:
 def can_assign_users(role: str) -> bool:
     """Return True if role has authority to assign users to bureaus or regions."""
     return can(role, "user:assign")
+
+
+def can_deactivate_users(role: str) -> bool:
+    """Return True if role has authority to deactivate user accounts."""
+    return can(role, "user:deactivate")
