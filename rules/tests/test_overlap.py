@@ -55,6 +55,7 @@ from rules.overlap import (
     get_lowest_scoring_match,
     get_resolution_score_range,
     get_unique_bureau_ids,
+    get_unique_match_reasons,
     has_any_high_confidence_match,
     is_high_confidence_match,
     sort_cases_by_received_at_asc,
@@ -1108,3 +1109,11 @@ def test_filter_matches_by_reason():
     m2 = ResolutionMatch("i2", 80.0, "name_similarity")
     assert filter_matches_by_reason([m1, m2], "permanent_id") == [m1]
     assert filter_matches_by_reason([], "permanent_id") == []
+
+
+def test_get_unique_match_reasons():
+    m1 = ResolutionMatch("i1", 95.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name_similarity")
+    m3 = ResolutionMatch("i3", 85.0, "permanent_id")
+    assert get_unique_match_reasons([m1, m2, m3]) == ("name_similarity", "permanent_id")
+    assert get_unique_match_reasons([]) == ()
