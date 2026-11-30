@@ -968,3 +968,10 @@ def sort_cases_by_received_at_desc(
 ) -> list[CaseFacts]:
     """Return cases sorted by most recent received_at timestamp first."""
     return sorted(cases, key=lambda c: c.received_at, reverse=True)
+
+
+def sort_cases_by_received_at_asc(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Return cases sorted by earliest received_at timestamp first."""
+    return sorted(cases, key=lambda c: c.received_at)
