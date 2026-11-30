@@ -458,3 +458,8 @@ def truncate_with_ellipsis(text: str, max_len: int = 80) -> str:
     if max_len < 4 or len(text) <= max_len:
         return text[:max(0, max_len)]
     return f"{text[:max_len - 3]}..."
+
+
+def is_valid_port_number(port: int) -> bool:
+    """Return True if port is a valid TCP/UDP port number between 1 and 65535."""
+    return isinstance(port, int) and not isinstance(port, bool) and 1 <= port <= 65535
