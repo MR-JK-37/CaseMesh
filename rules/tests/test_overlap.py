@@ -7,6 +7,7 @@ from rules.overlap import (
     calculate_days_between_cases,
     calculate_time_proximity_score,
     calculate_token_jaccard,
+    count_cases_by_bureau,
     count_cases_by_matter_type,
     count_cases_with_description,
     count_distinct_bureaus,
@@ -1117,3 +1118,12 @@ def test_get_unique_match_reasons():
     m3 = ResolutionMatch("i3", 85.0, "permanent_id")
     assert get_unique_match_reasons([m1, m2, m3]) == ("name_similarity", "permanent_id")
     assert get_unique_match_reasons([]) == ()
+
+
+def test_count_cases_by_bureau():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert count_cases_by_bureau([c1, c2, c3], "b1") == 2
+    assert count_cases_by_bureau([], "b1") == 0
