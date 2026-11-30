@@ -451,3 +451,10 @@ def mask_ifsc_code(ifsc: str) -> str:
     if len(cleaned) != 11:
         return "****"
     return f"{cleaned[:4]}*****{cleaned[-2:]}"
+
+
+def truncate_with_ellipsis(text: str, max_len: int = 80) -> str:
+    """Truncate text to max_len characters, appending ellipsis when shortened."""
+    if max_len < 4 or len(text) <= max_len:
+        return text[:max(0, max_len)]
+    return f"{text[:max_len - 3]}..."
