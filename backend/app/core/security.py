@@ -443,3 +443,11 @@ def is_valid_totp_code_format(code: str) -> bool:
     import re
 
     return bool(re.match(r"^\d{6}$", code.strip()))
+
+
+def mask_ifsc_code(ifsc: str) -> str:
+    """Mask IFSC code leaving bank prefix and final 2 branch characters visible."""
+    cleaned = ifsc.strip().upper()
+    if len(cleaned) != 11:
+        return "****"
+    return f"{cleaned[:4]}*****{cleaned[-2:]}"
