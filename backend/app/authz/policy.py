@@ -540,3 +540,8 @@ def can_assign_users(role: str) -> bool:
 def can_deactivate_users(role: str) -> bool:
     """Return True if role has authority to deactivate user accounts."""
     return can(role, "user:deactivate")
+
+
+def can_revoke_own_sessions(role: str) -> bool:
+    """Return True if role has authority to revoke its own login sessions."""
+    return can(role, "session:revoke_own")
