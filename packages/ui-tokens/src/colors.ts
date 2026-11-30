@@ -123,3 +123,7 @@ export function getBrandToneColor(
 export function getOutlineColor(theme: "light" | "dark" = "light"): string {
   return outline[theme];
 }
+
+export function getInkColor(theme: "light" | "dark" = "light"): string {
+  return ink[theme];
+}
