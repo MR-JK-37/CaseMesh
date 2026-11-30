@@ -1012,3 +1012,14 @@ def count_cases_by_bureau(
 ) -> int:
     """Count cases belonging to the specified bureau_id."""
     return sum(1 for c in cases if c.bureau_id == bureau_id)
+
+
+def has_candidate_with_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    permanent_id: str,
+) -> bool:
+    """Return True if any candidate carries the given trimmed permanent_id."""
+    target = permanent_id.strip()
+    if not target:
+        return False
+    return any(c.permanent_id is not None and c.permanent_id.strip() == target for c in candidates)
