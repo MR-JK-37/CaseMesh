@@ -525,3 +525,8 @@ def can_list_regions(role: str) -> bool:
 def can_list_own_sessions(role: str) -> bool:
     """Return True if role has authority to list active own login sessions."""
     return can(role, "session:list_own")
+
+
+def can_update_user_roles(role: str) -> bool:
+    """Return True if role has authority to update user role assignments."""
+    return can(role, "user:update_role")
