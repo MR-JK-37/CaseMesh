@@ -436,3 +436,10 @@ def is_valid_iso_date_format(value: str) -> bool:
     import re
 
     return bool(re.match(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$", value.strip()))
+
+
+def is_valid_totp_code_format(code: str) -> bool:
+    """Validate whether string conforms to a 6-digit numeric TOTP token."""
+    import re
+
+    return bool(re.match(r"^\d{6}$", code.strip()))
