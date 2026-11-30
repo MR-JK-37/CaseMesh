@@ -989,3 +989,11 @@ def filter_cases_with_description(
 ) -> list[CaseFacts]:
     """Filter cases to those containing a non-empty description."""
     return [c for c in cases if c.description is not None and bool(c.description.strip())]
+
+
+def filter_matches_by_reason(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches to those matching the specified reason string."""
+    return [m for m in matches if m.reason == reason]
