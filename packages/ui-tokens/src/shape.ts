@@ -211,3 +211,7 @@ export function getTooltipMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 360;
   return 280;
 }
+
+export function isValidTooltipSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
