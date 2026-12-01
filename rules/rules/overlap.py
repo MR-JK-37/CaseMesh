@@ -1089,3 +1089,14 @@ def get_candidate_names_by_state(
     if not target:
         return ()
     return tuple(c.name for c in candidates if c.state and c.state.strip().lower() == target)
+
+
+def has_case_with_matter_type(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> bool:
+    """Return True if any case matches the given matter_type (case-insensitive)."""
+    target = matter_type.strip().lower()
+    if not target:
+        return False
+    return any(c.matter_type.strip().lower() == target for c in cases if c.matter_type)
