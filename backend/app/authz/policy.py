@@ -560,3 +560,8 @@ def is_defined_role(role: str) -> bool:
 def has_global_scope(role: str, action: str) -> bool:
     """Return True if role holds Scope.ALL for the specified action."""
     return scope_for(role, action) == Scope.ALL
+
+
+def has_own_bureau_scope(role: str, action: str) -> bool:
+    """Return True if role is scoped to Scope.OWN_BUREAU for the specified action."""
+    return scope_for(role, action) == Scope.OWN_BUREAU
