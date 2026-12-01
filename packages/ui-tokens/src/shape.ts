@@ -205,3 +205,9 @@ export function getTableRowHeight(density: "compact" | "comfortable" | "spacious
 export function isValidTableDensityKey(density: string): density is "compact" | "comfortable" | "spacious" {
   return density === "compact" || density === "comfortable" || density === "spacious";
 }
+
+export function getTooltipMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 200;
+  if (size === "lg") return 360;
+  return 280;
+}
