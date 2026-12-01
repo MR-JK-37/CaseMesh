@@ -474,3 +474,11 @@ def is_valid_ipv4_address(addr: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def mask_ipv4_address(addr: str) -> str:
+    """Mask the last two octets of an IPv4 address for privacy-safe logging."""
+    if not is_valid_ipv4_address(addr):
+        return "*.*.*.*"
+    parts = addr.strip().split(".")
+    return f"{parts[0]}.{parts[1]}.*.*"
