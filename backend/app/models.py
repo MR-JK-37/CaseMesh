@@ -449,6 +449,20 @@ def get_all_digest_intervals() -> tuple[str, ...]:
     return DIGEST_INTERVALS
 
 
+APPEAL_STATUSES = (
+    "filed",
+    "under_review",
+    "upheld",
+    "overturned",
+    "withdrawn",
+)
+
+
+def is_valid_appeal_status(status: str | None) -> bool:
+    """Return True if appeal status matches defined adjudication lifecycle states."""
+    return status in APPEAL_STATUSES
+
+
 
 
 
