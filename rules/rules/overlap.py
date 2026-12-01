@@ -1071,3 +1071,10 @@ def count_candidates_with_state(
 ) -> int:
     """Count institution candidates that specify a non-empty state."""
     return sum(1 for c in candidates if c.state is not None and bool(c.state.strip()))
+
+
+def count_candidates_with_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Count institution candidates that specify a non-empty district."""
+    return sum(1 for c in candidates if c.district is not None and bool(c.district.strip()))
