@@ -1100,3 +1100,13 @@ def has_case_with_matter_type(
     if not target:
         return False
     return any(c.matter_type.strip().lower() == target for c in cases if c.matter_type)
+
+
+def get_case_date_span_days(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return span in calendar days between earliest and latest case receipt timestamps."""
+    if not cases:
+        return 0
+    times = [c.received_at for c in cases]
+    return (max(times) - min(times)).days
