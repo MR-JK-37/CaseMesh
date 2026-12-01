@@ -1064,3 +1064,10 @@ def filter_matches_below_score(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches to those strictly below max_score."""
     return [m for m in matches if m.score < max_score]
+
+
+def count_candidates_with_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Count institution candidates that specify a non-empty state."""
+    return sum(1 for c in candidates if c.state is not None and bool(c.state.strip()))
