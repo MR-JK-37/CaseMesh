@@ -463,6 +463,11 @@ def is_valid_appeal_status(status: str | None) -> bool:
     return status in APPEAL_STATUSES
 
 
+def get_all_appeal_statuses() -> tuple[str, ...]:
+    """Return all valid appeal adjudication lifecycle statuses."""
+    return APPEAL_STATUSES
+
+
 
 
 
