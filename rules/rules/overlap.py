@@ -1045,3 +1045,14 @@ def filter_cases_by_bureau_ids(
     """Filter cases to those belonging to any bureau_id in the provided collection."""
     id_set = set(bureau_ids)
     return [c for c in cases if c.bureau_id in id_set]
+
+
+def get_external_refs_by_case_id(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    case_id: str,
+) -> tuple[str, ...]:
+    """Return external_refs tuple for the matching case_id, or empty tuple if not found."""
+    for c in cases:
+        if c.case_id == case_id:
+            return c.external_refs
+    return ()
