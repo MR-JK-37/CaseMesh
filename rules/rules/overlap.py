@@ -1056,3 +1056,11 @@ def get_external_refs_by_case_id(
         if c.case_id == case_id:
             return c.external_refs
     return ()
+
+
+def filter_matches_below_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches to those strictly below max_score."""
+    return [m for m in matches if m.score < max_score]
