@@ -215,3 +215,9 @@ export function getTooltipMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidTooltipSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getToastMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 320;
+  if (size === "lg") return 520;
+  return 420;
+}
