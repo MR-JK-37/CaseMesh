@@ -482,3 +482,8 @@ def mask_ipv4_address(addr: str) -> str:
         return "*.*.*.*"
     parts = addr.strip().split(".")
     return f"{parts[0]}.{parts[1]}.*.*"
+
+
+def is_non_empty_string(value: object) -> bool:
+    """Return True if value is a string containing at least one non-whitespace character."""
+    return isinstance(value, str) and bool(value.strip())
