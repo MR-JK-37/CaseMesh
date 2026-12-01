@@ -51,6 +51,7 @@ from rules.overlap import (
     get_candidate_names_by_state,
     get_candidate_states,
     get_case_age_days,
+    get_case_date_span_days,
     get_case_ids,
     get_compatible_categories,
     get_default_weights,
@@ -1207,3 +1208,12 @@ def test_has_case_with_matter_type():
     assert has_case_with_matter_type([c1], "admission") is True
     assert has_case_with_matter_type([c1], "scholarship") is False
     assert has_case_with_matter_type([c1], "  ") is False
+
+
+def test_get_case_date_span_days():
+    t1 = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 21, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert get_case_date_span_days([c1, c2]) == 20
+    assert get_case_date_span_days([]) == 0
