@@ -221,3 +221,7 @@ export function getToastMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 520;
   return 420;
 }
+
+export function isValidToastSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
