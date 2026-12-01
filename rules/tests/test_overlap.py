@@ -33,6 +33,7 @@ from rules.overlap import (
     filter_cases_with_description,
     filter_cases_with_external_refs,
     filter_cases_without_description,
+    filter_matches_below_score,
     filter_matches_by_min_score,
     filter_matches_by_reason,
     format_case_reference_summary,
@@ -1164,3 +1165,10 @@ def test_get_external_refs_by_case_id():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
     assert get_external_refs_by_case_id([c1], "c1") == ("R1", "R2")
     assert get_external_refs_by_case_id([c1], "missing") == ()
+
+
+def test_filter_matches_below_score():
+    m1 = ResolutionMatch("i1", 65.0, "name")
+    m2 = ResolutionMatch("i2", 90.0, "permanent_id")
+    assert filter_matches_below_score([m1, m2], 80.0) == [m1]
+    assert filter_matches_below_score([], 80.0) == []
