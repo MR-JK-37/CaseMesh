@@ -468,6 +468,19 @@ def get_all_appeal_statuses() -> tuple[str, ...]:
     return APPEAL_STATUSES
 
 
+WEBHOOK_EVENT_TYPES = (
+    "case.created",
+    "case.updated",
+    "case.disposed",
+    "overlap.detected",
+)
+
+
+def is_valid_webhook_event_type(event_type: str | None) -> bool:
+    """Return True if webhook event type matches supported outbox notifications."""
+    return event_type in WEBHOOK_EVENT_TYPES
+
+
 
 
 
