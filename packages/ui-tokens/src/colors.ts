@@ -127,3 +127,7 @@ export function getOutlineColor(theme: "light" | "dark" = "light"): string {
 export function getInkColor(theme: "light" | "dark" = "light"): string {
   return ink[theme];
 }
+
+export function getInkMutedColor(theme: "light" | "dark" = "light"): string {
+  return inkMuted[theme];
+}
