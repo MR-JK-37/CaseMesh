@@ -53,6 +53,7 @@ from rules.overlap import (
     get_distinct_matter_types_count,
     get_earliest_case_receipt_time,
     get_external_references_count,
+    get_external_refs_by_case_id,
     get_latest_case_receipt_time,
     get_lowest_scoring_match,
     get_median_resolution_score,
@@ -1156,3 +1157,10 @@ def test_filter_cases_by_bureau_ids():
     c3 = CaseFacts(case_id="c3", bureau_id="b3", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_by_bureau_ids([c1, c2, c3], {"b1", "b3"}) == [c1, c3]
     assert filter_cases_by_bureau_ids([], {"b1"}) == []
+
+
+def test_get_external_refs_by_case_id():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    assert get_external_refs_by_case_id([c1], "c1") == ("R1", "R2")
+    assert get_external_refs_by_case_id([c1], "missing") == ()
