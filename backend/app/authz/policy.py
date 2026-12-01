@@ -555,3 +555,8 @@ def can_enroll_self_totp(role: str) -> bool:
 def is_defined_role(role: str) -> bool:
     """Return True if role is registered in the RBAC permission matrix."""
     return role in ROLES_PERMISSIONS
+
+
+def has_global_scope(role: str, action: str) -> bool:
+    """Return True if role holds Scope.ALL for the specified action."""
+    return scope_for(role, action) == Scope.ALL
