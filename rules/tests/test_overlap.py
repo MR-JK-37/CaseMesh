@@ -83,6 +83,7 @@ from rules.overlap import (
     has_any_overlap_reasons,
     has_any_shared_external_reference,
     has_case_id,
+    has_case_with_matter_type,
     has_description,
     has_distinct_bureau_pair,
     has_duplicate_case_ids,
@@ -1198,3 +1199,11 @@ def test_get_candidate_names_by_state():
     c2 = InstitutionCandidate(institution_id="i2", name="Inst B", state="Delhi")
     assert get_candidate_names_by_state([c1, c2], "karnataka") == ("Inst A",)
     assert get_candidate_names_by_state([c1, c2], " ") == ()
+
+
+def test_has_case_with_matter_type():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="Admission", external_refs=(), description=None, received_at=now)
+    assert has_case_with_matter_type([c1], "admission") is True
+    assert has_case_with_matter_type([c1], "scholarship") is False
+    assert has_case_with_matter_type([c1], "  ") is False
