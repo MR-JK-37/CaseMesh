@@ -25,6 +25,7 @@ from rules.overlap import (
     filter_candidates_with_permanent_id,
     filter_candidates_without_permanent_id,
     filter_cases_by_bureau,
+    filter_cases_by_bureau_ids,
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
     filter_cases_by_matter_type,
@@ -1146,3 +1147,12 @@ def test_get_median_resolution_score():
     assert get_median_resolution_score([m1, m2, m3]) == 80.0
     assert get_median_resolution_score([m1, m2]) == 80.0
     assert get_median_resolution_score([]) is None
+
+
+def test_filter_cases_by_bureau_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b3", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_bureau_ids([c1, c2, c3], {"b1", "b3"}) == [c1, c3]
+    assert filter_cases_by_bureau_ids([], {"b1"}) == []
