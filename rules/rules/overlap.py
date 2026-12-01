@@ -1036,3 +1036,12 @@ def get_median_resolution_score(
     if len(scores) % 2 == 1:
         return float(scores[mid])
     return (scores[mid - 1] + scores[mid]) / 2.0
+
+
+def filter_cases_by_bureau_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[CaseFacts]:
+    """Filter cases to those belonging to any bureau_id in the provided collection."""
+    id_set = set(bureau_ids)
+    return [c for c in cases if c.bureau_id in id_set]
