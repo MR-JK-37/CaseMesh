@@ -14,6 +14,7 @@ from rules.overlap import (
     count_matches_above_score,
     count_candidates_by_district,
     count_candidates_by_state,
+    count_candidates_with_district,
     count_candidates_with_permanent_id,
     count_candidates_with_state,
     count_shared_references,
@@ -1181,3 +1182,11 @@ def test_count_candidates_with_state():
     c3 = InstitutionCandidate(institution_id="i3", name="C", state="  ")
     assert count_candidates_with_state([c1, c2, c3]) == 1
     assert count_candidates_with_state([]) == 0
+
+
+def test_count_candidates_with_district():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district=None)
+    c3 = InstitutionCandidate(institution_id="i3", name="C", district="  ")
+    assert count_candidates_with_district([c1, c2, c3]) == 1
+    assert count_candidates_with_district([]) == 0
