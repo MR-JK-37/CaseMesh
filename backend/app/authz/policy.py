@@ -550,3 +550,8 @@ def can_revoke_own_sessions(role: str) -> bool:
 def can_enroll_self_totp(role: str) -> bool:
     """Return True if role has authority to enroll its own TOTP authenticator."""
     return can(role, "totp:enroll_self")
+
+
+def is_defined_role(role: str) -> bool:
+    """Return True if role is registered in the RBAC permission matrix."""
+    return role in ROLES_PERMISSIONS
