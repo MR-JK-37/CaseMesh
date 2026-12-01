@@ -481,6 +481,11 @@ def is_valid_webhook_event_type(event_type: str | None) -> bool:
     return event_type in WEBHOOK_EVENT_TYPES
 
 
+def get_all_webhook_event_types() -> tuple[str, ...]:
+    """Return all supported outbox webhook event types."""
+    return WEBHOOK_EVENT_TYPES
+
+
 
 
 
