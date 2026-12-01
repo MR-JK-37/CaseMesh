@@ -545,3 +545,8 @@ def can_deactivate_users(role: str) -> bool:
 def can_revoke_own_sessions(role: str) -> bool:
     """Return True if role has authority to revoke its own login sessions."""
     return can(role, "session:revoke_own")
+
+
+def can_enroll_self_totp(role: str) -> bool:
+    """Return True if role has authority to enroll its own TOTP authenticator."""
+    return can(role, "totp:enroll_self")
