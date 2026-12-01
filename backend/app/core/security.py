@@ -487,3 +487,8 @@ def mask_ipv4_address(addr: str) -> str:
 def is_non_empty_string(value: object) -> bool:
     """Return True if value is a string containing at least one non-whitespace character."""
     return isinstance(value, str) and bool(value.strip())
+
+
+def sanitize_header_value(value: str) -> str:
+    """Remove CR and LF characters to prevent HTTP header injection."""
+    return value.replace("\r", "").replace("\n", "").strip()
