@@ -84,6 +84,7 @@ from rules.overlap import (
     get_top_candidate,
     get_top_candidate_score,
     get_top_n_candidates,
+    get_top_n_matches,
     get_unique_matter_types,
     has_any_overlap_reasons,
     has_any_shared_external_reference,
@@ -1253,3 +1254,11 @@ def test_filter_candidates_by_institution_ids():
     c2 = InstitutionCandidate(institution_id="i2", name="B")
     assert filter_candidates_by_institution_ids([c1, c2], {"i2"}) == [c2]
     assert filter_candidates_by_institution_ids([c1, c2], set()) == []
+
+
+def test_get_top_n_matches():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    m3 = ResolutionMatch("i3", 85.0, "name")
+    assert get_top_n_matches([m1, m2, m3], 2) == [m2, m3]
+    assert get_top_n_matches([m1], 0) == []
