@@ -233,3 +233,7 @@ export function getSidebarWidth(state: "collapsed" | "expanded" = "expanded"): n
 export function isValidSidebarStateKey(state: string): state is "collapsed" | "expanded" {
   return state === "collapsed" || state === "expanded";
 }
+
+export function getHeaderHeight(size: "compact" | "default" = "default"): number {
+  return size === "compact" ? 48 : 64;
+}
