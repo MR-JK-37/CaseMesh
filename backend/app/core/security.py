@@ -515,3 +515,11 @@ def redact_bearer_token(header_value: str) -> str:
     if stripped.lower().startswith("bearer "):
         return "Bearer ****"
     return "****"
+
+
+def is_valid_indian_mobile_number(phone: str) -> bool:
+    """Validate whether string matches a 10-digit Indian mobile number (with optional +91)."""
+    import re
+
+    compact = re.sub(r"[\s-]+", "", phone.strip())
+    return bool(re.match(r"^(\+91)?[6-9]\d{9}$", compact))
