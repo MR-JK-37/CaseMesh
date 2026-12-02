@@ -10,6 +10,7 @@ from rules.overlap import (
     count_cases_by_bureau,
     count_cases_by_matter_type,
     count_cases_with_description,
+    count_cases_without_description,
     count_distinct_bureaus,
     count_matches_above_score,
     count_candidates_by_district,
@@ -1235,3 +1236,12 @@ def test_get_all_external_refs():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
     assert get_all_external_refs([c1, c2]) == ("R1", "R2")
     assert get_all_external_refs([]) == ()
+
+
+def test_count_cases_without_description():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Has text", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description="  ", received_at=now)
+    assert count_cases_without_description([c1, c2, c3]) == 2
+    assert count_cases_without_description([]) == 0
