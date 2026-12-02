@@ -40,6 +40,7 @@
   "common.actions": "कार्रवाई",
   "common.createdAt": "निर्माण समय",
   "common.updatedAt": "अपडेट समय",
+  "common.noResults": "कोई परिणाम नहीं मिला",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
