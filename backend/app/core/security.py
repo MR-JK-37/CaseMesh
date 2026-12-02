@@ -523,3 +523,13 @@ def is_valid_indian_mobile_number(phone: str) -> bool:
 
     compact = re.sub(r"[\s-]+", "", phone.strip())
     return bool(re.match(r"^(\+91)?[6-9]\d{9}$", compact))
+
+
+def normalize_indian_mobile_number(phone: str) -> str:
+    """Normalize Indian mobile number to canonical 10-digit string when valid."""
+    import re
+
+    compact = re.sub(r"[\s-]+", "", phone.strip())
+    if compact.startswith("+91") and len(compact) == 13:
+        return compact[3:]
+    return compact
