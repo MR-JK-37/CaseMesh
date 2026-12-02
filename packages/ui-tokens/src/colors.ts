@@ -131,3 +131,7 @@ export function getInkColor(theme: "light" | "dark" = "light"): string {
 export function getInkMutedColor(theme: "light" | "dark" = "light"): string {
   return inkMuted[theme];
 }
+
+export function getCanvasColor(theme: "light" | "dark" = "light"): string {
+  return canvas[theme];
+}
