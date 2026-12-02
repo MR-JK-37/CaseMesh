@@ -486,6 +486,19 @@ def get_all_webhook_event_types() -> tuple[str, ...]:
     return WEBHOOK_EVENT_TYPES
 
 
+ALERT_CHANNELS = (
+    "in_app",
+    "email",
+    "sms",
+    "webhook",
+)
+
+
+def is_valid_alert_channel(channel: str | None) -> bool:
+    """Return True if alert channel matches supported notification delivery paths."""
+    return channel in ALERT_CHANNELS
+
+
 
 
 
