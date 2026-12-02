@@ -499,6 +499,11 @@ def is_valid_alert_channel(channel: str | None) -> bool:
     return channel in ALERT_CHANNELS
 
 
+def get_all_alert_channels() -> tuple[str, ...]:
+    """Return all supported alert delivery channels."""
+    return ALERT_CHANNELS
+
+
 
 
 
