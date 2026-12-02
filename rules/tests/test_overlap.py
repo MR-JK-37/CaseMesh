@@ -75,6 +75,7 @@ from rules.overlap import (
     is_high_confidence_match,
     sort_cases_by_received_at_asc,
     sort_cases_by_received_at_desc,
+    sort_matches_by_score_asc,
     sort_matches_by_score_desc,
     get_highest_scoring_candidate,
     get_known_abbreviations,
@@ -1280,3 +1281,11 @@ def test_has_case_with_external_ref():
     assert has_case_with_external_ref([c1], " PG-2026/01 ") is True
     assert has_case_with_external_ref([c1], "OTHER") is False
     assert has_case_with_external_ref([c1], " ") is False
+
+
+def test_sort_matches_by_score_asc():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 70.0, "name")
+    m3 = ResolutionMatch("i3", 82.0, "name")
+    assert sort_matches_by_score_asc([m1, m2, m3]) == [m2, m3, m1]
+    assert sort_matches_by_score_asc([]) == []
