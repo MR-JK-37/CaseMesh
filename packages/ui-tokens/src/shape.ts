@@ -237,3 +237,7 @@ export function isValidSidebarStateKey(state: string): state is "collapsed" | "e
 export function getHeaderHeight(size: "compact" | "default" = "default"): number {
   return size === "compact" ? 48 : 64;
 }
+
+export function isValidHeaderSizeKey(size: string): size is "compact" | "default" {
+  return size === "compact" || size === "default";
+}
