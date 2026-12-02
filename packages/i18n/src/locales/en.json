@@ -39,6 +39,7 @@
   "common.descending": "Descending",
   "common.actions": "Actions",
   "common.createdAt": "Created at",
+  "common.updatedAt": "Updated at",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
