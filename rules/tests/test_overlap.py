@@ -30,6 +30,7 @@ from rules.overlap import (
     filter_cases_by_bureau_ids,
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
+    filter_cases_by_external_ref,
     filter_cases_by_matter_type,
     filter_cases_excluding_bureau,
     filter_cases_with_description,
@@ -1217,3 +1218,11 @@ def test_get_case_date_span_days():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert get_case_date_span_days([c1, c2]) == 20
     assert get_case_date_span_days([]) == 0
+
+
+def test_filter_cases_by_external_ref():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("pg-2026/01",), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("OTHER-2",), description=None, received_at=now)
+    assert filter_cases_by_external_ref([c1, c2], " PG-2026/01 ") == [c1]
+    assert filter_cases_by_external_ref([c1, c2], "  ") == []
