@@ -1110,3 +1110,17 @@ def get_case_date_span_days(
         return 0
     times = [c.received_at for c in cases]
     return (max(times) - min(times)).days
+
+
+def filter_cases_by_external_ref(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    ref: str,
+) -> list[CaseFacts]:
+    """Filter cases containing a normalized external reference matching ref."""
+    target = normalize_external_reference(ref)
+    if not target:
+        return []
+    return [
+        c for c in cases
+        if any(normalize_external_reference(r) == target for r in c.external_refs)
+    ]
