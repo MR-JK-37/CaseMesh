@@ -1177,3 +1177,10 @@ def has_case_with_external_ref(
         for c in cases
         for r in c.external_refs
     )
+
+
+def sort_matches_by_score_asc(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> list[ResolutionMatch]:
+    """Return resolution matches sorted by ascending confidence score."""
+    return sorted(matches, key=lambda m: m.score)
