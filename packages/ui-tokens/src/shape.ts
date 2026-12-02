@@ -225,3 +225,7 @@ export function getToastMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidToastSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getSidebarWidth(state: "collapsed" | "expanded" = "expanded"): number {
+  return state === "collapsed" ? 64 : 260;
+}
