@@ -492,3 +492,18 @@ def is_non_empty_string(value: object) -> bool:
 def sanitize_header_value(value: str) -> str:
     """Remove CR and LF characters to prevent HTTP header injection."""
     return value.replace("\r", "").replace("\n", "").strip()
+
+
+def is_valid_base64_string(value: str) -> bool:
+    """Return True if value is a valid non-empty Base64-encoded string."""
+    import base64
+    import binascii
+
+    cleaned = value.strip()
+    if not cleaned:
+        return False
+    try:
+        base64.b64decode(cleaned, validate=True)
+        return True
+    except (binascii.Error, ValueError):
+        return False
