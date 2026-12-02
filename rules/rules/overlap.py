@@ -1155,3 +1155,10 @@ def get_top_n_matches(
 ) -> list[ResolutionMatch]:
     """Return top N resolution matches ordered by descending confidence score."""
     return sorted(matches, key=lambda m: m.score, reverse=True)[:max(0, n)]
+
+
+def count_unique_institutions_in_matches(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> int:
+    """Count distinct non-empty institution_id values across resolution matches."""
+    return len({m.institution_id for m in matches if m.institution_id})
