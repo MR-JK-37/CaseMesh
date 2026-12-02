@@ -1162,3 +1162,18 @@ def count_unique_institutions_in_matches(
 ) -> int:
     """Count distinct non-empty institution_id values across resolution matches."""
     return len({m.institution_id for m in matches if m.institution_id})
+
+
+def has_case_with_external_ref(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    ref: str,
+) -> bool:
+    """Return True if any case contains a normalized external reference matching ref."""
+    target = normalize_external_reference(ref)
+    if not target:
+        return False
+    return any(
+        normalize_external_reference(r) == target
+        for c in cases
+        for r in c.external_refs
+    )
