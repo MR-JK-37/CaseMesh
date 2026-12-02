@@ -504,6 +504,20 @@ def get_all_alert_channels() -> tuple[str, ...]:
     return ALERT_CHANNELS
 
 
+CASE_LINK_TYPES = (
+    "duplicate",
+    "related",
+    "parent",
+    "child",
+    "transferred_from",
+)
+
+
+def is_valid_case_link_type(link_type: str | None) -> bool:
+    """Return True if link_type matches defined inter-case relationship kinds."""
+    return link_type in CASE_LINK_TYPES
+
+
 
 
 
