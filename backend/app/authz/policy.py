@@ -575,3 +575,8 @@ def has_own_region_scope(role: str, action: str) -> bool:
 def has_self_scope(role: str, action: str) -> bool:
     """Return True if role is scoped to Scope.SELF for the specified action."""
     return scope_for(role, action) == Scope.SELF
+
+
+def is_admin_role(role: str) -> bool:
+    """Return True if role holds top-level administrative authority."""
+    return role in ("super_admin", "competent_authority")
