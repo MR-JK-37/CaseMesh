@@ -1147,3 +1147,11 @@ def filter_candidates_by_institution_ids(
     """Filter institution candidates whose institution_id is in institution_ids."""
     id_set = set(institution_ids)
     return [c for c in candidates if c.institution_id in id_set]
+
+
+def get_top_n_matches(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    n: int,
+) -> list[ResolutionMatch]:
+    """Return top N resolution matches ordered by descending confidence score."""
+    return sorted(matches, key=lambda m: m.score, reverse=True)[:max(0, n)]
