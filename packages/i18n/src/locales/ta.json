@@ -40,6 +40,7 @@
   "common.actions": "செயல்கள்",
   "common.createdAt": "உருவாக்கப்பட்ட நேரம்",
   "common.updatedAt": "புதுப்பிக்கப்பட்ட நேரம்",
+  "common.noResults": "முடிவுகள் எதுவும் இல்லை",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
