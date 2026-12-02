@@ -229,3 +229,7 @@ export function isValidToastSizeKey(size: string): size is "sm" | "md" | "lg" {
 export function getSidebarWidth(state: "collapsed" | "expanded" = "expanded"): number {
   return state === "collapsed" ? 64 : 260;
 }
+
+export function isValidSidebarStateKey(state: string): state is "collapsed" | "expanded" {
+  return state === "collapsed" || state === "expanded";
+}
