@@ -42,6 +42,7 @@ from rules.overlap import (
     format_case_reference_summary,
     format_overlap_summary,
     get_all_category_names,
+    get_all_external_refs,
     get_average_resolution_score,
     get_candidate_by_id,
     get_candidate_by_permanent_id,
@@ -1226,3 +1227,11 @@ def test_filter_cases_by_external_ref():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("OTHER-2",), description=None, received_at=now)
     assert filter_cases_by_external_ref([c1, c2], " PG-2026/01 ") == [c1]
     assert filter_cases_by_external_ref([c1, c2], "  ") == []
+
+
+def test_get_all_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R2", "R1"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    assert get_all_external_refs([c1, c2]) == ("R1", "R2")
+    assert get_all_external_refs([]) == ()
