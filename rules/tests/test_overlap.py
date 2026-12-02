@@ -20,6 +20,7 @@ from rules.overlap import (
     count_candidates_with_state,
     count_shared_references,
     count_total_external_refs,
+    count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
     filter_candidates_by_permanent_id,
@@ -1262,3 +1263,11 @@ def test_get_top_n_matches():
     m3 = ResolutionMatch("i3", 85.0, "name")
     assert get_top_n_matches([m1, m2, m3], 2) == [m2, m3]
     assert get_top_n_matches([m1], 0) == []
+
+
+def test_count_unique_institutions_in_matches():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i1", 95.0, "permanent_id")
+    m3 = ResolutionMatch("i2", 85.0, "name")
+    assert count_unique_institutions_in_matches([m1, m2, m3]) == 2
+    assert count_unique_institutions_in_matches([]) == 0
