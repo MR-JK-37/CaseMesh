@@ -1124,3 +1124,10 @@ def filter_cases_by_external_ref(
         c for c in cases
         if any(normalize_external_reference(r) == target for r in c.external_refs)
     ]
+
+
+def get_all_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Return sorted unique non-empty external reference strings across cases."""
+    return tuple(sorted({r for c in cases for r in c.external_refs if r}))
