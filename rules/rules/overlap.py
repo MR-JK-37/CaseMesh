@@ -1131,3 +1131,10 @@ def get_all_external_refs(
 ) -> tuple[str, ...]:
     """Return sorted unique non-empty external reference strings across cases."""
     return tuple(sorted({r for c in cases for r in c.external_refs if r}))
+
+
+def count_cases_without_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases missing a non-empty description."""
+    return sum(1 for c in cases if c.description is None or not c.description.strip())
