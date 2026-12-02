@@ -24,6 +24,7 @@ from rules.overlap import (
     filter_candidates_by_min_score,
     filter_candidates_by_permanent_id,
     filter_candidates_by_district,
+    filter_candidates_by_institution_ids,
     filter_candidates_by_state,
     filter_candidates_with_permanent_id,
     filter_candidates_without_permanent_id,
@@ -1245,3 +1246,10 @@ def test_count_cases_without_description():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description="  ", received_at=now)
     assert count_cases_without_description([c1, c2, c3]) == 2
     assert count_cases_without_description([]) == 0
+
+
+def test_filter_candidates_by_institution_ids():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    c2 = InstitutionCandidate(institution_id="i2", name="B")
+    assert filter_candidates_by_institution_ids([c1, c2], {"i2"}) == [c2]
+    assert filter_candidates_by_institution_ids([c1, c2], set()) == []
