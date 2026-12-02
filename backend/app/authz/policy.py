@@ -580,3 +580,8 @@ def has_self_scope(role: str, action: str) -> bool:
 def is_admin_role(role: str) -> bool:
     """Return True if role holds top-level administrative authority."""
     return role in ("super_admin", "competent_authority")
+
+
+def count_role_permissions(role: str) -> int:
+    """Return the number of distinct actions permitted for the given role."""
+    return len(ROLES_PERMISSIONS.get(role, {}))
