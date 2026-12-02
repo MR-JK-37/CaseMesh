@@ -1138,3 +1138,12 @@ def count_cases_without_description(
 ) -> int:
     """Count cases missing a non-empty description."""
     return sum(1 for c in cases if c.description is None or not c.description.strip())
+
+
+def filter_candidates_by_institution_ids(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    institution_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates whose institution_id is in institution_ids."""
+    id_set = set(institution_ids)
+    return [c for c in candidates if c.institution_id in id_set]
