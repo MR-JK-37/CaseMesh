@@ -507,3 +507,11 @@ def is_valid_base64_string(value: str) -> bool:
         return True
     except (binascii.Error, ValueError):
         return False
+
+
+def redact_bearer_token(header_value: str) -> str:
+    """Redact the credential portion of an Authorization Bearer header for safe logging."""
+    stripped = header_value.strip()
+    if stripped.lower().startswith("bearer "):
+        return "Bearer ****"
+    return "****"
