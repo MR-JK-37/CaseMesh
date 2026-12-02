@@ -90,6 +90,7 @@ from rules.overlap import (
     has_any_overlap_reasons,
     has_any_shared_external_reference,
     has_case_id,
+    has_case_with_external_ref,
     has_case_with_matter_type,
     has_description,
     has_distinct_bureau_pair,
@@ -1271,3 +1272,11 @@ def test_count_unique_institutions_in_matches():
     m3 = ResolutionMatch("i2", 85.0, "name")
     assert count_unique_institutions_in_matches([m1, m2, m3]) == 2
     assert count_unique_institutions_in_matches([]) == 0
+
+
+def test_has_case_with_external_ref():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("pg-2026/01",), description=None, received_at=now)
+    assert has_case_with_external_ref([c1], " PG-2026/01 ") is True
+    assert has_case_with_external_ref([c1], "OTHER") is False
+    assert has_case_with_external_ref([c1], " ") is False
