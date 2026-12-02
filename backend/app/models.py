@@ -518,6 +518,11 @@ def is_valid_case_link_type(link_type: str | None) -> bool:
     return link_type in CASE_LINK_TYPES
 
 
+def get_all_case_link_types() -> tuple[str, ...]:
+    """Return all defined inter-case link relationship types."""
+    return CASE_LINK_TYPES
+
+
 
 
 
