@@ -41,6 +41,7 @@
   "common.createdAt": "Created at",
   "common.updatedAt": "Updated at",
   "common.noResults": "No results found",
+  "common.loadingData": "Loading data…",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
