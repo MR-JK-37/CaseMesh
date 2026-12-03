@@ -1184,3 +1184,11 @@ def sort_matches_by_score_asc(
 ) -> list[ResolutionMatch]:
     """Return resolution matches sorted by ascending confidence score."""
     return sorted(matches, key=lambda m: m.score)
+
+
+def filter_cases_by_received_after(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    cutoff: datetime,
+) -> list[CaseFacts]:
+    """Filter cases received on or after the specified cutoff timestamp."""
+    return [c for c in cases if c.received_at >= cutoff]
