@@ -590,3 +590,8 @@ def count_role_permissions(role: str) -> int:
 def is_system_role(role: str) -> bool:
     """Return True if role represents an automated internal system actor."""
     return role == "system"
+
+
+def is_auditor_role(role: str) -> bool:
+    """Return True if role represents a read-only compliance auditor."""
+    return role == "auditor"
