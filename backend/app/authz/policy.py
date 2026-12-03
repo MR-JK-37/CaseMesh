@@ -600,3 +600,8 @@ def is_auditor_role(role: str) -> bool:
 def is_bureau_operational_role(role: str) -> bool:
     """Return True if role is a bureau-level case handling role."""
     return role in ("bureau_head", "case_officer")
+
+
+def get_roles_for_action(action: str) -> tuple[str, ...]:
+    """Return tuple of role names granted permission for the specified action."""
+    return tuple(r for r, perms in ROLES_PERMISSIONS.items() if action in perms)
