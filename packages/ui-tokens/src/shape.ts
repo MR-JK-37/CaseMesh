@@ -247,3 +247,7 @@ export function getTabHeight(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 48;
   return 40;
 }
+
+export function isValidTabSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
