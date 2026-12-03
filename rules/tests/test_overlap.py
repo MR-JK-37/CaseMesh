@@ -35,6 +35,7 @@ from rules.overlap import (
     filter_cases_by_date_range,
     filter_cases_by_external_ref,
     filter_cases_by_matter_type,
+    filter_cases_by_received_after,
     filter_cases_excluding_bureau,
     filter_cases_with_description,
     filter_cases_with_external_refs,
@@ -1289,3 +1290,13 @@ def test_sort_matches_by_score_asc():
     m3 = ResolutionMatch("i3", 82.0, "name")
     assert sort_matches_by_score_asc([m1, m2, m3]) == [m2, m3, m1]
     assert sort_matches_by_score_asc([]) == []
+
+
+def test_filter_cases_by_received_after():
+    t1 = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 15, tzinfo=dt.timezone.utc)
+    cutoff = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert filter_cases_by_received_after([c1, c2], cutoff) == [c2]
+    assert filter_cases_by_received_after([], cutoff) == []
