@@ -251,3 +251,9 @@ export function getTabHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidTabSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getPopoverMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 240;
+  if (size === "lg") return 420;
+  return 320;
+}
