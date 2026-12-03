@@ -93,6 +93,7 @@ from rules.overlap import (
     get_top_candidate_score,
     get_top_n_candidates,
     get_top_n_matches,
+    get_total_description_length,
     get_unique_matter_types,
     has_any_overlap_reasons,
     has_any_shared_external_reference,
@@ -1354,3 +1355,12 @@ def test_has_duplicate_institution_ids():
     assert has_duplicate_institution_ids([c1, c2, c3]) is True
     assert has_duplicate_institution_ids([c1, c2]) is False
     assert has_duplicate_institution_ids([]) is False
+
+
+def test_get_total_description_length():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=" abc ", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="12", received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_total_description_length([c1, c2, c3]) == 5
+    assert get_total_description_length([]) == 0
