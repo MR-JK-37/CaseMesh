@@ -554,6 +554,11 @@ def is_valid_institution_verification_status(status: str | None) -> bool:
     return status in INSTITUTION_VERIFICATION_STATUSES
 
 
+def get_all_institution_verification_statuses() -> tuple[str, ...]:
+    """Return all defined institution verification statuses."""
+    return INSTITUTION_VERIFICATION_STATUSES
+
+
 
 
 
