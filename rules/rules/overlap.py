@@ -1241,3 +1241,10 @@ def has_duplicate_institution_ids(
             return True
         seen.add(c.institution_id)
     return False
+
+
+def get_total_description_length(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return total trimmed character count across all non-empty case descriptions."""
+    return sum(len(c.description.strip()) for c in cases if c.description)
