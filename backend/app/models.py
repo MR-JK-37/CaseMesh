@@ -536,6 +536,11 @@ def is_valid_outbox_event_status(status: str | None) -> bool:
     return status in OUTBOX_EVENT_STATUSES
 
 
+def get_all_outbox_event_statuses() -> tuple[str, ...]:
+    """Return all defined outbox event relay statuses."""
+    return OUTBOX_EVENT_STATUSES
+
+
 
 
 
