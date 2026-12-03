@@ -554,3 +554,10 @@ def mask_token_prefix(token: str) -> str:
 def is_valid_utc_offset_minutes(offset: int) -> bool:
     """Return True if offset is an integer UTC offset within [-720, 840] minutes."""
     return isinstance(offset, int) and not isinstance(offset, bool) and -720 <= offset <= 840
+
+
+def normalize_tag_slug(tag: str) -> str:
+    """Normalize arbitrary tag label into a lowercase hyphenated slug."""
+    import re
+
+    return re.sub(r"[^a-z0-9-]+", "-", tag.strip().lower()).strip("-")
