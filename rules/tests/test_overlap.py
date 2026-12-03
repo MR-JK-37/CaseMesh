@@ -102,6 +102,7 @@ from rules.overlap import (
     has_description,
     has_distinct_bureau_pair,
     has_duplicate_case_ids,
+    has_duplicate_institution_ids,
     has_matching_district_and_state,
     has_matching_permanent_id,
     has_matching_receipt_year,
@@ -1344,3 +1345,12 @@ def test_get_match_scores():
     m2 = ResolutionMatch("i2", 95.0, "permanent_id")
     assert get_match_scores([m1, m2]) == (70.0, 95.0)
     assert get_match_scores([]) == ()
+
+
+def test_has_duplicate_institution_ids():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    c2 = InstitutionCandidate(institution_id="i2", name="B")
+    c3 = InstitutionCandidate(institution_id="i1", name="A dup")
+    assert has_duplicate_institution_ids([c1, c2, c3]) is True
+    assert has_duplicate_institution_ids([c1, c2]) is False
+    assert has_duplicate_institution_ids([]) is False
