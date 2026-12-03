@@ -71,6 +71,7 @@ from rules.overlap import (
     get_external_refs_by_case_id,
     get_latest_case_receipt_time,
     get_lowest_scoring_match,
+    get_match_scores,
     get_median_resolution_score,
     get_resolution_score_range,
     get_unique_bureau_ids,
@@ -1336,3 +1337,10 @@ def test_filter_matches_by_institution_id():
     m2 = ResolutionMatch("i2", 80.0, "name")
     assert filter_matches_by_institution_id([m1, m2], "i1") == [m1]
     assert filter_matches_by_institution_id([], "i1") == []
+
+
+def test_get_match_scores():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert get_match_scores([m1, m2]) == (70.0, 95.0)
+    assert get_match_scores([]) == ()
