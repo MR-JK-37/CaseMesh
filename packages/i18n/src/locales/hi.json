@@ -42,6 +42,7 @@
   "common.updatedAt": "अपडेट समय",
   "common.noResults": "कोई परिणाम नहीं मिला",
   "common.loadingData": "डेटा लोड हो रहा है…",
+  "common.retryAction": "पुनः प्रयास करें",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
