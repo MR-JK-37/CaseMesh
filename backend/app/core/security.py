@@ -549,3 +549,8 @@ def mask_token_prefix(token: str) -> str:
     if len(cleaned) < 6:
         return "****"
     return f"{cleaned[:4]}****"
+
+
+def is_valid_utc_offset_minutes(offset: int) -> bool:
+    """Return True if offset is an integer UTC offset within [-720, 840] minutes."""
+    return isinstance(offset, int) and not isinstance(offset, bool) and -720 <= offset <= 840
