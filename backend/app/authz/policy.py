@@ -585,3 +585,8 @@ def is_admin_role(role: str) -> bool:
 def count_role_permissions(role: str) -> int:
     """Return the number of distinct actions permitted for the given role."""
     return len(ROLES_PERMISSIONS.get(role, {}))
+
+
+def is_system_role(role: str) -> bool:
+    """Return True if role represents an automated internal system actor."""
+    return role == "system"
