@@ -595,3 +595,8 @@ def is_system_role(role: str) -> bool:
 def is_auditor_role(role: str) -> bool:
     """Return True if role represents a read-only compliance auditor."""
     return role == "auditor"
+
+
+def is_bureau_operational_role(role: str) -> bool:
+    """Return True if role is a bureau-level case handling role."""
+    return role in ("bureau_head", "case_officer")
