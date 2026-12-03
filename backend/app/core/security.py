@@ -541,3 +541,11 @@ def is_valid_url_path_safe(path: str) -> bool:
         return False
     parts = [p for p in path.replace("\\", "/").split("/") if p]
     return ".." not in parts
+
+
+def mask_token_prefix(token: str) -> str:
+    """Mask a secret token leaving only the first 4 characters visible."""
+    cleaned = token.strip()
+    if len(cleaned) < 6:
+        return "****"
+    return f"{cleaned[:4]}****"
