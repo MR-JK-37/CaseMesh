@@ -523,6 +523,19 @@ def get_all_case_link_types() -> tuple[str, ...]:
     return CASE_LINK_TYPES
 
 
+OUTBOX_EVENT_STATUSES = (
+    "pending",
+    "relayed",
+    "failed",
+    "dead_letter",
+)
+
+
+def is_valid_outbox_event_status(status: str | None) -> bool:
+    """Return True if outbox event status matches defined relay lifecycle states."""
+    return status in OUTBOX_EVENT_STATUSES
+
+
 
 
 
