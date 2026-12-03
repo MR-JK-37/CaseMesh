@@ -1229,3 +1229,15 @@ def get_match_scores(
 ) -> tuple[float, ...]:
     """Extract ordered tuple of confidence scores from resolution matches."""
     return tuple(m.score for m in matches)
+
+
+def has_duplicate_institution_ids(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if any institution_id appears more than once in candidates."""
+    seen: set[str] = set()
+    for c in candidates:
+        if c.institution_id in seen:
+            return True
+        seen.add(c.institution_id)
+    return False
