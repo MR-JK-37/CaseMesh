@@ -241,3 +241,9 @@ export function getHeaderHeight(size: "compact" | "default" = "default"): number
 export function isValidHeaderSizeKey(size: string): size is "compact" | "default" {
   return size === "compact" || size === "default";
 }
+
+export function getTabHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 32;
+  if (size === "lg") return 48;
+  return 40;
+}
