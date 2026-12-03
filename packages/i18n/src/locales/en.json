@@ -42,6 +42,7 @@
   "common.updatedAt": "Updated at",
   "common.noResults": "No results found",
   "common.loadingData": "Loading data…",
+  "common.retryAction": "Try again",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
