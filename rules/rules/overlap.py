@@ -1192,3 +1192,11 @@ def filter_cases_by_received_after(
 ) -> list[CaseFacts]:
     """Filter cases received on or after the specified cutoff timestamp."""
     return [c for c in cases if c.received_at >= cutoff]
+
+
+def filter_cases_by_received_before(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    cutoff: datetime,
+) -> list[CaseFacts]:
+    """Filter cases received on or before the specified cutoff timestamp."""
+    return [c for c in cases if c.received_at <= cutoff]
