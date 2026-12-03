@@ -541,6 +541,19 @@ def get_all_outbox_event_statuses() -> tuple[str, ...]:
     return OUTBOX_EVENT_STATUSES
 
 
+INSTITUTION_VERIFICATION_STATUSES = (
+    "unverified",
+    "pending_review",
+    "verified",
+    "rejected",
+)
+
+
+def is_valid_institution_verification_status(status: str | None) -> bool:
+    """Return True if status matches defined institution verification states."""
+    return status in INSTITUTION_VERIFICATION_STATUSES
+
+
 
 
 
