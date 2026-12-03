@@ -135,3 +135,7 @@ export function getInkMutedColor(theme: "light" | "dark" = "light"): string {
 export function getCanvasColor(theme: "light" | "dark" = "light"): string {
   return canvas[theme];
 }
+
+export function getFocusRingStyle(theme: "light" | "dark" = "light"): string {
+  return focusRing[theme];
+}
