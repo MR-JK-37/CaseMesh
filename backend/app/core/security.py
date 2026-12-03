@@ -533,3 +533,11 @@ def normalize_indian_mobile_number(phone: str) -> str:
     if compact.startswith("+91") and len(compact) == 13:
         return compact[3:]
     return compact
+
+
+def is_valid_url_path_safe(path: str) -> bool:
+    """Return True if path contains no directory traversal segments or null bytes."""
+    if "\x00" in path:
+        return False
+    parts = [p for p in path.replace("\\", "/").split("/") if p]
+    return ".." not in parts
