@@ -1200,3 +1200,10 @@ def filter_cases_by_received_before(
 ) -> list[CaseFacts]:
     """Filter cases received on or before the specified cutoff timestamp."""
     return [c for c in cases if c.received_at <= cutoff]
+
+
+def count_cases_with_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases that have at least one external reference."""
+    return sum(1 for c in cases if bool(c.external_refs))
