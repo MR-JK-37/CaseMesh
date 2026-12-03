@@ -257,3 +257,7 @@ export function getPopoverMaxWidth(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 420;
   return 320;
 }
+
+export function isValidPopoverSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
