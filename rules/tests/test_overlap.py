@@ -54,6 +54,7 @@ from rules.overlap import (
     get_candidate_by_permanent_id,
     get_candidate_districts,
     get_candidate_ids,
+    get_candidate_institution_ids,
     get_candidate_institution_names,
     get_candidate_permanent_ids,
     get_candidate_names_by_state,
@@ -1320,3 +1321,10 @@ def test_count_cases_with_external_refs():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert count_cases_with_external_refs([c1, c2]) == 1
     assert count_cases_with_external_refs([]) == 0
+
+
+def test_get_candidate_institution_ids():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    c2 = InstitutionCandidate(institution_id="i2", name="B")
+    assert get_candidate_institution_ids([c1, c2]) == ("i1", "i2")
+    assert get_candidate_institution_ids([]) == ()
