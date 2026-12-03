@@ -1214,3 +1214,11 @@ def get_candidate_institution_ids(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of institution_id strings from candidates."""
     return tuple(c.institution_id for c in candidates)
+
+
+def filter_matches_by_institution_id(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_id: str,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches to those referencing institution_id."""
+    return [m for m in matches if m.institution_id == institution_id]
