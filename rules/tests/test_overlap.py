@@ -43,6 +43,7 @@ from rules.overlap import (
     filter_cases_with_external_refs,
     filter_cases_without_description,
     filter_matches_below_score,
+    filter_matches_by_institution_id,
     filter_matches_by_min_score,
     filter_matches_by_reason,
     format_case_reference_summary,
@@ -1328,3 +1329,10 @@ def test_get_candidate_institution_ids():
     c2 = InstitutionCandidate(institution_id="i2", name="B")
     assert get_candidate_institution_ids([c1, c2]) == ("i1", "i2")
     assert get_candidate_institution_ids([]) == ()
+
+
+def test_filter_matches_by_institution_id():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    assert filter_matches_by_institution_id([m1, m2], "i1") == [m1]
+    assert filter_matches_by_institution_id([], "i1") == []
