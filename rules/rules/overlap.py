@@ -1222,3 +1222,10 @@ def filter_matches_by_institution_id(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches to those referencing institution_id."""
     return [m for m in matches if m.institution_id == institution_id]
+
+
+def get_match_scores(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[float, ...]:
+    """Extract ordered tuple of confidence scores from resolution matches."""
+    return tuple(m.score for m in matches)
