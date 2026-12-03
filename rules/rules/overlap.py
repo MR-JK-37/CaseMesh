@@ -1207,3 +1207,10 @@ def count_cases_with_external_refs(
 ) -> int:
     """Count cases that have at least one external reference."""
     return sum(1 for c in cases if bool(c.external_refs))
+
+
+def get_candidate_institution_ids(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of institution_id strings from candidates."""
+    return tuple(c.institution_id for c in candidates)
