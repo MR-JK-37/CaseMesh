@@ -39,6 +39,7 @@ from rules.overlap import (
     filter_cases_by_received_after,
     filter_cases_by_received_before,
     filter_cases_excluding_bureau,
+    filter_cases_with_bureau,
     filter_cases_with_description,
     filter_cases_with_external_refs,
     filter_cases_without_description,
@@ -1364,3 +1365,12 @@ def test_get_total_description_length():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_total_description_length([c1, c2, c3]) == 5
     assert get_total_description_length([]) == 0
+
+
+def test_filter_cases_with_bureau():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="  ", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_with_bureau([c1, c2, c3]) == [c1]
+    assert filter_cases_with_bureau([]) == []
