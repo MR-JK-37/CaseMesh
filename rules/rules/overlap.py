@@ -1269,3 +1269,14 @@ def count_cases_with_bureau(
 ) -> int:
     """Count cases assigned to a non-empty bureau_id."""
     return sum(1 for c in cases if c.bureau_id is not None and bool(c.bureau_id.strip()))
+
+
+def get_candidate_names_by_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    district: str,
+) -> tuple[str, ...]:
+    """Return institution names for candidates located in the specified district."""
+    target = district.strip().lower()
+    if not target:
+        return ()
+    return tuple(c.name for c in candidates if c.district and c.district.strip().lower() == target)
