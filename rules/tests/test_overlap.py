@@ -82,6 +82,7 @@ from rules.overlap import (
     get_unique_bureau_ids,
     get_unique_match_reasons,
     has_any_high_confidence_match,
+    has_any_match_for_institution,
     has_candidate_with_permanent_id,
     is_high_confidence_match,
     sort_cases_by_received_at_asc,
@@ -1409,3 +1410,10 @@ def test_filter_matches_above_score():
     m2 = ResolutionMatch("i2", 95.0, "permanent_id")
     assert filter_matches_above_score([m1, m2], 80.0) == [m2]
     assert filter_matches_above_score([], 80.0) == []
+
+
+def test_has_any_match_for_institution():
+    m1 = ResolutionMatch("i1", 90.0, "name")
+    assert has_any_match_for_institution([m1], "i1") is True
+    assert has_any_match_for_institution([m1], "i2") is False
+    assert has_any_match_for_institution([], "i1") is False
