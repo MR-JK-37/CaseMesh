@@ -1280,3 +1280,11 @@ def get_candidate_names_by_district(
     if not target:
         return ()
     return tuple(c.name for c in candidates if c.district and c.district.strip().lower() == target)
+
+
+def filter_matches_above_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches to those strictly above min_score."""
+    return [m for m in matches if m.score > min_score]
