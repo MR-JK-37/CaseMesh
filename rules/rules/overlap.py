@@ -1288,3 +1288,11 @@ def filter_matches_above_score(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches to those strictly above min_score."""
     return [m for m in matches if m.score > min_score]
+
+
+def has_any_match_for_institution(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_id: str,
+) -> bool:
+    """Return True if any resolution match references institution_id."""
+    return any(m.institution_id == institution_id for m in matches)
