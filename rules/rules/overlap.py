@@ -1255,3 +1255,10 @@ def filter_cases_with_bureau(
 ) -> list[CaseFacts]:
     """Filter cases to those assigned to a non-empty bureau_id."""
     return [c for c in cases if c.bureau_id is not None and bool(c.bureau_id.strip())]
+
+
+def filter_cases_without_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases missing a non-empty bureau_id."""
+    return [c for c in cases if c.bureau_id is None or not c.bureau_id.strip()]
