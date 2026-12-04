@@ -615,3 +615,8 @@ def is_regional_role(role: str) -> bool:
 def is_registry_role(role: str) -> bool:
     """Return True if role represents a registry intake operator."""
     return role == "registry_operator"
+
+
+def is_nodal_pg_role(role: str) -> bool:
+    """Return True if role represents a nodal public grievance officer."""
+    return role == "nodal_pg_officer"
