@@ -561,3 +561,8 @@ def normalize_tag_slug(tag: str) -> str:
     import re
 
     return re.sub(r"[^a-z0-9-]+", "-", tag.strip().lower()).strip("-")
+
+
+def is_valid_http_method(method: str) -> bool:
+    """Return True if method is a standard HTTP request method."""
+    return method.strip().upper() in ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
