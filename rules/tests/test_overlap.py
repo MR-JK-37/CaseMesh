@@ -9,6 +9,7 @@ from rules.overlap import (
     calculate_token_jaccard,
     count_cases_by_bureau,
     count_cases_by_matter_type,
+    count_cases_with_bureau,
     count_cases_with_description,
     count_cases_with_external_refs,
     count_cases_without_description,
@@ -1384,3 +1385,11 @@ def test_filter_cases_without_bureau():
     c3 = CaseFacts(case_id="c3", bureau_id="  ", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_without_bureau([c1, c2, c3]) == [c2, c3]
     assert filter_cases_without_bureau([]) == []
+
+
+def test_count_cases_with_bureau():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert count_cases_with_bureau([c1, c2]) == 1
+    assert count_cases_with_bureau([]) == 0
