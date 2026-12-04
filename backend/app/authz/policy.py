@@ -605,3 +605,8 @@ def is_bureau_operational_role(role: str) -> bool:
 def get_roles_for_action(action: str) -> tuple[str, ...]:
     """Return tuple of role names granted permission for the specified action."""
     return tuple(r for r, perms in ROLES_PERMISSIONS.items() if action in perms)
+
+
+def is_regional_role(role: str) -> bool:
+    """Return True if role represents a regional office officer."""
+    return role == "regional_officer"
