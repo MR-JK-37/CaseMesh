@@ -54,6 +54,7 @@ from rules.overlap import (
     format_overlap_summary,
     get_all_category_names,
     get_all_external_refs,
+    get_average_external_refs_per_case,
     get_average_resolution_score,
     get_candidate_by_id,
     get_candidate_by_permanent_id,
@@ -1417,3 +1418,11 @@ def test_has_any_match_for_institution():
     assert has_any_match_for_institution([m1], "i1") is True
     assert has_any_match_for_institution([m1], "i2") is False
     assert has_any_match_for_institution([], "i1") is False
+
+
+def test_get_average_external_refs_per_case():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_average_external_refs_per_case([c1, c2]) == 1.0
+    assert get_average_external_refs_per_case([]) == 0.0
