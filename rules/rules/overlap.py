@@ -1248,3 +1248,10 @@ def get_total_description_length(
 ) -> int:
     """Return total trimmed character count across all non-empty case descriptions."""
     return sum(len(c.description.strip()) for c in cases if c.description)
+
+
+def filter_cases_with_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases to those assigned to a non-empty bureau_id."""
+    return [c for c in cases if c.bureau_id is not None and bool(c.bureau_id.strip())]
