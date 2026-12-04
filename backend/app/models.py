@@ -590,6 +590,11 @@ def is_valid_queue_priority(priority: str | None) -> bool:
     return priority in QUEUE_PRIORITIES
 
 
+def get_all_queue_priorities() -> tuple[str, ...]:
+    """Return all defined background job queue priorities."""
+    return QUEUE_PRIORITIES
+
+
 
 
 
