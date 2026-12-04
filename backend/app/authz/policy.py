@@ -620,3 +620,8 @@ def is_registry_role(role: str) -> bool:
 def is_nodal_pg_role(role: str) -> bool:
     """Return True if role represents a nodal public grievance officer."""
     return role == "nodal_pg_officer"
+
+
+def get_all_defined_roles() -> tuple[str, ...]:
+    """Return tuple of all role identifiers registered in ROLES_PERMISSIONS."""
+    return tuple(ROLES_PERMISSIONS.keys())
