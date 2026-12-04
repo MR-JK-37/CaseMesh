@@ -610,3 +610,8 @@ def get_roles_for_action(action: str) -> tuple[str, ...]:
 def is_regional_role(role: str) -> bool:
     """Return True if role represents a regional office officer."""
     return role == "regional_officer"
+
+
+def is_registry_role(role: str) -> bool:
+    """Return True if role represents a registry intake operator."""
+    return role == "registry_operator"
