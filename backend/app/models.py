@@ -577,6 +577,19 @@ def get_all_attachment_statuses() -> tuple[str, ...]:
     return ATTACHMENT_STATUSES
 
 
+QUEUE_PRIORITIES = (
+    "immediate",
+    "high",
+    "standard",
+    "deferred",
+)
+
+
+def is_valid_queue_priority(priority: str | None) -> bool:
+    """Return True if queue priority matches defined background job lanes."""
+    return priority in QUEUE_PRIORITIES
+
+
 
 
 
