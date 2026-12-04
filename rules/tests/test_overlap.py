@@ -110,6 +110,7 @@ from rules.overlap import (
     has_description,
     has_distinct_bureau_pair,
     has_duplicate_case_ids,
+    has_duplicate_external_refs_in_case,
     has_duplicate_institution_ids,
     has_matching_district_and_state,
     has_matching_permanent_id,
@@ -1426,3 +1427,11 @@ def test_get_average_external_refs_per_case():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_average_external_refs_per_case([c1, c2]) == 1.0
     assert get_average_external_refs_per_case([]) == 0.0
+
+
+def test_has_duplicate_external_refs_in_case():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R1"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    assert has_duplicate_external_refs_in_case(c1) is True
+    assert has_duplicate_external_refs_in_case(c2) is False
