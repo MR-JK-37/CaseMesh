@@ -559,6 +559,19 @@ def get_all_institution_verification_statuses() -> tuple[str, ...]:
     return INSTITUTION_VERIFICATION_STATUSES
 
 
+ATTACHMENT_STATUSES = (
+    "uploaded",
+    "scanned_clean",
+    "quarantined",
+    "deleted",
+)
+
+
+def is_valid_attachment_status(status: str | None) -> bool:
+    """Return True if attachment status matches defined file scan lifecycle states."""
+    return status in ATTACHMENT_STATUSES
+
+
 
 
 
