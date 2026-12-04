@@ -572,6 +572,11 @@ def is_valid_attachment_status(status: str | None) -> bool:
     return status in ATTACHMENT_STATUSES
 
 
+def get_all_attachment_statuses() -> tuple[str, ...]:
+    """Return all defined attachment file scan statuses."""
+    return ATTACHMENT_STATUSES
+
+
 
 
 
