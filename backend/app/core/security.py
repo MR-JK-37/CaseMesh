@@ -574,3 +574,10 @@ def mask_secret_key(secret: str) -> str:
     if len(cleaned) < 8:
         return "****"
     return f"****{cleaned[-4:]}"
+
+
+def is_valid_semantic_version(version: str) -> bool:
+    """Validate whether string conforms to MAJOR.MINOR.PATCH semantic version format."""
+    import re
+
+    return bool(re.match(r"^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$", version.strip()))
