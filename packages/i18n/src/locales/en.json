@@ -44,6 +44,7 @@
   "common.loadingData": "Loading data…",
   "common.retryAction": "Try again",
   "common.selectOption": "Select an option",
+  "common.requiredField": "Required",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
