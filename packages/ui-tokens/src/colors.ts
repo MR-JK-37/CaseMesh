@@ -139,3 +139,7 @@ export function getCanvasColor(theme: "light" | "dark" = "light"): string {
 export function getFocusRingStyle(theme: "light" | "dark" = "light"): string {
   return focusRing[theme];
 }
+
+export function getGradientText(): string {
+  return gradText;
+}
