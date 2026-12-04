@@ -566,3 +566,11 @@ def normalize_tag_slug(tag: str) -> str:
 def is_valid_http_method(method: str) -> bool:
     """Return True if method is a standard HTTP request method."""
     return method.strip().upper() in ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS")
+
+
+def mask_secret_key(secret: str) -> str:
+    """Mask secret key leaving only the final 4 characters visible."""
+    cleaned = secret.strip()
+    if len(cleaned) < 8:
+        return "****"
+    return f"****{cleaned[-4:]}"
