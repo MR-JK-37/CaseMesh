@@ -45,6 +45,7 @@ from rules.overlap import (
     filter_cases_with_description,
     filter_cases_with_external_refs,
     filter_cases_without_description,
+    filter_matches_above_score,
     filter_matches_below_score,
     filter_matches_by_institution_id,
     filter_matches_by_min_score,
@@ -1401,3 +1402,10 @@ def test_get_candidate_names_by_district():
     c2 = InstitutionCandidate(institution_id="i2", name="Inst B", district="Mumbai")
     assert get_candidate_names_by_district([c1, c2], "pune") == ("Inst A",)
     assert get_candidate_names_by_district([c1, c2], " ") == ()
+
+
+def test_filter_matches_above_score():
+    m1 = ResolutionMatch("i1", 80.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert filter_matches_above_score([m1, m2], 80.0) == [m2]
+    assert filter_matches_above_score([], 80.0) == []
