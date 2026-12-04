@@ -1296,3 +1296,12 @@ def has_any_match_for_institution(
 ) -> bool:
     """Return True if any resolution match references institution_id."""
     return any(m.institution_id == institution_id for m in matches)
+
+
+def get_average_external_refs_per_case(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> float:
+    """Return mean number of external references per case, or 0.0 if empty."""
+    if not cases:
+        return 0.0
+    return sum(len(c.external_refs) for c in cases) / len(cases)
