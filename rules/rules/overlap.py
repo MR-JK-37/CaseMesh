@@ -1305,3 +1305,8 @@ def get_average_external_refs_per_case(
     if not cases:
         return 0.0
     return sum(len(c.external_refs) for c in cases) / len(cases)
+
+
+def has_duplicate_external_refs_in_case(case: CaseFacts) -> bool:
+    """Return True if case.external_refs contains duplicate reference entries."""
+    return len(case.external_refs) != len(set(case.external_refs))
