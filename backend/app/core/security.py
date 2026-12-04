@@ -581,3 +581,10 @@ def is_valid_semantic_version(version: str) -> bool:
     import re
 
     return bool(re.match(r"^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$", version.strip()))
+
+
+def strip_html_tags(text: str) -> str:
+    """Remove inline HTML/XML tag markup from plain-text display fields."""
+    import re
+
+    return re.sub(r"<[^>]+>", "", text)
