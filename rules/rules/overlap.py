@@ -1262,3 +1262,10 @@ def filter_cases_without_bureau(
 ) -> list[CaseFacts]:
     """Filter cases missing a non-empty bureau_id."""
     return [c for c in cases if c.bureau_id is None or not c.bureau_id.strip()]
+
+
+def count_cases_with_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases assigned to a non-empty bureau_id."""
+    return sum(1 for c in cases if c.bureau_id is not None and bool(c.bureau_id.strip()))
