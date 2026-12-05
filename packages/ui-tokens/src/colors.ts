@@ -143,3 +143,7 @@ export function getFocusRingStyle(theme: "light" | "dark" = "light"): string {
 export function getGradientText(): string {
   return gradText;
 }
+
+export function getGradientDeco(): string {
+  return gradDeco;
+}
