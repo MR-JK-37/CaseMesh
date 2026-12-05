@@ -45,6 +45,7 @@
   "common.retryAction": "पुनः प्रयास करें",
   "common.selectOption": "एक विकल्प चुनें",
   "common.requiredField": "आवश्यक",
+  "common.optionalField": "वैकल्पिक",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
