@@ -635,3 +635,8 @@ def is_senior_management_role(role: str) -> bool:
 def is_bureau_head_role(role: str) -> bool:
     """Return True if role represents a bureau head."""
     return role == "bureau_head"
+
+
+def is_case_officer_role(role: str) -> bool:
+    """Return True if role represents a bureau case officer."""
+    return role == "case_officer"
