@@ -1367,3 +1367,11 @@ def count_cases_received_after(
 ) -> int:
     """Count cases received on or after the specified cutoff timestamp."""
     return sum(1 for c in cases if c.received_at >= cutoff)
+
+
+def count_cases_received_before(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    cutoff: datetime,
+) -> int:
+    """Count cases received on or before the specified cutoff timestamp."""
+    return sum(1 for c in cases if c.received_at <= cutoff)
