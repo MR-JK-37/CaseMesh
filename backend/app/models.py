@@ -607,6 +607,11 @@ def is_valid_audit_outcome(outcome: str | None) -> bool:
     return outcome in AUDIT_OUTCOMES
 
 
+def get_all_audit_outcomes() -> tuple[str, ...]:
+    """Return all canonical audit log outcome values."""
+    return AUDIT_OUTCOMES
+
+
 
 
 
