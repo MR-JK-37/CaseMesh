@@ -1359,3 +1359,11 @@ def get_matches_for_institution_ids(
 def is_score_within_range(score: float, min_score: float, max_score: float) -> bool:
     """Return True if score falls inclusively between min_score and max_score."""
     return min_score <= score <= max_score
+
+
+def count_cases_received_after(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    cutoff: datetime,
+) -> int:
+    """Count cases received on or after the specified cutoff timestamp."""
+    return sum(1 for c in cases if c.received_at >= cutoff)
