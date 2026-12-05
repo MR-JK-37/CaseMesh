@@ -588,3 +588,10 @@ def strip_html_tags(text: str) -> str:
     import re
 
     return re.sub(r"<[^>]+>", "", text)
+
+
+def is_valid_hex_string(value: str) -> bool:
+    """Return True if value is a non-empty hexadecimal string."""
+    import re
+
+    return bool(re.match(r"^[0-9a-fA-F]+$", value.strip()))
