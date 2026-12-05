@@ -1338,3 +1338,10 @@ def filter_candidates_with_state(
 ) -> list[InstitutionCandidate]:
     """Filter institution candidates that specify a non-empty state."""
     return [c for c in candidates if c.state is not None and bool(c.state.strip())]
+
+
+def filter_candidates_with_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates that specify a non-empty district."""
+    return [c for c in candidates if c.district is not None and bool(c.district.strip())]
