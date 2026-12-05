@@ -91,6 +91,7 @@ from rules.overlap import (
     has_any_match_for_institution,
     has_candidate_with_permanent_id,
     is_high_confidence_match,
+    is_score_within_range,
     sort_cases_by_received_at_asc,
     sort_cases_by_received_at_desc,
     sort_matches_by_score_asc,
@@ -1480,3 +1481,9 @@ def test_get_matches_for_institution_ids():
     m2 = ResolutionMatch("i2", 80.0, "name")
     assert get_matches_for_institution_ids([m1, m2], {"i2"}) == [m2]
     assert get_matches_for_institution_ids([m1, m2], set()) == []
+
+
+def test_is_score_within_range():
+    assert is_score_within_range(85.0, 80.0, 90.0) is True
+    assert is_score_within_range(80.0, 80.0, 90.0) is True
+    assert is_score_within_range(79.9, 80.0, 90.0) is False
