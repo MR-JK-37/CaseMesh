@@ -630,3 +630,8 @@ def get_all_defined_roles() -> tuple[str, ...]:
 def is_senior_management_role(role: str) -> bool:
     """Return True if role represents AICTE senior management."""
     return role == "senior_management"
+
+
+def is_bureau_head_role(role: str) -> bool:
+    """Return True if role represents a bureau head."""
+    return role == "bureau_head"
