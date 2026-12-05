@@ -287,3 +287,7 @@ export function getRadioSize(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 24;
   return 20;
 }
+
+export function isValidRadioSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
