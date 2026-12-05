@@ -1317,3 +1317,17 @@ def count_cases_without_bureau(
 ) -> int:
     """Count cases missing a non-empty bureau_id."""
     return sum(1 for c in cases if c.bureau_id is None or not c.bureau_id.strip())
+
+
+def get_candidate_by_name(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    name: str,
+) -> InstitutionCandidate | None:
+    """Return first institution candidate matching name (case-insensitive, trimmed), or None."""
+    target = name.strip().lower()
+    if not target:
+        return None
+    for c in candidates:
+        if c.name.strip().lower() == target:
+            return c
+    return None
