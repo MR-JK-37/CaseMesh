@@ -58,6 +58,7 @@ from rules.overlap import (
     get_average_external_refs_per_case,
     get_average_resolution_score,
     get_candidate_by_id,
+    get_candidate_by_name,
     get_candidate_by_permanent_id,
     get_candidate_districts,
     get_candidate_ids,
@@ -1445,3 +1446,11 @@ def test_count_cases_without_bureau():
     c3 = CaseFacts(case_id="c3", bureau_id="  ", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert count_cases_without_bureau([c1, c2, c3]) == 2
     assert count_cases_without_bureau([]) == 0
+
+
+def test_get_candidate_by_name():
+    c1 = InstitutionCandidate(institution_id="i1", name="National College")
+    c2 = InstitutionCandidate(institution_id="i2", name="City Institute")
+    assert get_candidate_by_name([c1, c2], " national college ") == c1
+    assert get_candidate_by_name([c1, c2], "Missing") is None
+    assert get_candidate_by_name([c1, c2], " ") is None
