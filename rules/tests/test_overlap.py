@@ -12,6 +12,7 @@ from rules.overlap import (
     count_cases_with_bureau,
     count_cases_with_description,
     count_cases_with_external_refs,
+    count_cases_without_bureau,
     count_cases_without_description,
     count_distinct_bureaus,
     count_matches_above_score,
@@ -1435,3 +1436,12 @@ def test_has_duplicate_external_refs_in_case():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
     assert has_duplicate_external_refs_in_case(c1) is True
     assert has_duplicate_external_refs_in_case(c2) is False
+
+
+def test_count_cases_without_bureau():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="  ", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert count_cases_without_bureau([c1, c2, c3]) == 2
+    assert count_cases_without_bureau([]) == 0
