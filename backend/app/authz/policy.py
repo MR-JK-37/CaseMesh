@@ -640,3 +640,8 @@ def is_bureau_head_role(role: str) -> bool:
 def is_case_officer_role(role: str) -> bool:
     """Return True if role represents a bureau case officer."""
     return role == "case_officer"
+
+
+def get_actions_for_role(role: str) -> tuple[str, ...]:
+    """Return sorted tuple of action names permitted for the given role."""
+    return tuple(sorted(ROLES_PERMISSIONS.get(role, {}).keys()))
