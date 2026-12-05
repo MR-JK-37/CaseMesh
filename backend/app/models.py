@@ -612,6 +612,19 @@ def get_all_audit_outcomes() -> tuple[str, ...]:
     return AUDIT_OUTCOMES
 
 
+TOKEN_SCOPES = (
+    "read",
+    "write",
+    "admin",
+    "webhook",
+)
+
+
+def is_valid_token_scope(scope: str | None) -> bool:
+    """Return True if API token scope matches defined capability tiers."""
+    return scope in TOKEN_SCOPES
+
+
 
 
 
