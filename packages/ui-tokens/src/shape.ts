@@ -291,3 +291,9 @@ export function getRadioSize(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidRadioSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getSkeletonHeight(variant: "text" | "title" | "card" = "text"): number {
+  if (variant === "title") return 24;
+  if (variant === "card") return 120;
+  return 16;
+}
