@@ -82,6 +82,7 @@ from rules.overlap import (
     get_latest_case_receipt_time,
     get_lowest_scoring_match,
     get_match_scores,
+    get_matches_for_institution_ids,
     get_median_resolution_score,
     get_resolution_score_range,
     get_unique_bureau_ids,
@@ -1472,3 +1473,10 @@ def test_filter_candidates_with_district():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district=" ")
     assert filter_candidates_with_district([c1, c2, c3]) == [c1]
     assert filter_candidates_with_district([]) == []
+
+
+def test_get_matches_for_institution_ids():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    assert get_matches_for_institution_ids([m1, m2], {"i2"}) == [m2]
+    assert get_matches_for_institution_ids([m1, m2], set()) == []
