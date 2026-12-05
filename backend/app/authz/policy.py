@@ -625,3 +625,8 @@ def is_nodal_pg_role(role: str) -> bool:
 def get_all_defined_roles() -> tuple[str, ...]:
     """Return tuple of all role identifiers registered in ROLES_PERMISSIONS."""
     return tuple(ROLES_PERMISSIONS.keys())
+
+
+def is_senior_management_role(role: str) -> bool:
+    """Return True if role represents AICTE senior management."""
+    return role == "senior_management"
