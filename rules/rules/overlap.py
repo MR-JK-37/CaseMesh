@@ -1331,3 +1331,10 @@ def get_candidate_by_name(
         if c.name.strip().lower() == target:
             return c
     return None
+
+
+def filter_candidates_with_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates that specify a non-empty state."""
+    return [c for c in candidates if c.state is not None and bool(c.state.strip())]
