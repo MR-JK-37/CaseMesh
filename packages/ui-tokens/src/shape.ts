@@ -297,3 +297,7 @@ export function getSkeletonHeight(variant: "text" | "title" | "card" = "text"): 
   if (variant === "card") return 120;
   return 16;
 }
+
+export function isValidSkeletonVariantKey(variant: string): variant is "text" | "title" | "card" {
+  return variant === "text" || variant === "title" || variant === "card";
+}
