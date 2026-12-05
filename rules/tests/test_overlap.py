@@ -9,6 +9,7 @@ from rules.overlap import (
     calculate_token_jaccard,
     count_cases_by_bureau,
     count_cases_by_matter_type,
+    count_cases_received_after,
     count_cases_with_bureau,
     count_cases_with_description,
     count_cases_with_external_refs,
@@ -1487,3 +1488,13 @@ def test_is_score_within_range():
     assert is_score_within_range(85.0, 80.0, 90.0) is True
     assert is_score_within_range(80.0, 80.0, 90.0) is True
     assert is_score_within_range(79.9, 80.0, 90.0) is False
+
+
+def test_count_cases_received_after():
+    t1 = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 15, tzinfo=dt.timezone.utc)
+    cutoff = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert count_cases_received_after([c1, c2], cutoff) == 1
+    assert count_cases_received_after([], cutoff) == 0
