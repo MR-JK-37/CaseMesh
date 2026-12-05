@@ -625,6 +625,11 @@ def is_valid_token_scope(scope: str | None) -> bool:
     return scope in TOKEN_SCOPES
 
 
+def get_all_token_scopes() -> tuple[str, ...]:
+    """Return all defined API token capability scopes."""
+    return TOKEN_SCOPES
+
+
 
 
 
