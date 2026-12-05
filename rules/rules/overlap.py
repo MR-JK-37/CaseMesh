@@ -1345,3 +1345,12 @@ def filter_candidates_with_district(
 ) -> list[InstitutionCandidate]:
     """Filter institution candidates that specify a non-empty district."""
     return [c for c in candidates if c.district is not None and bool(c.district.strip())]
+
+
+def get_matches_for_institution_ids(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[ResolutionMatch]:
+    """Filter resolution matches to those whose institution_id is in institution_ids."""
+    id_set = set(institution_ids)
+    return [m for m in matches if m.institution_id in id_set]
