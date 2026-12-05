@@ -603,3 +603,8 @@ def mask_api_key(api_key: str) -> str:
     if len(cleaned) < 10:
         return "****"
     return f"{cleaned[:4]}****{cleaned[-4:]}"
+
+
+def is_valid_positive_int(value: object) -> bool:
+    """Return True if value is a strictly positive integer (excluding bool)."""
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
