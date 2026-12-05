@@ -595,3 +595,11 @@ def is_valid_hex_string(value: str) -> bool:
     import re
 
     return bool(re.match(r"^[0-9a-fA-F]+$", value.strip()))
+
+
+def mask_api_key(api_key: str) -> str:
+    """Mask API key leaving only the first 4 and final 4 characters visible."""
+    cleaned = api_key.strip()
+    if len(cleaned) < 10:
+        return "****"
+    return f"{cleaned[:4]}****{cleaned[-4:]}"
