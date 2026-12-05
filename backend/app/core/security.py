@@ -608,3 +608,10 @@ def mask_api_key(api_key: str) -> str:
 def is_valid_positive_int(value: object) -> bool:
     """Return True if value is a strictly positive integer (excluding bool)."""
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def normalize_csv_cell(value: str) -> str:
+    """Neutralize leading spreadsheet formula characters in exported CSV cells."""
+    if value and value[0] in ("=", "+", "-", "@"):
+        return f"'{value}"
+    return value
