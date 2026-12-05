@@ -1310,3 +1310,10 @@ def get_average_external_refs_per_case(
 def has_duplicate_external_refs_in_case(case: CaseFacts) -> bool:
     """Return True if case.external_refs contains duplicate reference entries."""
     return len(case.external_refs) != len(set(case.external_refs))
+
+
+def count_cases_without_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases missing a non-empty bureau_id."""
+    return sum(1 for c in cases if c.bureau_id is None or not c.bureau_id.strip())
