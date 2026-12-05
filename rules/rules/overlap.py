@@ -1354,3 +1354,8 @@ def get_matches_for_institution_ids(
     """Filter resolution matches to those whose institution_id is in institution_ids."""
     id_set = set(institution_ids)
     return [m for m in matches if m.institution_id in id_set]
+
+
+def is_score_within_range(score: float, min_score: float, max_score: float) -> bool:
+    """Return True if score falls inclusively between min_score and max_score."""
+    return min_score <= score <= max_score
