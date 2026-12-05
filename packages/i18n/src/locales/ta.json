@@ -45,6 +45,7 @@
   "common.retryAction": "மீண்டும் முயற்சிக்கவும்",
   "common.selectOption": "ஒரு விருப்பத்தைத் தேர்ந்தெடுக்கவும்",
   "common.requiredField": "தேவையானது",
+  "common.optionalField": "விருப்பத்தேர்வு",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
