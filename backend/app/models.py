@@ -595,6 +595,18 @@ def get_all_queue_priorities() -> tuple[str, ...]:
     return QUEUE_PRIORITIES
 
 
+AUDIT_OUTCOMES = (
+    "success",
+    "denied",
+    "error",
+)
+
+
+def is_valid_audit_outcome(outcome: str | None) -> bool:
+    """Return True if audit outcome matches canonical authorization/execution results."""
+    return outcome in AUDIT_OUTCOMES
+
+
 
 
 
