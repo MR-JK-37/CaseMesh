@@ -660,3 +660,8 @@ def is_competent_authority_role(role: str) -> bool:
 def can_access_admin_console(role: str) -> bool:
     """Return True if role has authority for at least one administrative action."""
     return can_any(role, ("user:list", "bureau:manage", "region:manage", "audit:read"))
+
+
+def can_triage_cases(role: str) -> bool:
+    """Return True if role has authority to perform case triage actions."""
+    return can_any(role, ("case:assign", "case:remark", "case:escalate", "case:dispose"))
