@@ -620,3 +620,10 @@ def normalize_csv_cell(value: str) -> str:
 def is_valid_non_negative_int(value: object) -> bool:
     """Return True if value is a non-negative integer (excluding bool)."""
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def is_valid_ascii_alphanumeric(value: str) -> bool:
+    """Return True if value contains only ASCII letters and digits."""
+    import re
+
+    return bool(re.match(r"^[A-Za-z0-9]+$", value.strip()))
