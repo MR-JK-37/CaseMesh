@@ -315,3 +315,7 @@ export function isValidProgressSizeKey(size: string): size is "sm" | "md" | "lg"
 export function getDividerThickness(variant: "hairline" | "strong" = "hairline"): number {
   return variant === "strong" ? 2 : 1;
 }
+
+export function isValidDividerVariantKey(variant: string): variant is "hairline" | "strong" {
+  return variant === "hairline" || variant === "strong";
+}
