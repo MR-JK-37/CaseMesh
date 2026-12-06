@@ -94,6 +94,7 @@ from rules.overlap import (
     get_unique_match_reasons,
     has_any_high_confidence_match,
     has_any_match_for_institution,
+    has_candidate_with_institution_id,
     has_candidate_with_permanent_id,
     is_high_confidence_match,
     is_score_within_range,
@@ -1535,3 +1536,10 @@ def test_filter_candidates_without_district():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district=" ")
     assert filter_candidates_without_district([c1, c2, c3]) == [c2, c3]
     assert filter_candidates_without_district([]) == []
+
+
+def test_has_candidate_with_institution_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    assert has_candidate_with_institution_id([c1], "i1") is True
+    assert has_candidate_with_institution_id([c1], "i2") is False
+    assert has_candidate_with_institution_id([], "i1") is False
