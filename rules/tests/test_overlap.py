@@ -35,6 +35,7 @@ from rules.overlap import (
     filter_candidates_with_district,
     filter_candidates_with_permanent_id,
     filter_candidates_with_state,
+    filter_candidates_without_state,
     filter_candidates_without_permanent_id,
     filter_cases_by_bureau,
     filter_cases_by_bureau_ids,
@@ -1517,3 +1518,11 @@ def test_get_candidate_names():
     c2 = InstitutionCandidate(institution_id="i2", name="Inst B")
     assert get_candidate_names([c1, c2]) == ("Inst A", "Inst B")
     assert get_candidate_names([]) == ()
+
+
+def test_filter_candidates_without_state():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=None)
+    c3 = InstitutionCandidate(institution_id="i3", name="C", state=" ")
+    assert filter_candidates_without_state([c1, c2, c3]) == [c2, c3]
+    assert filter_candidates_without_state([]) == []
