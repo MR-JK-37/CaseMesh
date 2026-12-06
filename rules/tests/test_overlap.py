@@ -43,6 +43,7 @@ from rules.overlap import (
     filter_cases_by_bureau_ids,
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
+    filter_cases_by_description_keyword,
     filter_cases_by_external_ref,
     filter_cases_by_matter_type,
     filter_cases_by_received_after,
@@ -1551,3 +1552,11 @@ def test_count_matches_below_score():
     m2 = ResolutionMatch("i2", 85.0, "name")
     assert count_matches_below_score([m1, m2], 80.0) == 1
     assert count_matches_below_score([], 80.0) == 0
+
+
+def test_filter_cases_by_description_keyword():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Tuition Fee Refund", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_description_keyword([c1, c2], " refund ") == [c1]
+    assert filter_cases_by_description_keyword([c1, c2], " ") == []
