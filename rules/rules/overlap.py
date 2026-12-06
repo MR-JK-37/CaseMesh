@@ -1396,3 +1396,11 @@ def filter_candidates_without_district(
 ) -> list[InstitutionCandidate]:
     """Filter institution candidates missing a non-empty district."""
     return [c for c in candidates if c.district is None or not c.district.strip()]
+
+
+def has_candidate_with_institution_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    institution_id: str,
+) -> bool:
+    """Return True if any candidate matches the specified institution_id."""
+    return any(c.institution_id == institution_id for c in candidates)
