@@ -311,3 +311,7 @@ export function getProgressHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidProgressSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getDividerThickness(variant: "hairline" | "strong" = "hairline"): number {
+  return variant === "strong" ? 2 : 1;
+}
