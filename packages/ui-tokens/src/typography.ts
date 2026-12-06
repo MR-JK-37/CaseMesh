@@ -48,3 +48,7 @@ export function isValidLineHeightKey(key: string): key is LineHeightKey {
 export function isValidLetterSpacingKey(key: string): key is LetterSpacingKey {
   return key in letterSpacing;
 }
+
+export function isValidFontFamilyKey(key: string): key is FontFamilyKey {
+  return key in fontFamily;
+}
