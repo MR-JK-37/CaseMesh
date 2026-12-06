@@ -630,6 +630,19 @@ def get_all_token_scopes() -> tuple[str, ...]:
     return TOKEN_SCOPES
 
 
+RATE_LIMIT_TIERS = (
+    "strict",
+    "standard",
+    "elevated",
+    "unlimited",
+)
+
+
+def is_valid_rate_limit_tier(tier: str | None) -> bool:
+    """Return True if rate limit tier matches defined API throttling profiles."""
+    return tier in RATE_LIMIT_TIERS
+
+
 
 
 
