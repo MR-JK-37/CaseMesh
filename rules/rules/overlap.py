@@ -1404,3 +1404,11 @@ def has_candidate_with_institution_id(
 ) -> bool:
     """Return True if any candidate matches the specified institution_id."""
     return any(c.institution_id == institution_id for c in candidates)
+
+
+def count_matches_below_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> int:
+    """Count resolution matches strictly below max_score."""
+    return sum(1 for m in matches if m.score < max_score)
