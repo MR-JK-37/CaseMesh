@@ -1412,3 +1412,14 @@ def count_matches_below_score(
 ) -> int:
     """Count resolution matches strictly below max_score."""
     return sum(1 for m in matches if m.score < max_score)
+
+
+def filter_cases_by_description_keyword(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    keyword: str,
+) -> list[CaseFacts]:
+    """Filter cases whose description contains keyword (case-insensitive)."""
+    target = keyword.strip().lower()
+    if not target:
+        return []
+    return [c for c in cases if c.description and target in c.description.lower()]
