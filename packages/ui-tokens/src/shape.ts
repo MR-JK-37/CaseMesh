@@ -301,3 +301,9 @@ export function getSkeletonHeight(variant: "text" | "title" | "card" = "text"): 
 export function isValidSkeletonVariantKey(variant: string): variant is "text" | "title" | "card" {
   return variant === "text" || variant === "title" || variant === "card";
 }
+
+export function getProgressHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 4;
+  if (size === "lg") return 12;
+  return 8;
+}
