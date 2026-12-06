@@ -1375,3 +1375,10 @@ def count_cases_received_before(
 ) -> int:
     """Count cases received on or before the specified cutoff timestamp."""
     return sum(1 for c in cases if c.received_at <= cutoff)
+
+
+def get_candidate_names(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of institution names from candidates."""
+    return tuple(c.name for c in candidates)
