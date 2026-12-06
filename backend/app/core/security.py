@@ -627,3 +627,10 @@ def is_valid_ascii_alphanumeric(value: str) -> bool:
     import re
 
     return bool(re.match(r"^[A-Za-z0-9]+$", value.strip()))
+
+
+def collapse_newlines(text: str) -> str:
+    """Collapse three or more consecutive newlines into a double newline."""
+    import re
+
+    return re.sub(r"(\r\n|\r|\n){3,}", "\n\n", text)
