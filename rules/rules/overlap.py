@@ -1382,3 +1382,10 @@ def get_candidate_names(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of institution names from candidates."""
     return tuple(c.name for c in candidates)
+
+
+def filter_candidates_without_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates missing a non-empty state."""
+    return [c for c in candidates if c.state is None or not c.state.strip()]
