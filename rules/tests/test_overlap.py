@@ -68,6 +68,7 @@ from rules.overlap import (
     get_candidate_ids,
     get_candidate_institution_ids,
     get_candidate_institution_names,
+    get_candidate_names,
     get_candidate_permanent_ids,
     get_candidate_names_by_district,
     get_candidate_names_by_state,
@@ -1509,3 +1510,10 @@ def test_count_cases_received_before():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert count_cases_received_before([c1, c2], cutoff) == 1
     assert count_cases_received_before([], cutoff) == 0
+
+
+def test_get_candidate_names():
+    c1 = InstitutionCandidate(institution_id="i1", name="Inst A")
+    c2 = InstitutionCandidate(institution_id="i2", name="Inst B")
+    assert get_candidate_names([c1, c2]) == ("Inst A", "Inst B")
+    assert get_candidate_names([]) == ()
