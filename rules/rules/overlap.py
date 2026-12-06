@@ -1423,3 +1423,14 @@ def filter_cases_by_description_keyword(
     if not target:
         return []
     return [c for c in cases if c.description and target in c.description.lower()]
+
+
+def count_cases_with_matter_type(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> int:
+    """Count cases matching the specified matter_type (case-insensitive)."""
+    target = matter_type.strip().lower()
+    if not target:
+        return 0
+    return sum(1 for c in cases if c.matter_type and c.matter_type.strip().lower() == target)
