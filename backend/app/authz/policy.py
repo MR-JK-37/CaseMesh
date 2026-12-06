@@ -650,3 +650,8 @@ def get_actions_for_role(role: str) -> tuple[str, ...]:
 def is_super_admin_role(role: str) -> bool:
     """Return True if role represents the super administrator."""
     return role == "super_admin"
+
+
+def is_competent_authority_role(role: str) -> bool:
+    """Return True if role represents the competent authority."""
+    return role == "competent_authority"
