@@ -47,6 +47,7 @@
   "common.requiredField": "Required",
   "common.optionalField": "Optional",
   "common.showMore": "Show more",
+  "common.showLess": "Show less",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
