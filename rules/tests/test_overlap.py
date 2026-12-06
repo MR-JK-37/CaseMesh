@@ -18,6 +18,7 @@ from rules.overlap import (
     count_cases_without_description,
     count_distinct_bureaus,
     count_matches_above_score,
+    count_matches_below_score,
     count_candidates_by_district,
     count_candidates_by_state,
     count_candidates_with_district,
@@ -1543,3 +1544,10 @@ def test_has_candidate_with_institution_id():
     assert has_candidate_with_institution_id([c1], "i1") is True
     assert has_candidate_with_institution_id([c1], "i2") is False
     assert has_candidate_with_institution_id([], "i1") is False
+
+
+def test_count_matches_below_score():
+    m1 = ResolutionMatch("i1", 60.0, "name")
+    m2 = ResolutionMatch("i2", 85.0, "name")
+    assert count_matches_below_score([m1, m2], 80.0) == 1
+    assert count_matches_below_score([], 80.0) == 0
