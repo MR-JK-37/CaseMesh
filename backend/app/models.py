@@ -648,6 +648,20 @@ def get_all_rate_limit_tiers() -> tuple[str, ...]:
     return RATE_LIMIT_TIERS
 
 
+DASHBOARD_WIDGET_TYPES = (
+    "kpi_card",
+    "bar_chart",
+    "gauge",
+    "queue_table",
+    "timeline",
+)
+
+
+def is_valid_dashboard_widget_type(widget_type: str | None) -> bool:
+    """Return True if widget type matches supported dashboard visualization modules."""
+    return widget_type in DASHBOARD_WIDGET_TYPES
+
+
 
 
 
