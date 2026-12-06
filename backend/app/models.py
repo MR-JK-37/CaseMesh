@@ -662,6 +662,11 @@ def is_valid_dashboard_widget_type(widget_type: str | None) -> bool:
     return widget_type in DASHBOARD_WIDGET_TYPES
 
 
+def get_all_dashboard_widget_types() -> tuple[str, ...]:
+    """Return all supported dashboard widget visualization types."""
+    return DASHBOARD_WIDGET_TYPES
+
+
 
 
 
