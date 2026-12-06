@@ -94,6 +94,7 @@ from rules.overlap import (
     get_median_resolution_score,
     get_resolution_score_range,
     get_unique_bureau_ids,
+    get_unique_case_ids,
     get_unique_match_reasons,
     has_any_high_confidence_match,
     has_any_match_for_institution,
@@ -1569,3 +1570,11 @@ def test_count_cases_with_matter_type():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="Scholarship", external_refs=(), description=None, received_at=now)
     assert count_cases_with_matter_type([c1, c2], "admission") == 1
     assert count_cases_with_matter_type([c1, c2], " ") == 0
+
+
+def test_get_unique_case_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_unique_case_ids([c1, c2, c1]) == ("c1", "c2")
+    assert get_unique_case_ids([]) == ()
