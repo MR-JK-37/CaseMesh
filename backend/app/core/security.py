@@ -634,3 +634,9 @@ def collapse_newlines(text: str) -> str:
     import re
 
     return re.sub(r"(\r\n|\r|\n){3,}", "\n\n", text)
+
+
+def is_valid_bearer_header(header: str) -> bool:
+    """Return True if Authorization header contains a non-empty Bearer token."""
+    stripped = header.strip()
+    return len(stripped) > 7 and stripped[:7].lower() == "bearer " and bool(stripped[7:].strip())
