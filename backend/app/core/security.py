@@ -615,3 +615,8 @@ def normalize_csv_cell(value: str) -> str:
     if value and value[0] in ("=", "+", "-", "@"):
         return f"'{value}"
     return value
+
+
+def is_valid_non_negative_int(value: object) -> bool:
+    """Return True if value is a non-negative integer (excluding bool)."""
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
