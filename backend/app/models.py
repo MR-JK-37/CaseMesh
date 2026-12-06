@@ -643,6 +643,11 @@ def is_valid_rate_limit_tier(tier: str | None) -> bool:
     return tier in RATE_LIMIT_TIERS
 
 
+def get_all_rate_limit_tiers() -> tuple[str, ...]:
+    """Return all defined API rate limit throttling tiers."""
+    return RATE_LIMIT_TIERS
+
+
 
 
 
