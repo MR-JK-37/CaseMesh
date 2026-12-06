@@ -1434,3 +1434,10 @@ def count_cases_with_matter_type(
     if not target:
         return 0
     return sum(1 for c in cases if c.matter_type and c.matter_type.strip().lower() == target)
+
+
+def get_unique_case_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Extract unique case_id strings preserving first-seen order."""
+    return tuple(dict.fromkeys(c.case_id for c in cases))
