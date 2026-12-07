@@ -335,3 +335,7 @@ export function getBannerPadding(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 16;
   return 12;
 }
+
+export function isValidBannerSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
