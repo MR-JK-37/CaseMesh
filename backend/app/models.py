@@ -698,6 +698,11 @@ def is_valid_sla_status(status: str | None) -> bool:
     return status in SLA_STATUSES
 
 
+def get_all_sla_statuses() -> tuple[str, ...]:
+    """Return all defined SLA tracking statuses."""
+    return SLA_STATUSES
+
+
 
 
 
