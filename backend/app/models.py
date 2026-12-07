@@ -685,6 +685,19 @@ def get_all_feature_flag_states() -> tuple[str, ...]:
     return FEATURE_FLAG_STATES
 
 
+SLA_STATUSES = (
+    "on_track",
+    "at_risk",
+    "breached",
+    "paused",
+)
+
+
+def is_valid_sla_status(status: str | None) -> bool:
+    """Return True if SLA status matches defined service-level tracking states."""
+    return status in SLA_STATUSES
+
+
 
 
 
