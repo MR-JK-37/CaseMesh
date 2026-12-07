@@ -83,6 +83,7 @@ from rules.overlap import (
     get_case_ids,
     get_compatible_categories,
     get_default_weights,
+    get_distinct_bureau_ids_count,
     get_distinct_matter_types_count,
     get_earliest_case_receipt_time,
     get_external_references_count,
@@ -1578,3 +1579,13 @@ def test_get_unique_case_ids():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_unique_case_ids([c1, c2, c1]) == ("c1", "c2")
     assert get_unique_case_ids([]) == ()
+
+
+def test_get_distinct_bureau_ids_count():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=" b1 ", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b2", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c4 = CaseFacts(case_id="c4", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_distinct_bureau_ids_count([c1, c2, c3, c4]) == 2
+    assert get_distinct_bureau_ids_count([]) == 0
