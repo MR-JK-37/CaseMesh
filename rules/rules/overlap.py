@@ -1481,3 +1481,11 @@ def count_matches_for_institution(
 ) -> int:
     """Count resolution matches referencing the specified institution_id."""
     return sum(1 for m in matches if m.institution_id == institution_id)
+
+
+def filter_cases_by_min_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    min_count: int,
+) -> list[CaseFacts]:
+    """Filter cases having at least min_count external references."""
+    return [c for c in cases if len(c.external_refs) >= min_count]
