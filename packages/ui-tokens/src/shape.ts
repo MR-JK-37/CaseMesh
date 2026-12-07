@@ -319,3 +319,9 @@ export function getDividerThickness(variant: "hairline" | "strong" = "hairline")
 export function isValidDividerVariantKey(variant: string): variant is "hairline" | "strong" {
   return variant === "hairline" || variant === "strong";
 }
+
+export function getSpinnerSize(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 16;
+  if (size === "lg") return 36;
+  return 24;
+}
