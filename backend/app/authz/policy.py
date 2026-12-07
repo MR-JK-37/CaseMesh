@@ -675,3 +675,9 @@ def can_manage_institution_ecosystem(role: str) -> bool:
 def can_view_compliance_reports(role: str) -> bool:
     """Return True if role has authority to inspect compliance and audit views."""
     return can_any(role, ("audit:read", "case:list", "overlap:list"))
+
+
+def get_scope_label(role: str, action: str) -> str:
+    """Return string label for the permission scope, or \x27none\x27 if denied."""
+    s = scope_for(role, action)
+    return s.value if s is not None else "none"
