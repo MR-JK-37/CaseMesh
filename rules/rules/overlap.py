@@ -1459,3 +1459,10 @@ def filter_candidates_by_name_prefix(
     if not target:
         return []
     return [c for c in candidates if c.name.strip().lower().startswith(target)]
+
+
+def get_match_institution_ids(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of institution_id strings from resolution matches."""
+    return tuple(m.institution_id for m in matches)
