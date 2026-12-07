@@ -651,3 +651,11 @@ def is_valid_ipv6_address(addr: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def mask_phone_last_four(phone: str) -> str:
+    """Mask phone digits leaving only the final 4 digits visible."""
+    digits = "".join(ch for ch in phone if ch.isdigit())
+    if len(digits) < 4:
+        return "****"
+    return f"******{digits[-4:]}"
