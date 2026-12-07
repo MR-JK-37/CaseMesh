@@ -49,6 +49,7 @@ from rules.overlap import (
     filter_cases_by_description_keyword,
     filter_cases_by_external_ref,
     filter_cases_by_matter_type,
+    filter_cases_by_min_external_refs,
     filter_cases_by_received_after,
     filter_cases_by_received_before,
     filter_cases_excluding_bureau,
@@ -1624,3 +1625,11 @@ def test_count_matches_for_institution():
     m3 = ResolutionMatch("i2", 85.0, "name")
     assert count_matches_for_institution([m1, m2, m3], "i1") == 2
     assert count_matches_for_institution([], "i1") == 0
+
+
+def test_filter_cases_by_min_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    assert filter_cases_by_min_external_refs([c1, c2], 2) == [c1]
+    assert filter_cases_by_min_external_refs([], 1) == []
