@@ -329,3 +329,9 @@ export function getSpinnerSize(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidSpinnerSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getBannerPadding(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 8;
+  if (size === "lg") return 16;
+  return 12;
+}
