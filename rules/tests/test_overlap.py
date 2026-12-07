@@ -99,6 +99,7 @@ from rules.overlap import (
     get_unique_bureau_ids,
     get_unique_case_ids,
     get_unique_match_reasons,
+    has_any_case_without_bureau,
     has_any_high_confidence_match,
     has_any_match_for_institution,
     has_candidate_with_institution_id,
@@ -1605,3 +1606,12 @@ def test_get_match_institution_ids():
     m2 = ResolutionMatch("i2", 80.0, "name")
     assert get_match_institution_ids([m1, m2]) == ("i1", "i2")
     assert get_match_institution_ids([]) == ()
+
+
+def test_has_any_case_without_bureau():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert has_any_case_without_bureau([c1, c2]) is True
+    assert has_any_case_without_bureau([c1]) is False
+    assert has_any_case_without_bureau([]) is False
