@@ -665,3 +665,8 @@ def can_access_admin_console(role: str) -> bool:
 def can_triage_cases(role: str) -> bool:
     """Return True if role has authority to perform case triage actions."""
     return can_any(role, ("case:assign", "case:remark", "case:escalate", "case:dispose"))
+
+
+def can_manage_institution_ecosystem(role: str) -> bool:
+    """Return True if role has authority for any institution management action."""
+    return can_any(role, ("institution:import", "institution:verify", "institution:alias_manage"))
