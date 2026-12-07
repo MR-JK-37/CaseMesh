@@ -670,3 +670,8 @@ def can_triage_cases(role: str) -> bool:
 def can_manage_institution_ecosystem(role: str) -> bool:
     """Return True if role has authority for any institution management action."""
     return can_any(role, ("institution:import", "institution:verify", "institution:alias_manage"))
+
+
+def can_view_compliance_reports(role: str) -> bool:
+    """Return True if role has authority to inspect compliance and audit views."""
+    return can_any(role, ("audit:read", "case:list", "overlap:list"))
