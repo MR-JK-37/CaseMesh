@@ -1441,3 +1441,10 @@ def get_unique_case_ids(
 ) -> tuple[str, ...]:
     """Extract unique case_id strings preserving first-seen order."""
     return tuple(dict.fromkeys(c.case_id for c in cases))
+
+
+def get_distinct_bureau_ids_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count distinct non-empty trimmed bureau_id values across cases."""
+    return len({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()})
