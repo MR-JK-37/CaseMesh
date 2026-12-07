@@ -20,6 +20,7 @@ from rules.overlap import (
     count_distinct_bureaus,
     count_matches_above_score,
     count_matches_below_score,
+    count_matches_for_institution,
     count_candidates_by_district,
     count_candidates_by_state,
     count_candidates_with_district,
@@ -1615,3 +1616,11 @@ def test_has_any_case_without_bureau():
     assert has_any_case_without_bureau([c1, c2]) is True
     assert has_any_case_without_bureau([c1]) is False
     assert has_any_case_without_bureau([]) is False
+
+
+def test_count_matches_for_institution():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i1", 80.0, "name")
+    m3 = ResolutionMatch("i2", 85.0, "name")
+    assert count_matches_for_institution([m1, m2, m3], "i1") == 2
+    assert count_matches_for_institution([], "i1") == 0
