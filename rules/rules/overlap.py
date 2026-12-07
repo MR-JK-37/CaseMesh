@@ -1496,3 +1496,10 @@ def get_max_external_refs_count(
 ) -> int:
     """Return maximum number of external references on any case, or 0 if empty."""
     return max((len(c.external_refs) for c in cases), default=0)
+
+
+def sort_candidates_by_name_asc(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Return institution candidates sorted alphabetically by normalized name."""
+    return sorted(candidates, key=lambda c: c.name.strip().lower())
