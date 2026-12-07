@@ -664,3 +664,8 @@ def mask_phone_last_four(phone: str) -> str:
 def is_valid_percentage(value: object) -> bool:
     """Return True if value is a numeric percentage within [0, 100]."""
     return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 100
+
+
+def normalize_whitespace_lines(text: str) -> str:
+    """Trim each non-empty line and drop blank lines."""
+    return "\n".join(line.strip() for line in text.splitlines() if line.strip())
