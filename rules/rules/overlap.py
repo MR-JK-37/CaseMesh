@@ -1466,3 +1466,10 @@ def get_match_institution_ids(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of institution_id strings from resolution matches."""
     return tuple(m.institution_id for m in matches)
+
+
+def has_any_case_without_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if at least one case lacks a non-empty bureau_id."""
+    return any(c.bureau_id is None or not c.bureau_id.strip() for c in cases)
