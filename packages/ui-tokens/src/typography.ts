@@ -52,3 +52,7 @@ export function isValidLetterSpacingKey(key: string): key is LetterSpacingKey {
 export function isValidFontFamilyKey(key: string): key is FontFamilyKey {
   return key in fontFamily;
 }
+
+export function getFontScaleCount(): number {
+  return scale.length;
+}
