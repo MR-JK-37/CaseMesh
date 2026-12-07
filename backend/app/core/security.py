@@ -640,3 +640,14 @@ def is_valid_bearer_header(header: str) -> bool:
     """Return True if Authorization header contains a non-empty Bearer token."""
     stripped = header.strip()
     return len(stripped) > 7 and stripped[:7].lower() == "bearer " and bool(stripped[7:].strip())
+
+
+def is_valid_ipv6_address(addr: str) -> bool:
+    """Return True if addr is a valid IPv6 address string."""
+    import ipaddress
+
+    try:
+        ipaddress.IPv6Address(addr.strip())
+        return True
+    except ValueError:
+        return False
