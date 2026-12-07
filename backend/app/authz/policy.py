@@ -681,3 +681,8 @@ def get_scope_label(role: str, action: str) -> str:
     """Return string label for the permission scope, or \x27none\x27 if denied."""
     s = scope_for(role, action)
     return s.value if s is not None else "none"
+
+
+def count_roles_with_action(action: str) -> int:
+    """Count how many defined roles are granted permission for action."""
+    return sum(1 for perms in ROLES_PERMISSIONS.values() if action in perms)
