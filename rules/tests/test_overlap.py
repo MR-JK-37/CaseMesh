@@ -109,6 +109,7 @@ from rules.overlap import (
     has_candidate_with_permanent_id,
     is_high_confidence_match,
     is_score_within_range,
+    sort_candidates_by_name_asc,
     sort_cases_by_received_at_asc,
     sort_cases_by_received_at_desc,
     sort_matches_by_score_asc,
@@ -1642,3 +1643,10 @@ def test_get_max_external_refs_count():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
     assert get_max_external_refs_count([c1, c2]) == 2
     assert get_max_external_refs_count([]) == 0
+
+
+def test_sort_candidates_by_name_asc():
+    c1 = InstitutionCandidate(institution_id="i1", name="Zeta College")
+    c2 = InstitutionCandidate(institution_id="i2", name="Alpha Institute")
+    assert sort_candidates_by_name_asc([c1, c2]) == [c2, c1]
+    assert sort_candidates_by_name_asc([]) == []
