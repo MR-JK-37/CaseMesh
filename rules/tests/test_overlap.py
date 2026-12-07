@@ -30,6 +30,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    filter_candidates_by_name_prefix,
     filter_candidates_by_permanent_id,
     filter_candidates_by_district,
     filter_candidates_by_institution_ids,
@@ -1589,3 +1590,10 @@ def test_get_distinct_bureau_ids_count():
     c4 = CaseFacts(case_id="c4", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_distinct_bureau_ids_count([c1, c2, c3, c4]) == 2
     assert get_distinct_bureau_ids_count([]) == 0
+
+
+def test_filter_candidates_by_name_prefix():
+    c1 = InstitutionCandidate(institution_id="i1", name="National Institute")
+    c2 = InstitutionCandidate(institution_id="i2", name="City College")
+    assert filter_candidates_by_name_prefix([c1, c2], " nat") == [c1]
+    assert filter_candidates_by_name_prefix([c1, c2], " ") == []
