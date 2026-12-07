@@ -1448,3 +1448,14 @@ def get_distinct_bureau_ids_count(
 ) -> int:
     """Count distinct non-empty trimmed bureau_id values across cases."""
     return len({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()})
+
+
+def filter_candidates_by_name_prefix(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    prefix: str,
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates whose name starts with prefix (case-insensitive)."""
+    target = prefix.strip().lower()
+    if not target:
+        return []
+    return [c for c in candidates if c.name.strip().lower().startswith(target)]
