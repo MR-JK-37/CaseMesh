@@ -667,6 +667,19 @@ def get_all_dashboard_widget_types() -> tuple[str, ...]:
     return DASHBOARD_WIDGET_TYPES
 
 
+FEATURE_FLAG_STATES = (
+    "enabled",
+    "disabled",
+    "canary",
+    "rollback",
+)
+
+
+def is_valid_feature_flag_state(state: str | None) -> bool:
+    """Return True if feature flag state matches supported rollout phases."""
+    return state in FEATURE_FLAG_STATES
+
+
 
 
 
