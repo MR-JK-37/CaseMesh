@@ -680,6 +680,11 @@ def is_valid_feature_flag_state(state: str | None) -> bool:
     return state in FEATURE_FLAG_STATES
 
 
+def get_all_feature_flag_states() -> tuple[str, ...]:
+    """Return all supported feature flag rollout states."""
+    return FEATURE_FLAG_STATES
+
+
 
 
 
