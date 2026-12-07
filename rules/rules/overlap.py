@@ -1473,3 +1473,11 @@ def has_any_case_without_bureau(
 ) -> bool:
     """Return True if at least one case lacks a non-empty bureau_id."""
     return any(c.bureau_id is None or not c.bureau_id.strip() for c in cases)
+
+
+def count_matches_for_institution(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_id: str,
+) -> int:
+    """Count resolution matches referencing the specified institution_id."""
+    return sum(1 for m in matches if m.institution_id == institution_id)
