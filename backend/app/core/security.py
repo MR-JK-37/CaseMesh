@@ -659,3 +659,8 @@ def mask_phone_last_four(phone: str) -> str:
     if len(digits) < 4:
         return "****"
     return f"******{digits[-4:]}"
+
+
+def is_valid_percentage(value: object) -> bool:
+    """Return True if value is a numeric percentage within [0, 100]."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 100
