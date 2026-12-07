@@ -91,6 +91,7 @@ from rules.overlap import (
     get_external_refs_by_case_id,
     get_latest_case_receipt_time,
     get_lowest_scoring_match,
+    get_match_institution_ids,
     get_match_scores,
     get_matches_for_institution_ids,
     get_median_resolution_score,
@@ -1597,3 +1598,10 @@ def test_filter_candidates_by_name_prefix():
     c2 = InstitutionCandidate(institution_id="i2", name="City College")
     assert filter_candidates_by_name_prefix([c1, c2], " nat") == [c1]
     assert filter_candidates_by_name_prefix([c1, c2], " ") == []
+
+
+def test_get_match_institution_ids():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    assert get_match_institution_ids([m1, m2]) == ("i1", "i2")
+    assert get_match_institution_ids([]) == ()
