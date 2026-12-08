@@ -49,6 +49,7 @@ from rules.overlap import (
     filter_cases_by_description_keyword,
     filter_cases_by_external_ref,
     filter_cases_by_matter_type,
+    filter_cases_by_max_external_refs,
     filter_cases_by_min_external_refs,
     filter_cases_by_received_after,
     filter_cases_by_received_before,
@@ -1658,3 +1659,11 @@ def test_sort_candidates_by_name_desc():
     c2 = InstitutionCandidate(institution_id="i2", name="Zeta College")
     assert sort_candidates_by_name_desc([c1, c2]) == [c2, c1]
     assert sort_candidates_by_name_desc([]) == []
+
+
+def test_filter_cases_by_max_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    assert filter_cases_by_max_external_refs([c1, c2], 1) == [c2]
+    assert filter_cases_by_max_external_refs([], 1) == []
