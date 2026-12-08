@@ -56,3 +56,7 @@ export function isValidFontFamilyKey(key: string): key is FontFamilyKey {
 export function getFontScaleCount(): number {
   return scale.length;
 }
+
+export function getMinFontScaleSize(): number {
+  return scale[0];
+}
