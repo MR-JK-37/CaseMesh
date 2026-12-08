@@ -716,6 +716,11 @@ def is_valid_report_delivery_method(method: str | None) -> bool:
     return method in REPORT_DELIVERY_METHODS
 
 
+def get_all_report_delivery_methods() -> tuple[str, ...]:
+    """Return all supported report delivery distribution channels."""
+    return REPORT_DELIVERY_METHODS
+
+
 
 
 
