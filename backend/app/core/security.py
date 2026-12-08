@@ -698,3 +698,8 @@ def is_valid_domain_name(domain: str) -> bool:
 
     pattern = r"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$"
     return bool(re.match(pattern, domain.strip()))
+
+
+def sanitize_log_message(message: str) -> str:
+    """Replace CR, LF, and tab characters with spaces to prevent log injection."""
+    return message.replace("\r", " ").replace("\n", " ").replace("\t", " ").strip()
