@@ -110,6 +110,7 @@ from rules.overlap import (
     is_high_confidence_match,
     is_score_within_range,
     sort_candidates_by_name_asc,
+    sort_candidates_by_name_desc,
     sort_cases_by_received_at_asc,
     sort_cases_by_received_at_desc,
     sort_matches_by_score_asc,
@@ -1650,3 +1651,10 @@ def test_sort_candidates_by_name_asc():
     c2 = InstitutionCandidate(institution_id="i2", name="Alpha Institute")
     assert sort_candidates_by_name_asc([c1, c2]) == [c2, c1]
     assert sort_candidates_by_name_asc([]) == []
+
+
+def test_sort_candidates_by_name_desc():
+    c1 = InstitutionCandidate(institution_id="i1", name="Alpha Institute")
+    c2 = InstitutionCandidate(institution_id="i2", name="Zeta College")
+    assert sort_candidates_by_name_desc([c1, c2]) == [c2, c1]
+    assert sort_candidates_by_name_desc([]) == []
