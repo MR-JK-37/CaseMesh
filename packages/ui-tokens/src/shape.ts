@@ -355,3 +355,7 @@ export function getPaginationButtonSize(size: "sm" | "md" | "lg" = "md"): number
   if (size === "lg") return 44;
   return 36;
 }
+
+export function isValidPaginationSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
