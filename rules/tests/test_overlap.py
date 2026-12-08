@@ -104,6 +104,7 @@ from rules.overlap import (
     get_unique_bureau_ids,
     get_unique_case_ids,
     get_unique_match_reasons,
+    has_any_case_with_description,
     has_any_case_without_bureau,
     has_any_high_confidence_match,
     has_any_match_for_institution,
@@ -1676,3 +1677,12 @@ def test_get_min_external_refs_count():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
     assert get_min_external_refs_count([c1, c2]) == 1
     assert get_min_external_refs_count([]) == 0
+
+
+def test_has_any_case_with_description():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Details", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert has_any_case_with_description([c1, c2]) is True
+    assert has_any_case_with_description([c2]) is False
+    assert has_any_case_with_description([]) is False
