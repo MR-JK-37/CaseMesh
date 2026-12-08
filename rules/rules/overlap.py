@@ -1546,3 +1546,10 @@ def get_distinct_states_count(
 ) -> int:
     """Count distinct normalized non-empty states across institution candidates."""
     return len({c.state.strip().lower() for c in candidates if c.state and c.state.strip()})
+
+
+def get_distinct_districts_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Count distinct normalized non-empty districts across institution candidates."""
+    return len({c.district.strip().lower() for c in candidates if c.district and c.district.strip()})
