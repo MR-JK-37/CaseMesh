@@ -721,6 +721,19 @@ def get_all_report_delivery_methods() -> tuple[str, ...]:
     return REPORT_DELIVERY_METHODS
 
 
+CONSENT_STATUSES = (
+    "granted",
+    "revoked",
+    "expired",
+    "pending",
+)
+
+
+def is_valid_consent_status(status: str | None) -> bool:
+    """Return True if consent status matches defined data-sharing states."""
+    return status in CONSENT_STATUSES
+
+
 
 
 
