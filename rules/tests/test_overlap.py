@@ -98,6 +98,7 @@ from rules.overlap import (
     get_latest_case_receipt_time,
     get_lowest_scoring_match,
     get_match_institution_ids,
+    get_match_reasons,
     get_match_scores,
     get_max_external_refs_count,
     get_min_external_refs_count,
@@ -1713,3 +1714,10 @@ def test_get_distinct_districts_count():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district="Mumbai")
     assert get_distinct_districts_count([c1, c2, c3]) == 2
     assert get_distinct_districts_count([]) == 0
+
+
+def test_get_match_reasons():
+    m1 = ResolutionMatch("i1", 95.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    assert get_match_reasons([m1, m2]) == ("permanent_id", "name")
+    assert get_match_reasons([]) == ()
