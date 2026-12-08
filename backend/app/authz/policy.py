@@ -686,3 +686,8 @@ def get_scope_label(role: str, action: str) -> str:
 def count_roles_with_action(action: str) -> int:
     """Count how many defined roles are granted permission for action."""
     return sum(1 for perms in ROLES_PERMISSIONS.values() if action in perms)
+
+
+def can_manage_own_account(role: str) -> bool:
+    """Return True if role has authority to manage its own sessions, TOTP, or saved views."""
+    return can_any(role, ("session:list_own", "session:revoke_own", "totp:enroll_self", "view:manage"))
