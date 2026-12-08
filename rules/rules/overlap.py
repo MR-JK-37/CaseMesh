@@ -1518,3 +1518,10 @@ def filter_cases_by_max_external_refs(
 ) -> list[CaseFacts]:
     """Filter cases having at most max_count external references."""
     return [c for c in cases if len(c.external_refs) <= max_count]
+
+
+def get_min_external_refs_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return minimum number of external references on any case, or 0 if empty."""
+    return min((len(c.external_refs) for c in cases), default=0)
