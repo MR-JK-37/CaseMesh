@@ -1525,3 +1525,10 @@ def get_min_external_refs_count(
 ) -> int:
     """Return minimum number of external references on any case, or 0 if empty."""
     return min((len(c.external_refs) for c in cases), default=0)
+
+
+def has_any_case_with_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if at least one case contains a non-empty description."""
+    return any(c.description is not None and bool(c.description.strip()) for c in cases)
