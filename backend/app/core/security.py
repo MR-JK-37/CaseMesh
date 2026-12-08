@@ -669,3 +669,14 @@ def is_valid_percentage(value: object) -> bool:
 def normalize_whitespace_lines(text: str) -> str:
     """Trim each non-empty line and drop blank lines."""
     return "\n".join(line.strip() for line in text.splitlines() if line.strip())
+
+
+def is_valid_uuid_v4_format(value: str) -> bool:
+    """Return True if value is a valid RFC 4122 version-4 UUID string."""
+    import uuid
+
+    try:
+        parsed = uuid.UUID(value.strip(), version=4)
+        return parsed.version == 4
+    except (ValueError, AttributeError):
+        return False
