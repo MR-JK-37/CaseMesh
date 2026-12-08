@@ -1539,3 +1539,10 @@ def count_candidates_without_permanent_id(
 ) -> int:
     """Count institution candidates missing a non-empty permanent ID."""
     return sum(1 for c in candidates if c.permanent_id is None or not c.permanent_id.strip())
+
+
+def get_distinct_states_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Count distinct normalized non-empty states across institution candidates."""
+    return len({c.state.strip().lower() for c in candidates if c.state and c.state.strip()})
