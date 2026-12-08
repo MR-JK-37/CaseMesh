@@ -1532,3 +1532,10 @@ def has_any_case_with_description(
 ) -> bool:
     """Return True if at least one case contains a non-empty description."""
     return any(c.description is not None and bool(c.description.strip()) for c in cases)
+
+
+def count_candidates_without_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Count institution candidates missing a non-empty permanent ID."""
+    return sum(1 for c in candidates if c.permanent_id is None or not c.permanent_id.strip())
