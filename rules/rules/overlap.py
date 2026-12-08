@@ -1503,3 +1503,10 @@ def sort_candidates_by_name_asc(
 ) -> list[InstitutionCandidate]:
     """Return institution candidates sorted alphabetically by normalized name."""
     return sorted(candidates, key=lambda c: c.name.strip().lower())
+
+
+def sort_candidates_by_name_desc(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Return institution candidates sorted reverse-alphabetically by normalized name."""
+    return sorted(candidates, key=lambda c: c.name.strip().lower(), reverse=True)
