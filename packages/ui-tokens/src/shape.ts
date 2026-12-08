@@ -345,3 +345,7 @@ export function getBreadcrumbGap(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 12;
   return 8;
 }
+
+export function isValidBreadcrumbSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
