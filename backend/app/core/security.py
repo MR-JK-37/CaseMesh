@@ -690,3 +690,11 @@ def mask_email_local_part(email: str) -> str:
     local, domain = cleaned.split("@", 1)
     prefix = local[0] if local else "*"
     return f"{prefix}***@{domain}"
+
+
+def is_valid_domain_name(domain: str) -> bool:
+    """Validate whether string conforms to standard DNS hostname format."""
+    import re
+
+    pattern = r"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$"
+    return bool(re.match(pattern, domain.strip()))
