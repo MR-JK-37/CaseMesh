@@ -680,3 +680,13 @@ def is_valid_uuid_v4_format(value: str) -> bool:
         return parsed.version == 4
     except (ValueError, AttributeError):
         return False
+
+
+def mask_email_local_part(email: str) -> str:
+    """Mask email local part keeping only first character and full domain."""
+    cleaned = email.strip()
+    if "@" not in cleaned:
+        return "***"
+    local, domain = cleaned.split("@", 1)
+    prefix = local[0] if local else "*"
+    return f"{prefix}***@{domain}"
