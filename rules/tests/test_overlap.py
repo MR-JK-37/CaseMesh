@@ -26,6 +26,7 @@ from rules.overlap import (
     count_candidates_with_district,
     count_candidates_with_permanent_id,
     count_candidates_with_state,
+    count_candidates_without_permanent_id,
     count_shared_references,
     count_total_external_refs,
     count_unique_institutions_in_matches,
@@ -1686,3 +1687,11 @@ def test_has_any_case_with_description():
     assert has_any_case_with_description([c1, c2]) is True
     assert has_any_case_with_description([c2]) is False
     assert has_any_case_with_description([]) is False
+
+
+def test_count_candidates_without_permanent_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-100")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
+    c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=" ")
+    assert count_candidates_without_permanent_id([c1, c2, c3]) == 2
+    assert count_candidates_without_permanent_id([]) == 0
