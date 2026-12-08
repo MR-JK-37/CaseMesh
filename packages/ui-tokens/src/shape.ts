@@ -349,3 +349,9 @@ export function getBreadcrumbGap(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidBreadcrumbSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getPaginationButtonSize(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 28;
+  if (size === "lg") return 44;
+  return 36;
+}
