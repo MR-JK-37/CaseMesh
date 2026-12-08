@@ -696,3 +696,8 @@ def can_manage_own_account(role: str) -> bool:
 def is_scoped_action_allowed(role: str, action: str) -> bool:
     """Return True if role is granted action with a non-global restricted scope."""
     return scope_for(role, action) in (Scope.OWN_BUREAU, Scope.OWN_REGION, Scope.SELF)
+
+
+def get_global_actions_for_role(role: str) -> tuple[str, ...]:
+    """Return sorted tuple of actions permitted at Scope.ALL for role."""
+    return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc == Scope.ALL))
