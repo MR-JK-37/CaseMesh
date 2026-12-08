@@ -1553,3 +1553,10 @@ def get_distinct_districts_count(
 ) -> int:
     """Count distinct normalized non-empty districts across institution candidates."""
     return len({c.district.strip().lower() for c in candidates if c.district and c.district.strip()})
+
+
+def get_match_reasons(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of reason strings from resolution matches."""
+    return tuple(m.reason for m in matches)
