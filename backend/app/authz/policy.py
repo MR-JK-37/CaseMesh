@@ -691,3 +691,8 @@ def count_roles_with_action(action: str) -> int:
 def can_manage_own_account(role: str) -> bool:
     """Return True if role has authority to manage its own sessions, TOTP, or saved views."""
     return can_any(role, ("session:list_own", "session:revoke_own", "totp:enroll_self", "view:manage"))
+
+
+def is_scoped_action_allowed(role: str, action: str) -> bool:
+    """Return True if role is granted action with a non-global restricted scope."""
+    return scope_for(role, action) in (Scope.OWN_BUREAU, Scope.OWN_REGION, Scope.SELF)
