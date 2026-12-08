@@ -89,6 +89,7 @@ from rules.overlap import (
     get_compatible_categories,
     get_default_weights,
     get_distinct_bureau_ids_count,
+    get_distinct_districts_count,
     get_distinct_matter_types_count,
     get_distinct_states_count,
     get_earliest_case_receipt_time,
@@ -1704,3 +1705,11 @@ def test_get_distinct_states_count():
     c3 = InstitutionCandidate(institution_id="i3", name="C", state="Delhi")
     assert get_distinct_states_count([c1, c2, c3]) == 2
     assert get_distinct_states_count([]) == 0
+
+
+def test_get_distinct_districts_count():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district=" pune ")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", district="Mumbai")
+    assert get_distinct_districts_count([c1, c2, c3]) == 2
+    assert get_distinct_districts_count([]) == 0
