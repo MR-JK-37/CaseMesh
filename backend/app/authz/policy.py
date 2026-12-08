@@ -701,3 +701,8 @@ def is_scoped_action_allowed(role: str, action: str) -> bool:
 def get_global_actions_for_role(role: str) -> tuple[str, ...]:
     """Return sorted tuple of actions permitted at Scope.ALL for role."""
     return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc == Scope.ALL))
+
+
+def get_self_actions_for_role(role: str) -> tuple[str, ...]:
+    """Return sorted tuple of actions permitted at Scope.SELF for role."""
+    return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc == Scope.SELF))
