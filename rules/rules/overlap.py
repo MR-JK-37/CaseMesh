@@ -1510,3 +1510,11 @@ def sort_candidates_by_name_desc(
 ) -> list[InstitutionCandidate]:
     """Return institution candidates sorted reverse-alphabetically by normalized name."""
     return sorted(candidates, key=lambda c: c.name.strip().lower(), reverse=True)
+
+
+def filter_cases_by_max_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    max_count: int,
+) -> list[CaseFacts]:
+    """Filter cases having at most max_count external references."""
+    return [c for c in cases if len(c.external_refs) <= max_count]
