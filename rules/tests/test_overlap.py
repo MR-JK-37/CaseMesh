@@ -97,6 +97,7 @@ from rules.overlap import (
     get_match_institution_ids,
     get_match_scores,
     get_max_external_refs_count,
+    get_min_external_refs_count,
     get_matches_for_institution_ids,
     get_median_resolution_score,
     get_resolution_score_range,
@@ -1667,3 +1668,11 @@ def test_filter_cases_by_max_external_refs():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
     assert filter_cases_by_max_external_refs([c1, c2], 1) == [c2]
     assert filter_cases_by_max_external_refs([], 1) == []
+
+
+def test_get_min_external_refs_count():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    assert get_min_external_refs_count([c1, c2]) == 1
+    assert get_min_external_refs_count([]) == 0
