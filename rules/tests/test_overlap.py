@@ -90,6 +90,7 @@ from rules.overlap import (
     get_default_weights,
     get_distinct_bureau_ids_count,
     get_distinct_matter_types_count,
+    get_distinct_states_count,
     get_earliest_case_receipt_time,
     get_external_references_count,
     get_external_refs_by_case_id,
@@ -1695,3 +1696,11 @@ def test_count_candidates_without_permanent_id():
     c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=" ")
     assert count_candidates_without_permanent_id([c1, c2, c3]) == 2
     assert count_candidates_without_permanent_id([]) == 0
+
+
+def test_get_distinct_states_count():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=" karnataka ")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", state="Delhi")
+    assert get_distinct_states_count([c1, c2, c3]) == 2
+    assert get_distinct_states_count([]) == 0
