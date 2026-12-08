@@ -703,6 +703,19 @@ def get_all_sla_statuses() -> tuple[str, ...]:
     return SLA_STATUSES
 
 
+REPORT_DELIVERY_METHODS = (
+    "download",
+    "email",
+    "s3_export",
+    "webhook",
+)
+
+
+def is_valid_report_delivery_method(method: str | None) -> bool:
+    """Return True if delivery method matches supported report distribution channels."""
+    return method in REPORT_DELIVERY_METHODS
+
+
 
 
 
