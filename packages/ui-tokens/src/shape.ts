@@ -339,3 +339,9 @@ export function getBannerPadding(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidBannerSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getBreadcrumbGap(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 4;
+  if (size === "lg") return 12;
+  return 8;
+}
