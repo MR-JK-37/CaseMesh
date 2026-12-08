@@ -734,6 +734,11 @@ def is_valid_consent_status(status: str | None) -> bool:
     return status in CONSENT_STATUSES
 
 
+def get_all_consent_statuses() -> tuple[str, ...]:
+    """Return all defined data-sharing consent statuses."""
+    return CONSENT_STATUSES
+
+
 
 
 
