@@ -1614,3 +1614,10 @@ def has_candidate_in_district(
     if not target:
         return False
     return any(c.district is not None and c.district.strip().lower() == target for c in candidates)
+
+
+def get_candidates_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Return total number of institution candidates."""
+    return len(candidates)
