@@ -369,3 +369,9 @@ export function getStepperDotSize(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidStepperSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getAccordionHeaderHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 40;
+  if (size === "lg") return 56;
+  return 48;
+}
