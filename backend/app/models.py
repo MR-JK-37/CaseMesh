@@ -739,6 +739,20 @@ def get_all_consent_statuses() -> tuple[str, ...]:
     return CONSENT_STATUSES
 
 
+IMPORT_JOB_STATUSES = (
+    "queued",
+    "running",
+    "completed",
+    "failed",
+    "partial",
+)
+
+
+def is_valid_import_job_status(status: str | None) -> bool:
+    """Return True if import job status matches supported bulk ingestion states."""
+    return status in IMPORT_JOB_STATUSES
+
+
 
 
 
