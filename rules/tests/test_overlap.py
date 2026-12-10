@@ -116,6 +116,7 @@ from rules.overlap import (
     has_any_case_without_bureau,
     has_any_high_confidence_match,
     has_any_match_for_institution,
+    has_candidate_in_district,
     has_candidate_in_state,
     has_candidate_with_institution_id,
     has_candidate_with_permanent_id,
@@ -1763,3 +1764,10 @@ def test_has_candidate_in_state():
     assert has_candidate_in_state([c1], "karnataka") is True
     assert has_candidate_in_state([c1], "Delhi") is False
     assert has_candidate_in_state([c1], " ") is False
+
+
+def test_has_candidate_in_district():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    assert has_candidate_in_district([c1], "pune") is True
+    assert has_candidate_in_district([c1], "Mumbai") is False
+    assert has_candidate_in_district([c1], " ") is False
