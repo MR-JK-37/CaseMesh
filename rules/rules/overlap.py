@@ -1621,3 +1621,10 @@ def get_candidates_count(
 ) -> int:
     """Return total number of institution candidates."""
     return len(candidates)
+
+
+def get_matches_count(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> int:
+    """Return total number of resolution matches."""
+    return len(matches)
