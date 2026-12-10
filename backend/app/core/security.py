@@ -703,3 +703,10 @@ def is_valid_domain_name(domain: str) -> bool:
 def sanitize_log_message(message: str) -> str:
     """Replace CR, LF, and tab characters with spaces to prevent log injection."""
     return message.replace("\r", " ").replace("\n", " ").replace("\t", " ").strip()
+
+
+def is_valid_sha1_hex(digest: str) -> bool:
+    """Return True if digest is a 40-character hexadecimal SHA-1 string."""
+    import re
+
+    return bool(re.match(r"^[0-9a-fA-F]{40}$", digest.strip()))
