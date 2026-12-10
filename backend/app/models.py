@@ -753,6 +753,11 @@ def is_valid_import_job_status(status: str | None) -> bool:
     return status in IMPORT_JOB_STATUSES
 
 
+def get_all_import_job_statuses() -> tuple[str, ...]:
+    """Return all supported bulk import job lifecycle statuses."""
+    return IMPORT_JOB_STATUSES
+
+
 
 
 
