@@ -60,3 +60,7 @@ export function getFontScaleCount(): number {
 export function getMinFontScaleSize(): number {
   return scale[0];
 }
+
+export function getMaxFontScaleSize(): number {
+  return scale[scale.length - 1];
+}
