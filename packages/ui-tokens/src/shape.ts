@@ -359,3 +359,9 @@ export function getPaginationButtonSize(size: "sm" | "md" | "lg" = "md"): number
 export function isValidPaginationSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getStepperDotSize(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 8;
+  if (size === "lg") return 16;
+  return 12;
+}
