@@ -103,6 +103,7 @@ from rules.overlap import (
     get_match_institution_ids,
     get_match_reasons,
     get_match_scores,
+    get_matches_count,
     get_max_external_refs_count,
     get_max_match_score,
     get_min_external_refs_count,
@@ -1778,3 +1779,9 @@ def test_get_candidates_count():
     c1 = InstitutionCandidate(institution_id="i1", name="A")
     assert get_candidates_count([c1]) == 1
     assert get_candidates_count([]) == 0
+
+
+def test_get_matches_count():
+    m1 = ResolutionMatch("i1", 90.0, "name")
+    assert get_matches_count([m1]) == 1
+    assert get_matches_count([]) == 0
