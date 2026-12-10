@@ -717,3 +717,14 @@ def is_valid_md5_hex(digest: str) -> bool:
     import re
 
     return bool(re.match(r"^[0-9a-fA-F]{32}$", digest.strip()))
+
+
+def mask_ip_address_generic(addr: str) -> str:
+    """Mask IPv4 or IPv6 address for privacy-preserving audit logs."""
+    if is_valid_ipv4_address(addr):
+        return mask_ipv4_address(addr)
+    if is_valid_ipv6_address(addr):
+        parts = addr.strip().split(":")
+        prefix = ":".join(parts[:2]) if len(parts) >= 2 else parts[0]
+        return f"{prefix}::*"
+    return "***"
