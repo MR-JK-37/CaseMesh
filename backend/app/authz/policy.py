@@ -706,3 +706,8 @@ def get_global_actions_for_role(role: str) -> tuple[str, ...]:
 def get_self_actions_for_role(role: str) -> tuple[str, ...]:
     """Return sorted tuple of actions permitted at Scope.SELF for role."""
     return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc == Scope.SELF))
+
+
+def get_bureau_actions_for_role(role: str) -> tuple[str, ...]:
+    """Return sorted tuple of actions permitted at Scope.OWN_BUREAU for role."""
+    return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc == Scope.OWN_BUREAU))
