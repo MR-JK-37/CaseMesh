@@ -85,6 +85,7 @@ from rules.overlap import (
     get_candidate_names_by_district,
     get_candidate_names_by_state,
     get_candidate_states,
+    get_candidates_count,
     get_case_age_days,
     get_case_date_span_days,
     get_case_ids,
@@ -1771,3 +1772,9 @@ def test_has_candidate_in_district():
     assert has_candidate_in_district([c1], "pune") is True
     assert has_candidate_in_district([c1], "Mumbai") is False
     assert has_candidate_in_district([c1], " ") is False
+
+
+def test_get_candidates_count():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    assert get_candidates_count([c1]) == 1
+    assert get_candidates_count([]) == 0
