@@ -1585,3 +1585,10 @@ def filter_cases_by_case_id_prefix(
     if not target:
         return []
     return [c for c in cases if c.case_id.startswith(target)]
+
+
+def count_cases_with_empty_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases that have no external references."""
+    return sum(1 for c in cases if not c.external_refs)
