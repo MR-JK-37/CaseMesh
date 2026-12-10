@@ -1560,3 +1560,10 @@ def get_match_reasons(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of reason strings from resolution matches."""
     return tuple(m.reason for m in matches)
+
+
+def get_max_match_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> float | None:
+    """Return highest confidence score across resolution matches, or None if empty."""
+    return max((m.score for m in matches), default=None)
