@@ -769,6 +769,11 @@ def is_valid_sort_direction(direction: str | None) -> bool:
     return direction in SORT_DIRECTIONS
 
 
+def get_all_sort_directions() -> tuple[str, ...]:
+    """Return all canonical query sort direction values."""
+    return SORT_DIRECTIONS
+
+
 
 
 
