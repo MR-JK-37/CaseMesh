@@ -103,6 +103,7 @@ from rules.overlap import (
     get_max_external_refs_count,
     get_max_match_score,
     get_min_external_refs_count,
+    get_min_match_score,
     get_matches_for_institution_ids,
     get_median_resolution_score,
     get_resolution_score_range,
@@ -1729,3 +1730,10 @@ def test_get_max_match_score():
     m2 = ResolutionMatch("i2", 96.5, "permanent_id")
     assert get_max_match_score([m1, m2]) == 96.5
     assert get_max_match_score([]) is None
+
+
+def test_get_min_match_score():
+    m1 = ResolutionMatch("i1", 72.0, "name")
+    m2 = ResolutionMatch("i2", 96.5, "permanent_id")
+    assert get_min_match_score([m1, m2]) == 72.0
+    assert get_min_match_score([]) is None
