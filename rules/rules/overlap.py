@@ -1592,3 +1592,14 @@ def count_cases_with_empty_external_refs(
 ) -> int:
     """Count cases that have no external references."""
     return sum(1 for c in cases if not c.external_refs)
+
+
+def has_candidate_in_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    state: str,
+) -> bool:
+    """Return True if any candidate is located in the specified state (case-insensitive)."""
+    target = state.strip().lower()
+    if not target:
+        return False
+    return any(c.state is not None and c.state.strip().lower() == target for c in candidates)
