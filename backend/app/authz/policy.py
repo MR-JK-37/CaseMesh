@@ -716,3 +716,8 @@ def get_bureau_actions_for_role(role: str) -> tuple[str, ...]:
 def get_region_actions_for_role(role: str) -> tuple[str, ...]:
     """Return sorted tuple of actions permitted at Scope.OWN_REGION for role."""
     return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc == Scope.OWN_REGION))
+
+
+def has_any_bureau_permission(role: str) -> bool:
+    """Return True if role holds at least one Scope.OWN_BUREAU permission."""
+    return bool(get_bureau_actions_for_role(role))
