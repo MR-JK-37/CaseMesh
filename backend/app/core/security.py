@@ -728,3 +728,8 @@ def mask_ip_address_generic(addr: str) -> str:
         prefix = ":".join(parts[:2]) if len(parts) >= 2 else parts[0]
         return f"{prefix}::*"
     return "***"
+
+
+def strip_query_params(url: str) -> str:
+    """Remove query string and URL fragment from a URL for safe logging."""
+    return url.split("?", 1)[0].split("#", 1)[0]
