@@ -1574,3 +1574,14 @@ def get_min_match_score(
 ) -> float | None:
     """Return lowest confidence score across resolution matches, or None if empty."""
     return min((m.score for m in matches), default=None)
+
+
+def filter_cases_by_case_id_prefix(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    prefix: str,
+) -> list[CaseFacts]:
+    """Filter cases whose case_id starts with the trimmed prefix."""
+    target = prefix.strip()
+    if not target:
+        return []
+    return [c for c in cases if c.case_id.startswith(target)]
