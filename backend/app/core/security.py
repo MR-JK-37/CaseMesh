@@ -710,3 +710,10 @@ def is_valid_sha1_hex(digest: str) -> bool:
     import re
 
     return bool(re.match(r"^[0-9a-fA-F]{40}$", digest.strip()))
+
+
+def is_valid_md5_hex(digest: str) -> bool:
+    """Return True if digest is a 32-character hexadecimal MD5 string."""
+    import re
+
+    return bool(re.match(r"^[0-9a-fA-F]{32}$", digest.strip()))
