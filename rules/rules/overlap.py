@@ -1603,3 +1603,14 @@ def has_candidate_in_state(
     if not target:
         return False
     return any(c.state is not None and c.state.strip().lower() == target for c in candidates)
+
+
+def has_candidate_in_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    district: str,
+) -> bool:
+    """Return True if any candidate is located in the specified district (case-insensitive)."""
+    target = district.strip().lower()
+    if not target:
+        return False
+    return any(c.district is not None and c.district.strip().lower() == target for c in candidates)
