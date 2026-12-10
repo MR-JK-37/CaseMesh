@@ -45,6 +45,7 @@ from rules.overlap import (
     filter_candidates_without_permanent_id,
     filter_cases_by_bureau,
     filter_cases_by_bureau_ids,
+    filter_cases_by_case_id_prefix,
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
     filter_cases_by_description_keyword,
@@ -1737,3 +1738,11 @@ def test_get_min_match_score():
     m2 = ResolutionMatch("i2", 96.5, "permanent_id")
     assert get_min_match_score([m1, m2]) == 72.0
     assert get_min_match_score([]) is None
+
+
+def test_filter_cases_by_case_id_prefix():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="AICTE-101", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="UGC-202", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_case_id_prefix([c1, c2], " AICTE-") == [c1]
+    assert filter_cases_by_case_id_prefix([c1, c2], " ") == []
