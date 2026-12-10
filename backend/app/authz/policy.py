@@ -721,3 +721,8 @@ def get_region_actions_for_role(role: str) -> tuple[str, ...]:
 def has_any_bureau_permission(role: str) -> bool:
     """Return True if role holds at least one Scope.OWN_BUREAU permission."""
     return bool(get_bureau_actions_for_role(role))
+
+
+def has_any_global_permission(role: str) -> bool:
+    """Return True if role holds at least one Scope.ALL permission."""
+    return bool(get_global_actions_for_role(role))
