@@ -1567,3 +1567,10 @@ def get_max_match_score(
 ) -> float | None:
     """Return highest confidence score across resolution matches, or None if empty."""
     return max((m.score for m in matches), default=None)
+
+
+def get_min_match_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> float | None:
+    """Return lowest confidence score across resolution matches, or None if empty."""
+    return min((m.score for m in matches), default=None)
