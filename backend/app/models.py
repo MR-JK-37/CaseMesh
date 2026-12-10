@@ -758,6 +758,17 @@ def get_all_import_job_statuses() -> tuple[str, ...]:
     return IMPORT_JOB_STATUSES
 
 
+SORT_DIRECTIONS = (
+    "asc",
+    "desc",
+)
+
+
+def is_valid_sort_direction(direction: str | None) -> bool:
+    """Return True if sort direction matches canonical ordering keywords."""
+    return direction in SORT_DIRECTIONS
+
+
 
 
 
