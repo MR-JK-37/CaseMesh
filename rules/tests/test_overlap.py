@@ -116,6 +116,7 @@ from rules.overlap import (
     has_any_case_without_bureau,
     has_any_high_confidence_match,
     has_any_match_for_institution,
+    has_candidate_in_state,
     has_candidate_with_institution_id,
     has_candidate_with_permanent_id,
     is_high_confidence_match,
@@ -1755,3 +1756,10 @@ def test_count_cases_with_empty_external_refs():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert count_cases_with_empty_external_refs([c1, c2]) == 1
     assert count_cases_with_empty_external_refs([]) == 0
+
+
+def test_has_candidate_in_state():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    assert has_candidate_in_state([c1], "karnataka") is True
+    assert has_candidate_in_state([c1], "Delhi") is False
+    assert has_candidate_in_state([c1], " ") is False
