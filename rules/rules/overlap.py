@@ -1656,3 +1656,14 @@ def has_any_matches(
 ) -> bool:
     """Return True if resolution matches collection is non-empty."""
     return bool(matches)
+
+
+def filter_cases_by_bureau_prefix(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    prefix: str,
+) -> list[CaseFacts]:
+    """Filter cases whose bureau_id starts with the trimmed prefix."""
+    target = prefix.strip()
+    if not target:
+        return []
+    return [c for c in cases if c.bureau_id and c.bureau_id.startswith(target)]
