@@ -741,3 +741,8 @@ def has_any_self_permission(role: str) -> bool:
 def is_read_only_role(role: str) -> bool:
     """Return True if role lacks mutating case, user, and bureau permissions."""
     return not can_any(role, ("case:register", "case:assign", "case:dispose", "user:create", "bureau:manage"))
+
+
+def get_all_actions() -> tuple[str, ...]:
+    """Return sorted tuple of all distinct action identifiers across all roles."""
+    return tuple(sorted({act for perms in ROLES_PERMISSIONS.values() for act in perms}))
