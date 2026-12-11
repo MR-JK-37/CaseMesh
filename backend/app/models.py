@@ -774,6 +774,21 @@ def get_all_sort_directions() -> tuple[str, ...]:
     return SORT_DIRECTIONS
 
 
+DATE_PRESETS = (
+    "today",
+    "yesterday",
+    "last_7d",
+    "last_30d",
+    "this_month",
+    "custom",
+)
+
+
+def is_valid_date_preset(preset: str | None) -> bool:
+    """Return True if date preset matches supported dashboard filter ranges."""
+    return preset in DATE_PRESETS
+
+
 
 
 
