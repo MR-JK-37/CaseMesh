@@ -46,6 +46,7 @@ from rules.overlap import (
     filter_candidates_without_permanent_id,
     filter_cases_by_bureau,
     filter_cases_by_bureau_ids,
+    filter_cases_by_bureau_prefix,
     filter_cases_by_case_id_prefix,
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
@@ -1815,3 +1816,11 @@ def test_has_any_matches():
     m1 = ResolutionMatch("i1", 90.0, "name")
     assert has_any_matches([m1]) is True
     assert has_any_matches([]) is False
+
+
+def test_filter_cases_by_bureau_prefix():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="REG-SOUTH", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="HQ-ADMIN", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_bureau_prefix([c1, c2], " REG-") == [c1]
+    assert filter_cases_by_bureau_prefix([c1, c2], " ") == []
