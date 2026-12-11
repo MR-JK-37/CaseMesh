@@ -750,3 +750,8 @@ def mask_iban_or_upi_id(upi_id: str) -> str:
     local, handle = cleaned.split("@", 1)
     prefix = local[:2] if len(local) >= 2 else "*"
     return f"{prefix}***@{handle}"
+
+
+def is_valid_boolean_string(val: str) -> bool:
+    """Return True if val is a recognized boolean string literal."""
+    return val.strip().lower() in ("true", "false", "1", "0", "yes", "no")
