@@ -794,6 +794,18 @@ def get_all_date_presets() -> tuple[str, ...]:
     return DATE_PRESETS
 
 
+HEALTH_STATUSES = (
+    "healthy",
+    "degraded",
+    "unhealthy",
+)
+
+
+def is_valid_health_status(status: str | None) -> bool:
+    """Return True if health status matches canonical service probe states."""
+    return status in HEALTH_STATUSES
+
+
 
 
 
