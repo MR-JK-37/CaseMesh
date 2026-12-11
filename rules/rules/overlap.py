@@ -1628,3 +1628,10 @@ def get_matches_count(
 ) -> int:
     """Return total number of resolution matches."""
     return len(matches)
+
+
+def get_cases_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return total number of cases in the collection."""
+    return len(cases)
