@@ -64,3 +64,7 @@ export function getMinFontScaleSize(): number {
 export function getMaxFontScaleSize(): number {
   return scale[scale.length - 1];
 }
+
+export function getDefaultFontFamily(): string {
+  return fontFamily.web;
+}
