@@ -1642,3 +1642,10 @@ def has_any_cases(
 ) -> bool:
     """Return True if cases collection is non-empty."""
     return bool(cases)
+
+
+def has_any_candidates(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if institution candidates collection is non-empty."""
+    return bool(candidates)
