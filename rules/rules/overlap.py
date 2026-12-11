@@ -1685,3 +1685,11 @@ def get_highest_scoring_match(
 ) -> ResolutionMatch | None:
     """Return the resolution match with the highest confidence score, or None if empty."""
     return max(matches, key=lambda m: m.score, default=None)
+
+
+def count_matches_with_reason(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> int:
+    """Count resolution matches matching the specified reason string."""
+    return sum(1 for m in matches if m.reason == reason)
