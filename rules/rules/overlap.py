@@ -1678,3 +1678,10 @@ def get_candidate_by_institution_id(
         if c.institution_id == institution_id:
             return c
     return None
+
+
+def get_highest_scoring_match(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> ResolutionMatch | None:
+    """Return the resolution match with the highest confidence score, or None if empty."""
+    return max(matches, key=lambda m: m.score, default=None)
