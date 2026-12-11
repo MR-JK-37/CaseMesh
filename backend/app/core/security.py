@@ -740,3 +740,13 @@ def is_valid_sha512_hex(digest: str) -> bool:
     import re
 
     return bool(re.match(r"^[0-9a-fA-F]{128}$", digest.strip()))
+
+
+def mask_iban_or_upi_id(upi_id: str) -> str:
+    """Mask UPI handle leaving first 2 local characters and provider suffix visible."""
+    cleaned = upi_id.strip()
+    if "@" not in cleaned:
+        return "****"
+    local, handle = cleaned.split("@", 1)
+    prefix = local[:2] if len(local) >= 2 else "*"
+    return f"{prefix}***@{handle}"
