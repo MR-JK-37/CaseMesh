@@ -75,6 +75,7 @@ from rules.overlap import (
     get_average_external_refs_per_case,
     get_average_resolution_score,
     get_candidate_by_id,
+    get_candidate_by_institution_id,
     get_candidate_by_name,
     get_candidate_by_permanent_id,
     get_candidate_districts,
@@ -1824,3 +1825,10 @@ def test_filter_cases_by_bureau_prefix():
     c2 = CaseFacts(case_id="c2", bureau_id="HQ-ADMIN", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_by_bureau_prefix([c1, c2], " REG-") == [c1]
     assert filter_cases_by_bureau_prefix([c1, c2], " ") == []
+
+
+def test_get_candidate_by_institution_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    c2 = InstitutionCandidate(institution_id="i2", name="B")
+    assert get_candidate_by_institution_id([c1, c2], "i2") == c2
+    assert get_candidate_by_institution_id([c1, c2], "missing") is None
