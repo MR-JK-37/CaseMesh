@@ -755,3 +755,8 @@ def mask_iban_or_upi_id(upi_id: str) -> str:
 def is_valid_boolean_string(val: str) -> bool:
     """Return True if val is a recognized boolean string literal."""
     return val.strip().lower() in ("true", "false", "1", "0", "yes", "no")
+
+
+def parse_boolean_string(val: str) -> bool:
+    """Parse common truthy boolean string literals into a Python bool."""
+    return val.strip().lower() in ("true", "1", "yes")
