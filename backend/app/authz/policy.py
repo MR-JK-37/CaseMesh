@@ -731,3 +731,8 @@ def has_any_global_permission(role: str) -> bool:
 def has_any_region_permission(role: str) -> bool:
     """Return True if role holds at least one Scope.OWN_REGION permission."""
     return bool(get_region_actions_for_role(role))
+
+
+def has_any_self_permission(role: str) -> bool:
+    """Return True if role holds at least one Scope.SELF permission."""
+    return bool(get_self_actions_for_role(role))
