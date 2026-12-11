@@ -102,6 +102,7 @@ from rules.overlap import (
     get_external_references_count,
     get_external_refs_by_case_id,
     get_latest_case_receipt_time,
+    get_highest_scoring_match,
     get_lowest_scoring_match,
     get_match_institution_ids,
     get_match_reasons,
@@ -1832,3 +1833,10 @@ def test_get_candidate_by_institution_id():
     c2 = InstitutionCandidate(institution_id="i2", name="B")
     assert get_candidate_by_institution_id([c1, c2], "i2") == c2
     assert get_candidate_by_institution_id([c1, c2], "missing") is None
+
+
+def test_get_highest_scoring_match():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert get_highest_scoring_match([m1, m2]) == m2
+    assert get_highest_scoring_match([]) is None
