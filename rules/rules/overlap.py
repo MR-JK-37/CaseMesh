@@ -1635,3 +1635,10 @@ def get_cases_count(
 ) -> int:
     """Return total number of cases in the collection."""
     return len(cases)
+
+
+def has_any_cases(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if cases collection is non-empty."""
+    return bool(cases)
