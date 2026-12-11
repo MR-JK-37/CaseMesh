@@ -806,6 +806,11 @@ def is_valid_health_status(status: str | None) -> bool:
     return status in HEALTH_STATUSES
 
 
+def get_all_health_statuses() -> tuple[str, ...]:
+    """Return all canonical service health probe statuses."""
+    return HEALTH_STATUSES
+
+
 
 
 
