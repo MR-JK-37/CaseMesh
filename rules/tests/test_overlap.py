@@ -117,6 +117,7 @@ from rules.overlap import (
     get_unique_match_reasons,
     has_any_case_with_description,
     has_any_case_without_bureau,
+    has_any_candidates,
     has_any_cases,
     has_any_high_confidence_match,
     has_any_match_for_institution,
@@ -1801,3 +1802,9 @@ def test_has_any_cases():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert has_any_cases([c1]) is True
     assert has_any_cases([]) is False
+
+
+def test_has_any_candidates():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    assert has_any_candidates([c1]) is True
+    assert has_any_candidates([]) is False
