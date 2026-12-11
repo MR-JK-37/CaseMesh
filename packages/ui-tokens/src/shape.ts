@@ -389,3 +389,9 @@ export function getTagHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidTagSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getSectionGap(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 16;
+  if (size === "lg") return 32;
+  return 24;
+}
