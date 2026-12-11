@@ -121,6 +121,7 @@ from rules.overlap import (
     has_any_cases,
     has_any_high_confidence_match,
     has_any_match_for_institution,
+    has_any_matches,
     has_candidate_in_district,
     has_candidate_in_state,
     has_candidate_with_institution_id,
@@ -1808,3 +1809,9 @@ def test_has_any_candidates():
     c1 = InstitutionCandidate(institution_id="i1", name="A")
     assert has_any_candidates([c1]) is True
     assert has_any_candidates([]) is False
+
+
+def test_has_any_matches():
+    m1 = ResolutionMatch("i1", 90.0, "name")
+    assert has_any_matches([m1]) is True
+    assert has_any_matches([]) is False
