@@ -89,6 +89,7 @@ from rules.overlap import (
     get_case_age_days,
     get_case_date_span_days,
     get_case_ids,
+    get_cases_count,
     get_compatible_categories,
     get_default_weights,
     get_distinct_bureau_ids_count,
@@ -1785,3 +1786,10 @@ def test_get_matches_count():
     m1 = ResolutionMatch("i1", 90.0, "name")
     assert get_matches_count([m1]) == 1
     assert get_matches_count([]) == 0
+
+
+def test_get_cases_count():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_cases_count([c1]) == 1
+    assert get_cases_count([]) == 0
