@@ -1649,3 +1649,10 @@ def has_any_candidates(
 ) -> bool:
     """Return True if institution candidates collection is non-empty."""
     return bool(candidates)
+
+
+def has_any_matches(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> bool:
+    """Return True if resolution matches collection is non-empty."""
+    return bool(matches)
