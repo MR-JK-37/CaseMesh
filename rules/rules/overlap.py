@@ -1667,3 +1667,14 @@ def filter_cases_by_bureau_prefix(
     if not target:
         return []
     return [c for c in cases if c.bureau_id and c.bureau_id.startswith(target)]
+
+
+def get_candidate_by_institution_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    institution_id: str,
+) -> InstitutionCandidate | None:
+    """Return first institution candidate matching institution_id, or None."""
+    for c in candidates:
+        if c.institution_id == institution_id:
+            return c
+    return None
