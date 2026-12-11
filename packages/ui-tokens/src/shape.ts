@@ -385,3 +385,7 @@ export function getTagHeight(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 28;
   return 24;
 }
+
+export function isValidTagSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
