@@ -789,6 +789,11 @@ def is_valid_date_preset(preset: str | None) -> bool:
     return preset in DATE_PRESETS
 
 
+def get_all_date_presets() -> tuple[str, ...]:
+    """Return all supported dashboard date filter presets."""
+    return DATE_PRESETS
+
+
 
 
 
