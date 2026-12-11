@@ -379,3 +379,9 @@ export function getAccordionHeaderHeight(size: "sm" | "md" | "lg" = "md"): numbe
 export function isValidAccordionSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getTagHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 20;
+  if (size === "lg") return 28;
+  return 24;
+}
