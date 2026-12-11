@@ -22,6 +22,7 @@ from rules.overlap import (
     count_matches_above_score,
     count_matches_below_score,
     count_matches_for_institution,
+    count_matches_with_reason,
     count_candidates_by_district,
     count_candidates_by_state,
     count_candidates_with_district,
@@ -1840,3 +1841,11 @@ def test_get_highest_scoring_match():
     m2 = ResolutionMatch("i2", 95.0, "permanent_id")
     assert get_highest_scoring_match([m1, m2]) == m2
     assert get_highest_scoring_match([]) is None
+
+
+def test_count_matches_with_reason():
+    m1 = ResolutionMatch("i1", 95.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    m3 = ResolutionMatch("i3", 92.0, "permanent_id")
+    assert count_matches_with_reason([m1, m2, m3], "permanent_id") == 2
+    assert count_matches_with_reason([], "permanent_id") == 0
