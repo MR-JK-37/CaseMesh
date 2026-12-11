@@ -733,3 +733,10 @@ def mask_ip_address_generic(addr: str) -> str:
 def strip_query_params(url: str) -> str:
     """Remove query string and URL fragment from a URL for safe logging."""
     return url.split("?", 1)[0].split("#", 1)[0]
+
+
+def is_valid_sha512_hex(digest: str) -> bool:
+    """Return True if digest is a 128-character hexadecimal SHA-512 string."""
+    import re
+
+    return bool(re.match(r"^[0-9a-fA-F]{128}$", digest.strip()))
