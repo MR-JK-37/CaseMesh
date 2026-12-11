@@ -55,6 +55,7 @@
   "common.yesterday": "Yesterday",
   "common.thisWeek": "This week",
   "common.thisMonth": "This month",
+  "common.customRange": "Custom range",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
