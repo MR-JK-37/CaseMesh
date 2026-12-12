@@ -761,3 +761,8 @@ def can_access_audit_trail(role: str) -> bool:
 def get_all_scopes() -> tuple[str, ...]:
     """Return tuple of all canonical authorization scope values."""
     return tuple(s.value for s in Scope)
+
+
+def is_valid_scope_value(value: str) -> bool:
+    """Return True if value matches a defined authorization Scope enum value."""
+    return value in {s.value for s in Scope}
