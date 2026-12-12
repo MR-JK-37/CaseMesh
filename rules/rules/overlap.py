@@ -1739,3 +1739,10 @@ def has_match_below_score(
 ) -> bool:
     """Return True if at least one resolution match scores strictly below max_score."""
     return any(m.score < max_score for m in matches)
+
+
+def get_distinct_match_institution_ids(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[str, ...]:
+    """Extract unique non-empty institution_id strings preserving first-seen order."""
+    return tuple(dict.fromkeys(m.institution_id for m in matches if m.institution_id))
