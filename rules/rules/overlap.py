@@ -1757,3 +1757,11 @@ def filter_candidates_by_name_substring(
     if not target:
         return []
     return [c for c in candidates if target in c.name.lower()]
+
+
+def get_total_external_refs_by_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> int:
+    """Count total external references across cases belonging to bureau_id."""
+    return sum(len(c.external_refs) for c in cases if c.bureau_id == bureau_id)
