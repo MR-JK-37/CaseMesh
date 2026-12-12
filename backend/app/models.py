@@ -842,6 +842,11 @@ def is_valid_notification_priority(priority: str | None) -> bool:
     return priority in NOTIFICATION_PRIORITIES
 
 
+def get_all_notification_priorities() -> tuple[str, ...]:
+    """Return all defined notification dispatch priority tiers."""
+    return NOTIFICATION_PRIORITIES
+
+
 
 
 
