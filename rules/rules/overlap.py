@@ -1723,3 +1723,11 @@ def count_candidates_with_state_and_district(
         1 for c in candidates
         if c.state and c.state.strip() and c.district and c.district.strip()
     )
+
+
+def has_match_above_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> bool:
+    """Return True if at least one resolution match scores strictly above min_score."""
+    return any(m.score > min_score for m in matches)
