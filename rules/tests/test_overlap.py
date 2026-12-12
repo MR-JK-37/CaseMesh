@@ -59,6 +59,7 @@ from rules.overlap import (
     filter_cases_by_received_after,
     filter_cases_by_received_before,
     filter_cases_excluding_bureau,
+    filter_cases_excluding_case_ids,
     filter_cases_with_bureau,
     filter_cases_without_bureau,
     filter_cases_with_description,
@@ -1858,3 +1859,11 @@ def test_get_case_by_id():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_by_id([c1, c2], "c2") == c2
     assert get_case_by_id([c1, c2], "missing") is None
+
+
+def test_filter_cases_excluding_case_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert filter_cases_excluding_case_ids([c1, c2], {"c1"}) == [c2]
+    assert filter_cases_excluding_case_ids([], {"c1"}) == []
