@@ -1731,3 +1731,11 @@ def has_match_above_score(
 ) -> bool:
     """Return True if at least one resolution match scores strictly above min_score."""
     return any(m.score > min_score for m in matches)
+
+
+def has_match_below_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> bool:
+    """Return True if at least one resolution match scores strictly below max_score."""
+    return any(m.score < max_score for m in matches)
