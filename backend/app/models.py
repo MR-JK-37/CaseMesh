@@ -811,6 +811,19 @@ def get_all_health_statuses() -> tuple[str, ...]:
     return HEALTH_STATUSES
 
 
+MASKING_MODES = (
+    "full",
+    "partial",
+    "last_four",
+    "none",
+)
+
+
+def is_valid_masking_mode(mode: str | None) -> bool:
+    """Return True if masking mode matches supported PII redaction levels."""
+    return mode in MASKING_MODES
+
+
 
 
 
