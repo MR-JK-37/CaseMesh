@@ -829,6 +829,19 @@ def get_all_masking_modes() -> tuple[str, ...]:
     return MASKING_MODES
 
 
+NOTIFICATION_PRIORITIES = (
+    "urgent",
+    "high",
+    "normal",
+    "low",
+)
+
+
+def is_valid_notification_priority(priority: str | None) -> bool:
+    """Return True if notification priority matches defined dispatch tiers."""
+    return priority in NOTIFICATION_PRIORITIES
+
+
 
 
 
