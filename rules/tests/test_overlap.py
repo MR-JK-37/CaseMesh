@@ -90,6 +90,7 @@ from rules.overlap import (
     get_candidate_states,
     get_candidates_count,
     get_case_age_days,
+    get_case_by_id,
     get_case_date_span_days,
     get_case_ids,
     get_cases_count,
@@ -1849,3 +1850,11 @@ def test_count_matches_with_reason():
     m3 = ResolutionMatch("i3", 92.0, "permanent_id")
     assert count_matches_with_reason([m1, m2, m3], "permanent_id") == 2
     assert count_matches_with_reason([], "permanent_id") == 0
+
+
+def test_get_case_by_id():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_by_id([c1, c2], "c2") == c2
+    assert get_case_by_id([c1, c2], "missing") is None
