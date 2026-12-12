@@ -1693,3 +1693,14 @@ def count_matches_with_reason(
 ) -> int:
     """Count resolution matches matching the specified reason string."""
     return sum(1 for m in matches if m.reason == reason)
+
+
+def get_case_by_id(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    case_id: str,
+) -> CaseFacts | None:
+    """Return first CaseFacts matching case_id, or None if not found."""
+    for c in cases:
+        if c.case_id == case_id:
+            return c
+    return None
