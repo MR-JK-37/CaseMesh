@@ -415,3 +415,7 @@ export function getListItemHeight(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 56;
   return 44;
 }
+
+export function isValidListItemSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
