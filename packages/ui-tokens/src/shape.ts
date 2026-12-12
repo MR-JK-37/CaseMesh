@@ -409,3 +409,9 @@ export function getAlertPadding(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidAlertSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getListItemHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 36;
+  if (size === "lg") return 56;
+  return 44;
+}
