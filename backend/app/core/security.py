@@ -767,3 +767,11 @@ def is_valid_mac_address(mac: str) -> bool:
     import re
 
     return bool(re.match(r"^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$", mac.strip()))
+
+
+def mask_credit_card_number(card: str) -> str:
+    """Mask payment card digits leaving only the final 4 digits visible."""
+    digits = "".join(ch for ch in card if ch.isdigit())
+    if not (13 <= len(digits) <= 19):
+        return "****"
+    return f"****-****-****-{digits[-4:]}"
