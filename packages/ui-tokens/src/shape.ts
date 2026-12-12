@@ -399,3 +399,9 @@ export function getSectionGap(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidSectionGapKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getAlertPadding(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 10;
+  if (size === "lg") return 18;
+  return 14;
+}
