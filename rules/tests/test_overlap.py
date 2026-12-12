@@ -36,6 +36,7 @@ from rules.overlap import (
     create_case_facts,
     filter_candidates_by_min_score,
     filter_candidates_by_name_prefix,
+    filter_candidates_by_name_substring,
     filter_candidates_by_permanent_id,
     filter_candidates_by_district,
     filter_candidates_by_institution_ids,
@@ -1900,3 +1901,10 @@ def test_get_distinct_match_institution_ids():
     m3 = ResolutionMatch("i1", 75.0, "name")
     assert get_distinct_match_institution_ids([m1, m2, m3]) == ("i1", "i2")
     assert get_distinct_match_institution_ids([]) == ()
+
+
+def test_filter_candidates_by_name_substring():
+    c1 = InstitutionCandidate(institution_id="i1", name="National Engineering College")
+    c2 = InstitutionCandidate(institution_id="i2", name="City Arts School")
+    assert filter_candidates_by_name_substring([c1, c2], " engineering ") == [c1]
+    assert filter_candidates_by_name_substring([c1, c2], " ") == []
