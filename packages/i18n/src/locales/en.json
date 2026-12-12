@@ -58,6 +58,7 @@
   "common.customRange": "Custom range",
   "common.allTime": "All time",
   "common.lastSevenDays": "Last 7 days",
+  "common.lastThirtyDays": "Last 30 days",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
