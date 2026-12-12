@@ -1746,3 +1746,14 @@ def get_distinct_match_institution_ids(
 ) -> tuple[str, ...]:
     """Extract unique non-empty institution_id strings preserving first-seen order."""
     return tuple(dict.fromkeys(m.institution_id for m in matches if m.institution_id))
+
+
+def filter_candidates_by_name_substring(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    query: str,
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates whose name contains query (case-insensitive)."""
+    target = query.strip().lower()
+    if not target:
+        return []
+    return [c for c in candidates if target in c.name.lower()]
