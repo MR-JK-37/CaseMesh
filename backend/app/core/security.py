@@ -760,3 +760,10 @@ def is_valid_boolean_string(val: str) -> bool:
 def parse_boolean_string(val: str) -> bool:
     """Parse common truthy boolean string literals into a Python bool."""
     return val.strip().lower() in ("true", "1", "yes")
+
+
+def is_valid_mac_address(mac: str) -> bool:
+    """Return True if mac conforms to standard colon or hyphen separated MAC-48 format."""
+    import re
+
+    return bool(re.match(r"^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$", mac.strip()))
