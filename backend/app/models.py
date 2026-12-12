@@ -824,6 +824,11 @@ def is_valid_masking_mode(mode: str | None) -> bool:
     return mode in MASKING_MODES
 
 
+def get_all_masking_modes() -> tuple[str, ...]:
+    """Return all supported PII redaction masking modes."""
+    return MASKING_MODES
+
+
 
 
 
