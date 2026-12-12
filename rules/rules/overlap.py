@@ -1704,3 +1704,12 @@ def get_case_by_id(
         if c.case_id == case_id:
             return c
     return None
+
+
+def filter_cases_excluding_case_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    case_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[CaseFacts]:
+    """Filter cases excluding those whose case_id is in case_ids."""
+    id_set = set(case_ids)
+    return [c for c in cases if c.case_id not in id_set]
