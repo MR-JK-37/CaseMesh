@@ -751,3 +751,8 @@ def get_all_actions() -> tuple[str, ...]:
 def is_elevated_role(role: str) -> bool:
     """Return True if role belongs to executive or platform-wide governance tiers."""
     return role in ("super_admin", "competent_authority", "senior_management")
+
+
+def can_access_audit_trail(role: str) -> bool:
+    """Return True if role has authority to inspect the immutable audit trail."""
+    return can(role, "audit:read")
