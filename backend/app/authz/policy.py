@@ -756,3 +756,8 @@ def is_elevated_role(role: str) -> bool:
 def can_access_audit_trail(role: str) -> bool:
     """Return True if role has authority to inspect the immutable audit trail."""
     return can(role, "audit:read")
+
+
+def get_all_scopes() -> tuple[str, ...]:
+    """Return tuple of all canonical authorization scope values."""
+    return tuple(s.value for s in Scope)
