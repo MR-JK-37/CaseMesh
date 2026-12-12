@@ -746,3 +746,8 @@ def is_read_only_role(role: str) -> bool:
 def get_all_actions() -> tuple[str, ...]:
     """Return sorted tuple of all distinct action identifiers across all roles."""
     return tuple(sorted({act for perms in ROLES_PERMISSIONS.values() for act in perms}))
+
+
+def is_elevated_role(role: str) -> bool:
+    """Return True if role belongs to executive or platform-wide governance tiers."""
+    return role in ("super_admin", "competent_authority", "senior_management")
