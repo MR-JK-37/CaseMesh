@@ -28,6 +28,7 @@ from rules.overlap import (
     count_candidates_with_district,
     count_candidates_with_permanent_id,
     count_candidates_with_state,
+    count_candidates_with_state_and_district,
     count_candidates_without_permanent_id,
     count_shared_references,
     count_total_external_refs,
@@ -1867,3 +1868,10 @@ def test_filter_cases_excluding_case_ids():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_excluding_case_ids([c1, c2], {"c1"}) == [c2]
     assert filter_cases_excluding_case_ids([], {"c1"}) == []
+
+
+def test_count_candidates_with_state_and_district():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="MH", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state="MH", district=None)
+    assert count_candidates_with_state_and_district([c1, c2]) == 1
+    assert count_candidates_with_state_and_district([]) == 0
