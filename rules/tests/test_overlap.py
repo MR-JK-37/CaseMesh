@@ -163,6 +163,7 @@ from rules.overlap import (
     has_duplicate_case_ids,
     has_duplicate_external_refs_in_case,
     has_duplicate_institution_ids,
+    has_match_above_score,
     has_matching_district_and_state,
     has_matching_permanent_id,
     has_matching_receipt_year,
@@ -1875,3 +1876,10 @@ def test_count_candidates_with_state_and_district():
     c2 = InstitutionCandidate(institution_id="i2", name="B", state="MH", district=None)
     assert count_candidates_with_state_and_district([c1, c2]) == 1
     assert count_candidates_with_state_and_district([]) == 0
+
+
+def test_has_match_above_score():
+    m1 = ResolutionMatch("i1", 80.0, "name")
+    assert has_match_above_score([m1], 75.0) is True
+    assert has_match_above_score([m1], 80.0) is False
+    assert has_match_above_score([], 50.0) is False
