@@ -775,3 +775,13 @@ def mask_credit_card_number(card: str) -> str:
     if not (13 <= len(digits) <= 19):
         return "****"
     return f"****-****-****-{digits[-4:]}"
+
+
+def is_valid_jwt_structure(token: str) -> bool:
+    """Return True if token has three non-empty base64url-safe dot-separated segments."""
+    import re
+
+    parts = token.strip().split(".")
+    if len(parts) != 3:
+        return False
+    return all(bool(re.match(r"^[A-Za-z0-9_-]+$", p)) for p in parts)
