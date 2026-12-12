@@ -1713,3 +1713,13 @@ def filter_cases_excluding_case_ids(
     """Filter cases excluding those whose case_id is in case_ids."""
     id_set = set(case_ids)
     return [c for c in cases if c.case_id not in id_set]
+
+
+def count_candidates_with_state_and_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Count institution candidates that specify both non-empty state and district."""
+    return sum(
+        1 for c in candidates
+        if c.state and c.state.strip() and c.district and c.district.strip()
+    )
