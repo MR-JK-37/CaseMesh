@@ -100,6 +100,7 @@ from rules.overlap import (
     get_default_weights,
     get_distinct_bureau_ids_count,
     get_distinct_districts_count,
+    get_distinct_match_institution_ids,
     get_distinct_matter_types_count,
     get_distinct_states_count,
     get_earliest_case_receipt_time,
@@ -1891,3 +1892,11 @@ def test_has_match_below_score():
     assert has_match_below_score([m1], 75.0) is True
     assert has_match_below_score([m1], 70.0) is False
     assert has_match_below_score([], 70.0) is False
+
+
+def test_get_distinct_match_institution_ids():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    m3 = ResolutionMatch("i1", 75.0, "name")
+    assert get_distinct_match_institution_ids([m1, m2, m3]) == ("i1", "i2")
+    assert get_distinct_match_institution_ids([]) == ()
