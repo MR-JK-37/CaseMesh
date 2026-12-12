@@ -68,3 +68,7 @@ export function getMaxFontScaleSize(): number {
 export function getDefaultFontFamily(): string {
   return fontFamily.web;
 }
+
+export function getDefaultLineHeight(): number {
+  return lineHeight.normal;
+}
