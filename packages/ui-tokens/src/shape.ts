@@ -405,3 +405,7 @@ export function getAlertPadding(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 18;
   return 14;
 }
+
+export function isValidAlertSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
