@@ -785,3 +785,8 @@ def is_valid_jwt_structure(token: str) -> bool:
     if len(parts) != 3:
         return False
     return all(bool(re.match(r"^[A-Za-z0-9_-]+$", p)) for p in parts)
+
+
+def normalize_phone_digits(phone: str) -> str:
+    """Extract only numeric digit characters from a phone number string."""
+    return "".join(ch for ch in phone if ch.isdigit())
