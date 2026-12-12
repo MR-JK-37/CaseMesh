@@ -154,6 +154,7 @@ from rules.overlap import (
     get_top_n_candidates,
     get_top_n_matches,
     get_total_description_length,
+    get_total_external_refs_by_bureau,
     get_unique_matter_types,
     has_any_overlap_reasons,
     has_any_shared_external_reference,
@@ -1908,3 +1909,11 @@ def test_filter_candidates_by_name_substring():
     c2 = InstitutionCandidate(institution_id="i2", name="City Arts School")
     assert filter_candidates_by_name_substring([c1, c2], " engineering ") == [c1]
     assert filter_candidates_by_name_substring([c1, c2], " ") == []
+
+
+def test_get_total_external_refs_by_bureau():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=("R3",), description=None, received_at=now)
+    assert get_total_external_refs_by_bureau([c1, c2], "b1") == 2
+    assert get_total_external_refs_by_bureau([], "b1") == 0
