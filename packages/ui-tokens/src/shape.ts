@@ -433,3 +433,7 @@ export function isValidMenuSizeKey(size: string): size is "sm" | "md" | "lg" {
 export function getNavBarHeight(size: "compact" | "default" = "default"): number {
   return size === "compact" ? 48 : 60;
 }
+
+export function isValidNavBarSizeKey(size: string): size is "compact" | "default" {
+  return size === "compact" || size === "default";
+}
