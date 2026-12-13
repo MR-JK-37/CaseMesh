@@ -1776,3 +1776,10 @@ def filter_cases_by_matter_types(
     if not targets:
         return []
     return [c for c in cases if c.matter_type and c.matter_type.strip().lower() in targets]
+
+
+def get_distinct_external_refs_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count distinct non-empty external references across all cases."""
+    return len({r for c in cases for r in c.external_refs if r})
