@@ -879,6 +879,11 @@ def is_valid_webhook_delivery_status(status: str | None) -> bool:
     return status in WEBHOOK_DELIVERY_STATUSES
 
 
+def get_all_webhook_delivery_statuses() -> tuple[str, ...]:
+    """Return all supported webhook delivery dispatch statuses."""
+    return WEBHOOK_DELIVERY_STATUSES
+
+
 
 
 
