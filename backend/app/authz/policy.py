@@ -771,3 +771,8 @@ def is_valid_scope_value(value: str) -> bool:
 def can_modify_cases(role: str) -> bool:
     """Return True if role has authority for any mutating case action."""
     return can_any(role, ("case:register", "case:assign", "case:remark", "case:escalate", "case:dispose", "case:reopen"))
+
+
+def can_manage_overlaps(role: str) -> bool:
+    """Return True if role has authority for any overlap resolution action."""
+    return can_any(role, ("overlap:confirm", "overlap:dismiss", "overlap:coordinate", "overlap:decide"))
