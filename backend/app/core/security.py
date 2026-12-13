@@ -790,3 +790,10 @@ def is_valid_jwt_structure(token: str) -> bool:
 def normalize_phone_digits(phone: str) -> str:
     """Extract only numeric digit characters from a phone number string."""
     return "".join(ch for ch in phone if ch.isdigit())
+
+
+def is_valid_base64url_string(value: str) -> bool:
+    """Return True if value matches URL-safe Base64 character set."""
+    import re
+
+    return bool(re.match(r"^[A-Za-z0-9_-]+={0,2}$", value.strip()))
