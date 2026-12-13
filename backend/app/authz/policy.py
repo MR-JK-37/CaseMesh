@@ -766,3 +766,8 @@ def get_all_scopes() -> tuple[str, ...]:
 def is_valid_scope_value(value: str) -> bool:
     """Return True if value matches a defined authorization Scope enum value."""
     return value in {s.value for s in Scope}
+
+
+def can_modify_cases(role: str) -> bool:
+    """Return True if role has authority for any mutating case action."""
+    return can_any(role, ("case:register", "case:assign", "case:remark", "case:escalate", "case:dispose", "case:reopen"))
