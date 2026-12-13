@@ -123,6 +123,7 @@ from rules.overlap import (
     get_min_external_refs_count,
     get_min_match_score,
     get_matches_for_institution_ids,
+    get_matches_score_sum,
     get_median_resolution_score,
     get_resolution_score_range,
     get_unique_bureau_ids,
@@ -1951,3 +1952,10 @@ def test_filter_candidates_by_districts():
     c2 = InstitutionCandidate(institution_id="i2", name="B", district="Mumbai")
     assert filter_candidates_by_districts([c1, c2], {"pune"}) == [c1]
     assert filter_candidates_by_districts([c1, c2], set()) == []
+
+
+def test_get_matches_score_sum():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert get_matches_score_sum([m1, m2]) == 165.0
+    assert get_matches_score_sum([]) == 0.0
