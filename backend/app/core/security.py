@@ -805,3 +805,11 @@ def mask_ssn_or_id_tail(identifier: str) -> str:
     if len(cleaned) < 6:
         return "****"
     return f"****{cleaned[-4:]}"
+
+
+def is_valid_port_range_string(port_str: str) -> bool:
+    """Return True if port_str parses as an integer TCP/UDP port in [1, 65535]."""
+    cleaned = port_str.strip()
+    if not cleaned.isdigit():
+        return False
+    return 1 <= int(cleaned) <= 65535
