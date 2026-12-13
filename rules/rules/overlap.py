@@ -1794,3 +1794,14 @@ def filter_candidates_by_states(
     if not targets:
         return []
     return [c for c in candidates if c.state and c.state.strip().lower() in targets]
+
+
+def filter_candidates_by_districts(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    districts: set[str] | list[str] | tuple[str, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates located in any of the given districts (case-insensitive)."""
+    targets = {d.strip().lower() for d in districts if d.strip()}
+    if not targets:
+        return []
+    return [c for c in candidates if c.district and c.district.strip().lower() in targets]
