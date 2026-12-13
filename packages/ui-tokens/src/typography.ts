@@ -72,3 +72,7 @@ export function getDefaultFontFamily(): string {
 export function getDefaultLineHeight(): number {
   return lineHeight.normal;
 }
+
+export function getDefaultFontWeight(): number {
+  return weight.regular;
+}
