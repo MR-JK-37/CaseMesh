@@ -96,6 +96,7 @@ from rules.overlap import (
     get_candidate_states,
     get_candidates_count,
     get_case_age_days,
+    get_case_bureau_ids,
     get_case_by_id,
     get_case_date_span_days,
     get_case_ids,
@@ -1976,3 +1977,11 @@ def test_get_case_matter_types():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="scholarship", external_refs=(), description=None, received_at=now)
     assert get_case_matter_types([c1, c2]) == ("admission", "scholarship")
     assert get_case_matter_types([]) == ()
+
+
+def test_get_case_bureau_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_bureau_ids([c1, c2]) == ("b1",)
+    assert get_case_bureau_ids([]) == ()
