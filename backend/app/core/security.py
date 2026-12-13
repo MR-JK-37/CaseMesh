@@ -813,3 +813,8 @@ def is_valid_port_range_string(port_str: str) -> bool:
     if not cleaned.isdigit():
         return False
     return 1 <= int(cleaned) <= 65535
+
+
+def strip_leading_slash(path: str) -> str:
+    """Remove leading forward slashes from a relative route or object key."""
+    return path.lstrip("/")
