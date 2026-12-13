@@ -797,3 +797,11 @@ def is_valid_base64url_string(value: str) -> bool:
     import re
 
     return bool(re.match(r"^[A-Za-z0-9_-]+={0,2}$", value.strip()))
+
+
+def mask_ssn_or_id_tail(identifier: str) -> str:
+    """Mask an identifier string leaving only the final 4 characters visible."""
+    cleaned = identifier.strip()
+    if len(cleaned) < 6:
+        return "****"
+    return f"****{cleaned[-4:]}"
