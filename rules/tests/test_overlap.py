@@ -39,6 +39,7 @@ from rules.overlap import (
     filter_candidates_by_name_substring,
     filter_candidates_by_permanent_id,
     filter_candidates_by_district,
+    filter_candidates_by_districts,
     filter_candidates_by_institution_ids,
     filter_candidates_by_state,
     filter_candidates_by_states,
@@ -1943,3 +1944,10 @@ def test_filter_candidates_by_states():
     c2 = InstitutionCandidate(institution_id="i2", name="B", state="Delhi")
     assert filter_candidates_by_states([c1, c2], {"karnataka"}) == [c1]
     assert filter_candidates_by_states([c1, c2], set()) == []
+
+
+def test_filter_candidates_by_districts():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district="Mumbai")
+    assert filter_candidates_by_districts([c1, c2], {"pune"}) == [c1]
+    assert filter_candidates_by_districts([c1, c2], set()) == []
