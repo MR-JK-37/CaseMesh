@@ -102,6 +102,7 @@ from rules.overlap import (
     get_default_weights,
     get_distinct_bureau_ids_count,
     get_distinct_districts_count,
+    get_distinct_external_refs_count,
     get_distinct_match_institution_ids,
     get_distinct_matter_types_count,
     get_distinct_states_count,
@@ -1926,3 +1927,11 @@ def test_filter_cases_by_matter_types():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="Scholarship", external_refs=(), description=None, received_at=now)
     assert filter_cases_by_matter_types([c1, c2], {"admission"}) == [c1]
     assert filter_cases_by_matter_types([c1, c2], set()) == []
+
+
+def test_get_distinct_external_refs_count():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R2", "R3"), description=None, received_at=now)
+    assert get_distinct_external_refs_count([c1, c2]) == 3
+    assert get_distinct_external_refs_count([]) == 0
