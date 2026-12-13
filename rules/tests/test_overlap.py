@@ -171,6 +171,7 @@ from rules.overlap import (
     has_duplicate_case_ids,
     has_duplicate_external_refs_in_case,
     has_duplicate_institution_ids,
+    has_exact_match_for_institution,
     has_match_above_score,
     has_match_below_score,
     has_matching_district_and_state,
@@ -1959,3 +1960,10 @@ def test_get_matches_score_sum():
     m2 = ResolutionMatch("i2", 95.0, "permanent_id")
     assert get_matches_score_sum([m1, m2]) == 165.0
     assert get_matches_score_sum([]) == 0.0
+
+
+def test_has_exact_match_for_institution():
+    m1 = ResolutionMatch("i1", 100.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 95.0, "name")
+    assert has_exact_match_for_institution([m1, m2], "i1") is True
+    assert has_exact_match_for_institution([m1, m2], "i2") is False
