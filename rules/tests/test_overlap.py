@@ -56,6 +56,7 @@ from rules.overlap import (
     filter_cases_by_description_keyword,
     filter_cases_by_external_ref,
     filter_cases_by_matter_type,
+    filter_cases_by_matter_types,
     filter_cases_by_max_external_refs,
     filter_cases_by_min_external_refs,
     filter_cases_by_received_after,
@@ -1917,3 +1918,11 @@ def test_get_total_external_refs_by_bureau():
     c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=("R3",), description=None, received_at=now)
     assert get_total_external_refs_by_bureau([c1, c2], "b1") == 2
     assert get_total_external_refs_by_bureau([], "b1") == 0
+
+
+def test_filter_cases_by_matter_types():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="Admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="Scholarship", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_matter_types([c1, c2], {"admission"}) == [c1]
+    assert filter_cases_by_matter_types([c1, c2], set()) == []
