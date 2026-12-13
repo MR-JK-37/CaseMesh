@@ -1820,3 +1820,10 @@ def has_exact_match_for_institution(
 ) -> bool:
     """Return True if institution_id has a 100% confidence resolution match."""
     return any(m.institution_id == institution_id and m.score >= 100.0 for m in matches)
+
+
+def get_case_matter_types(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of matter_type strings from cases."""
+    return tuple(c.matter_type for c in cases)
