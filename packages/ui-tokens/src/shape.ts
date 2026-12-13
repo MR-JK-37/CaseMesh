@@ -429,3 +429,7 @@ export function getMenuMaxHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidMenuSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getNavBarHeight(size: "compact" | "default" = "default"): number {
+  return size === "compact" ? 48 : 60;
+}
