@@ -1827,3 +1827,10 @@ def get_case_matter_types(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of matter_type strings from cases."""
     return tuple(c.matter_type for c in cases)
+
+
+def get_case_bureau_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of non-empty bureau_id strings from cases."""
+    return tuple(c.bureau_id for c in cases if c.bureau_id)
