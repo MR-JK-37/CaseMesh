@@ -866,6 +866,19 @@ def get_all_log_levels() -> tuple[str, ...]:
     return LOG_LEVELS
 
 
+WEBHOOK_DELIVERY_STATUSES = (
+    "pending",
+    "delivered",
+    "retrying",
+    "failed",
+)
+
+
+def is_valid_webhook_delivery_status(status: str | None) -> bool:
+    """Return True if webhook delivery status matches supported dispatch states."""
+    return status in WEBHOOK_DELIVERY_STATUSES
+
+
 
 
 
