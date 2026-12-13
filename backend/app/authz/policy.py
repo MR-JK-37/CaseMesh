@@ -781,3 +781,8 @@ def can_manage_overlaps(role: str) -> bool:
 def can_manage_transfers(role: str) -> bool:
     """Return True if role has authority to propose or resolve case transfers."""
     return can_any(role, ("case:transfer_propose", "case:transfer_resolve"))
+
+
+def get_role_count() -> int:
+    """Return total number of defined roles in the RBAC permission matrix."""
+    return len(ROLES_PERMISSIONS)
