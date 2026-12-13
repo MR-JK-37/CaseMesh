@@ -1783,3 +1783,14 @@ def get_distinct_external_refs_count(
 ) -> int:
     """Count distinct non-empty external references across all cases."""
     return len({r for c in cases for r in c.external_refs if r})
+
+
+def filter_candidates_by_states(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    states: set[str] | list[str] | tuple[str, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates located in any of the given states (case-insensitive)."""
+    targets = {s.strip().lower() for s in states if s.strip()}
+    if not targets:
+        return []
+    return [c for c in candidates if c.state and c.state.strip().lower() in targets]
