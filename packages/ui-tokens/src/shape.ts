@@ -425,3 +425,7 @@ export function getMenuMaxHeight(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 440;
   return 320;
 }
+
+export function isValidMenuSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
