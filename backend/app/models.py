@@ -847,6 +847,20 @@ def get_all_notification_priorities() -> tuple[str, ...]:
     return NOTIFICATION_PRIORITIES
 
 
+LOG_LEVELS = (
+    "debug",
+    "info",
+    "warning",
+    "error",
+    "critical",
+)
+
+
+def is_valid_log_level(level: str | None) -> bool:
+    """Return True if log level matches standard diagnostic severity names."""
+    return level in LOG_LEVELS
+
+
 
 
 
