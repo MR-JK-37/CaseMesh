@@ -1765,3 +1765,14 @@ def get_total_external_refs_by_bureau(
 ) -> int:
     """Count total external references across cases belonging to bureau_id."""
     return sum(len(c.external_refs) for c in cases if c.bureau_id == bureau_id)
+
+
+def filter_cases_by_matter_types(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_types: set[str] | list[str] | tuple[str, ...],
+) -> list[CaseFacts]:
+    """Filter cases matching any matter_type in matter_types (case-insensitive)."""
+    targets = {m.strip().lower() for m in matter_types if m.strip()}
+    if not targets:
+        return []
+    return [c for c in cases if c.matter_type and c.matter_type.strip().lower() in targets]
