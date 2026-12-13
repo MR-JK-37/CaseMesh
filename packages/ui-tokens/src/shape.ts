@@ -419,3 +419,9 @@ export function getListItemHeight(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidListItemSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getMenuMaxHeight(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 200;
+  if (size === "lg") return 440;
+  return 320;
+}
