@@ -1805,3 +1805,10 @@ def filter_candidates_by_districts(
     if not targets:
         return []
     return [c for c in candidates if c.district and c.district.strip().lower() in targets]
+
+
+def get_matches_score_sum(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> float:
+    """Return cumulative sum of confidence scores across resolution matches."""
+    return float(sum(m.score for m in matches))
