@@ -861,6 +861,11 @@ def is_valid_log_level(level: str | None) -> bool:
     return level in LOG_LEVELS
 
 
+def get_all_log_levels() -> tuple[str, ...]:
+    """Return all standard diagnostic log levels."""
+    return LOG_LEVELS
+
+
 
 
 
