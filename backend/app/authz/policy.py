@@ -776,3 +776,8 @@ def can_modify_cases(role: str) -> bool:
 def can_manage_overlaps(role: str) -> bool:
     """Return True if role has authority for any overlap resolution action."""
     return can_any(role, ("overlap:confirm", "overlap:dismiss", "overlap:coordinate", "overlap:decide"))
+
+
+def can_manage_transfers(role: str) -> bool:
+    """Return True if role has authority to propose or resolve case transfers."""
+    return can_any(role, ("case:transfer_propose", "case:transfer_resolve"))
