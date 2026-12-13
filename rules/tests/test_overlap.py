@@ -41,6 +41,7 @@ from rules.overlap import (
     filter_candidates_by_district,
     filter_candidates_by_institution_ids,
     filter_candidates_by_state,
+    filter_candidates_by_states,
     filter_candidates_with_district,
     filter_candidates_without_district,
     filter_candidates_with_permanent_id,
@@ -1935,3 +1936,10 @@ def test_get_distinct_external_refs_count():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R2", "R3"), description=None, received_at=now)
     assert get_distinct_external_refs_count([c1, c2]) == 3
     assert get_distinct_external_refs_count([]) == 0
+
+
+def test_filter_candidates_by_states():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state="Delhi")
+    assert filter_candidates_by_states([c1, c2], {"karnataka"}) == [c1]
+    assert filter_candidates_by_states([c1, c2], set()) == []
