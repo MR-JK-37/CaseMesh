@@ -1812,3 +1812,11 @@ def get_matches_score_sum(
 ) -> float:
     """Return cumulative sum of confidence scores across resolution matches."""
     return float(sum(m.score for m in matches))
+
+
+def has_exact_match_for_institution(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_id: str,
+) -> bool:
+    """Return True if institution_id has a 100% confidence resolution match."""
+    return any(m.institution_id == institution_id and m.score >= 100.0 for m in matches)
