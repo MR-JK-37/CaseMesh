@@ -1850,3 +1850,14 @@ def get_distinct_case_dates(
 ) -> tuple[object, ...]:
     """Return sorted tuple of unique calendar dates on which cases were received."""
     return tuple(sorted({c.received_at.date() for c in cases}))
+
+
+def filter_candidates_by_permanent_ids(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    permanent_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates matching any trimmed permanent_id in permanent_ids."""
+    targets = {p.strip() for p in permanent_ids if p.strip()}
+    if not targets:
+        return []
+    return [c for c in candidates if c.permanent_id and c.permanent_id.strip() in targets]
