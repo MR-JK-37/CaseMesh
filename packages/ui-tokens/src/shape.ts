@@ -447,3 +447,9 @@ export function getDialogPadding(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidDialogPaddingKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getChipGap(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 4;
+  if (size === "lg") return 8;
+  return 6;
+}
