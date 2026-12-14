@@ -138,6 +138,7 @@ from rules.overlap import (
     has_any_case_without_bureau,
     has_any_candidates,
     has_any_cases,
+    has_any_exact_match,
     has_any_high_confidence_match,
     has_any_match_for_institution,
     has_any_matches,
@@ -2015,3 +2016,11 @@ def test_filter_candidates_by_permanent_ids():
     c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id="1-200")
     assert filter_candidates_by_permanent_ids([c1, c2], {"1-100"}) == [c1]
     assert filter_candidates_by_permanent_ids([c1, c2], set()) == []
+
+
+def test_has_any_exact_match():
+    m1 = ResolutionMatch("i1", 100.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 85.0, "name")
+    assert has_any_exact_match([m1, m2]) is True
+    assert has_any_exact_match([m2]) is False
+    assert has_any_exact_match([]) is False
