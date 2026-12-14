@@ -905,6 +905,19 @@ def get_all_search_operators() -> tuple[str, ...]:
     return SEARCH_OPERATORS
 
 
+EXPORT_FORMATS = (
+    "csv",
+    "xlsx",
+    "pdf",
+    "json",
+)
+
+
+def is_valid_export_format(fmt: str | None) -> bool:
+    """Return True if fmt matches supported case export file formats."""
+    return fmt in EXPORT_FORMATS
+
+
 
 
 
