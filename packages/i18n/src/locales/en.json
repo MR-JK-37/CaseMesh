@@ -62,6 +62,7 @@
   "common.active": "Active",
   "common.inactive": "Inactive",
   "common.enabled": "Enabled",
+  "common.disabled": "Disabled",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
