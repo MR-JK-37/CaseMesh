@@ -1834,3 +1834,12 @@ def get_case_bureau_ids(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of non-empty bureau_id strings from cases."""
     return tuple(c.bureau_id for c in cases if c.bureau_id)
+
+
+def count_cases_by_bureau_ids(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_ids: set[str] | list[str] | tuple[str, ...],
+) -> int:
+    """Count cases belonging to any bureau_id in bureau_ids."""
+    id_set = set(bureau_ids)
+    return sum(1 for c in cases if c.bureau_id in id_set)
