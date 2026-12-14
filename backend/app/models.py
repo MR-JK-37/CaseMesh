@@ -918,6 +918,11 @@ def is_valid_export_format(fmt: str | None) -> bool:
     return fmt in EXPORT_FORMATS
 
 
+def get_all_export_formats() -> tuple[str, ...]:
+    """Return all supported case export file formats."""
+    return EXPORT_FORMATS
+
+
 
 
 
