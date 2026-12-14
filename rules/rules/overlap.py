@@ -1889,3 +1889,13 @@ def count_cases_with_multiple_external_refs(
 ) -> int:
     """Count cases that carry two or more external references."""
     return sum(1 for c in cases if len(c.external_refs) > 1)
+
+
+def is_all_cases_same_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if cases is non-empty and every case shares the same non-empty bureau_id."""
+    if not cases:
+        return False
+    bureaus = {c.bureau_id for c in cases}
+    return len(bureaus) == 1 and None not in bureaus and "" not in bureaus
