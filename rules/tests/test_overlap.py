@@ -39,6 +39,7 @@ from rules.overlap import (
     filter_candidates_by_name_prefix,
     filter_candidates_by_name_substring,
     filter_candidates_by_permanent_id,
+    filter_candidates_by_permanent_ids,
     filter_candidates_by_district,
     filter_candidates_by_districts,
     filter_candidates_by_institution_ids,
@@ -2007,3 +2008,10 @@ def test_get_distinct_case_dates():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t3)
     assert get_distinct_case_dates([c1, c2, c3]) == (dt.date(2026, 1, 10), dt.date(2026, 1, 12))
     assert get_distinct_case_dates([]) == ()
+
+
+def test_filter_candidates_by_permanent_ids():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-100")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id="1-200")
+    assert filter_candidates_by_permanent_ids([c1, c2], {"1-100"}) == [c1]
+    assert filter_candidates_by_permanent_ids([c1, c2], set()) == []
