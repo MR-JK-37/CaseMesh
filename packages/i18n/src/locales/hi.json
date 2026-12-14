@@ -62,6 +62,7 @@
   "common.active": "सक्रिय",
   "common.inactive": "निष्क्रिय",
   "common.enabled": "सक्षम",
+  "common.disabled": "अक्षम",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
