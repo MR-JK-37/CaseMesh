@@ -8,6 +8,7 @@ from rules.overlap import (
     calculate_time_proximity_score,
     calculate_token_jaccard,
     count_cases_by_bureau,
+    count_cases_by_bureau_ids,
     count_cases_by_matter_type,
     count_cases_received_after,
     count_cases_received_before,
@@ -1985,3 +1986,12 @@ def test_get_case_bureau_ids():
     c2 = CaseFacts(case_id="c2", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_bureau_ids([c1, c2]) == ("b1",)
     assert get_case_bureau_ids([]) == ()
+
+
+def test_count_cases_by_bureau_ids():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b3", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert count_cases_by_bureau_ids([c1, c2, c3], {"b1", "b3"}) == 2
+    assert count_cases_by_bureau_ids([], {"b1"}) == 0
