@@ -824,3 +824,11 @@ def is_valid_http_or_https_url(url: str) -> bool:
     """Return True if URL begins with an http:// or https:// scheme."""
     lowered = url.strip().lower()
     return lowered.startswith("https://") or lowered.startswith("http://")
+
+
+def mask_username(username: str) -> str:
+    """Mask username leaving only the first 2 characters visible."""
+    cleaned = username.strip()
+    if len(cleaned) <= 2:
+        return "***"
+    return f"{cleaned[:2]}***"
