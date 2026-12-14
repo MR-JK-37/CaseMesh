@@ -443,3 +443,7 @@ export function getDialogPadding(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 32;
   return 24;
 }
+
+export function isValidDialogPaddingKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
