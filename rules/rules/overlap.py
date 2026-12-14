@@ -1861,3 +1861,10 @@ def filter_candidates_by_permanent_ids(
     if not targets:
         return []
     return [c for c in candidates if c.permanent_id and c.permanent_id.strip() in targets]
+
+
+def has_any_exact_match(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> bool:
+    """Return True if at least one resolution match has a 100% confidence score."""
+    return any(m.score >= 100.0 for m in matches)
