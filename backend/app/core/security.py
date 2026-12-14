@@ -832,3 +832,8 @@ def mask_username(username: str) -> str:
     if len(cleaned) <= 2:
         return "***"
     return f"{cleaned[:2]}***"
+
+
+def is_valid_latitude(lat: object) -> bool:
+    """Return True if lat is a numeric geographic latitude in [-90.0, 90.0]."""
+    return isinstance(lat, (int, float)) and not isinstance(lat, bool) and -90.0 <= lat <= 90.0
