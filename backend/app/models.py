@@ -900,6 +900,11 @@ def is_valid_search_operator(op: str | None) -> bool:
     return op in SEARCH_OPERATORS
 
 
+def get_all_search_operators() -> tuple[str, ...]:
+    """Return all supported saved-view query filter operators."""
+    return SEARCH_OPERATORS
+
+
 
 
 
