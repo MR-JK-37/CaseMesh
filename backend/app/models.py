@@ -884,6 +884,22 @@ def get_all_webhook_delivery_statuses() -> tuple[str, ...]:
     return WEBHOOK_DELIVERY_STATUSES
 
 
+SEARCH_OPERATORS = (
+    "eq",
+    "neq",
+    "contains",
+    "starts_with",
+    "in",
+    "gte",
+    "lte",
+)
+
+
+def is_valid_search_operator(op: str | None) -> bool:
+    """Return True if op matches supported saved-view query filter operators."""
+    return op in SEARCH_OPERATORS
+
+
 
 
 
