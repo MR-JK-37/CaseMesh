@@ -453,3 +453,7 @@ export function getChipGap(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 8;
   return 6;
 }
+
+export function isValidChipGapKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
