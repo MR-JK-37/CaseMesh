@@ -1875,3 +1875,10 @@ def count_exact_matches(
 ) -> int:
     """Count resolution matches achieving a 100% confidence score."""
     return sum(1 for m in matches if m.score >= 100.0)
+
+
+def get_cases_with_multiple_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Return cases that carry two or more external references."""
+    return [c for c in cases if len(c.external_refs) > 1]
