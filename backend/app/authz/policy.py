@@ -786,3 +786,8 @@ def can_manage_transfers(role: str) -> bool:
 def get_role_count() -> int:
     """Return total number of defined roles in the RBAC permission matrix."""
     return len(ROLES_PERMISSIONS)
+
+
+def can_manage_bureaus_or_regions(role: str) -> bool:
+    """Return True if role has authority to manage bureaus or regional offices."""
+    return can_any(role, ("bureau:manage", "region:manage"))
