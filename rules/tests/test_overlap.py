@@ -20,6 +20,7 @@ from rules.overlap import (
     count_cases_without_bureau,
     count_cases_without_description,
     count_distinct_bureaus,
+    count_exact_matches,
     count_matches_above_score,
     count_matches_below_score,
     count_matches_for_institution,
@@ -2024,3 +2025,10 @@ def test_has_any_exact_match():
     assert has_any_exact_match([m1, m2]) is True
     assert has_any_exact_match([m2]) is False
     assert has_any_exact_match([]) is False
+
+
+def test_count_exact_matches():
+    m1 = ResolutionMatch("i1", 100.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 95.0, "name")
+    assert count_exact_matches([m1, m2]) == 1
+    assert count_exact_matches([]) == 0
