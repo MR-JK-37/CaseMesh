@@ -62,6 +62,7 @@
   "common.active": "செயலில்",
   "common.inactive": "செயலற்றது",
   "common.enabled": "இயக்கப்பட்டது",
+  "common.disabled": "முடக்கப்பட்டது",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
