@@ -837,3 +837,8 @@ def mask_username(username: str) -> str:
 def is_valid_latitude(lat: object) -> bool:
     """Return True if lat is a numeric geographic latitude in [-90.0, 90.0]."""
     return isinstance(lat, (int, float)) and not isinstance(lat, bool) and -90.0 <= lat <= 90.0
+
+
+def is_valid_longitude(lon: object) -> bool:
+    """Return True if lon is a numeric geographic longitude in [-180.0, 180.0]."""
+    return isinstance(lon, (int, float)) and not isinstance(lon, bool) and -180.0 <= lon <= 180.0
