@@ -105,6 +105,7 @@ from rules.overlap import (
     get_case_ids,
     get_case_matter_types,
     get_cases_count,
+    get_cases_with_multiple_external_refs,
     get_compatible_categories,
     get_default_weights,
     get_distinct_bureau_ids_count,
@@ -2032,3 +2033,11 @@ def test_count_exact_matches():
     m2 = ResolutionMatch("i2", 95.0, "name")
     assert count_exact_matches([m1, m2]) == 1
     assert count_exact_matches([]) == 0
+
+
+def test_get_cases_with_multiple_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R3",), description=None, received_at=now)
+    assert get_cases_with_multiple_external_refs([c1, c2]) == [c1]
+    assert get_cases_with_multiple_external_refs([]) == []
