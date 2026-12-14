@@ -801,3 +801,8 @@ def can_manage_users_or_roles(role: str) -> bool:
 def can_read_directory(role: str) -> bool:
     """Return True if role has authority to list institutions, bureaus, or regions."""
     return can_any(role, ("institution:list", "bureau:list", "region:list"))
+
+
+def get_action_count() -> int:
+    """Return total number of distinct actions defined across all roles."""
+    return len({act for perms in ROLES_PERMISSIONS.values() for act in perms})
