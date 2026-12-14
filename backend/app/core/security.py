@@ -818,3 +818,9 @@ def is_valid_port_range_string(port_str: str) -> bool:
 def strip_leading_slash(path: str) -> str:
     """Remove leading forward slashes from a relative route or object key."""
     return path.lstrip("/")
+
+
+def is_valid_http_or_https_url(url: str) -> bool:
+    """Return True if URL begins with an http:// or https:// scheme."""
+    lowered = url.strip().lower()
+    return lowered.startswith("https://") or lowered.startswith("http://")
