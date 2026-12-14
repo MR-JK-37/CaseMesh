@@ -796,3 +796,8 @@ def can_manage_bureaus_or_regions(role: str) -> bool:
 def can_manage_users_or_roles(role: str) -> bool:
     """Return True if role has authority for user lifecycle or role assignment actions."""
     return can_any(role, ("user:create", "user:update_role", "user:assign", "user:deactivate"))
+
+
+def can_read_directory(role: str) -> bool:
+    """Return True if role has authority to list institutions, bureaus, or regions."""
+    return can_any(role, ("institution:list", "bureau:list", "region:list"))
