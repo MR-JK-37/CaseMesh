@@ -17,6 +17,7 @@ from rules.overlap import (
     count_cases_with_empty_external_refs,
     count_cases_with_external_refs,
     count_cases_with_matter_type,
+    count_cases_with_multiple_external_refs,
     count_cases_without_bureau,
     count_cases_without_description,
     count_distinct_bureaus,
@@ -2041,3 +2042,11 @@ def test_get_cases_with_multiple_external_refs():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R3",), description=None, received_at=now)
     assert get_cases_with_multiple_external_refs([c1, c2]) == [c1]
     assert get_cases_with_multiple_external_refs([]) == []
+
+
+def test_count_cases_with_multiple_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R3",), description=None, received_at=now)
+    assert count_cases_with_multiple_external_refs([c1, c2]) == 1
+    assert count_cases_with_multiple_external_refs([]) == 0
