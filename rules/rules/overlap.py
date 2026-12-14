@@ -1843,3 +1843,10 @@ def count_cases_by_bureau_ids(
     """Count cases belonging to any bureau_id in bureau_ids."""
     id_set = set(bureau_ids)
     return sum(1 for c in cases if c.bureau_id in id_set)
+
+
+def get_distinct_case_dates(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[object, ...]:
+    """Return sorted tuple of unique calendar dates on which cases were received."""
+    return tuple(sorted({c.received_at.date() for c in cases}))
