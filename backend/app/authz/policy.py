@@ -791,3 +791,8 @@ def get_role_count() -> int:
 def can_manage_bureaus_or_regions(role: str) -> bool:
     """Return True if role has authority to manage bureaus or regional offices."""
     return can_any(role, ("bureau:manage", "region:manage"))
+
+
+def can_manage_users_or_roles(role: str) -> bool:
+    """Return True if role has authority for user lifecycle or role assignment actions."""
+    return can_any(role, ("user:create", "user:update_role", "user:assign", "user:deactivate"))
