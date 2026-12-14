@@ -1868,3 +1868,10 @@ def has_any_exact_match(
 ) -> bool:
     """Return True if at least one resolution match has a 100% confidence score."""
     return any(m.score >= 100.0 for m in matches)
+
+
+def count_exact_matches(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> int:
+    """Count resolution matches achieving a 100% confidence score."""
+    return sum(1 for m in matches if m.score >= 100.0)
