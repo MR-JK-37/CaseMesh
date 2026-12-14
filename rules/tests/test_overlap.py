@@ -106,6 +106,7 @@ from rules.overlap import (
     get_compatible_categories,
     get_default_weights,
     get_distinct_bureau_ids_count,
+    get_distinct_case_dates,
     get_distinct_districts_count,
     get_distinct_external_refs_count,
     get_distinct_match_institution_ids,
@@ -1995,3 +1996,14 @@ def test_count_cases_by_bureau_ids():
     c3 = CaseFacts(case_id="c3", bureau_id="b3", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert count_cases_by_bureau_ids([c1, c2, c3], {"b1", "b3"}) == 2
     assert count_cases_by_bureau_ids([], {"b1"}) == 0
+
+
+def test_get_distinct_case_dates():
+    t1 = dt.datetime(2026, 1, 10, 9, 0, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 10, 18, 0, tzinfo=dt.timezone.utc)
+    t3 = dt.datetime(2026, 1, 12, 10, 0, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t3)
+    assert get_distinct_case_dates([c1, c2, c3]) == (dt.date(2026, 1, 10), dt.date(2026, 1, 12))
+    assert get_distinct_case_dates([]) == ()
