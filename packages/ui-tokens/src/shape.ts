@@ -437,3 +437,9 @@ export function getNavBarHeight(size: "compact" | "default" = "default"): number
 export function isValidNavBarSizeKey(size: string): size is "compact" | "default" {
   return size === "compact" || size === "default";
 }
+
+export function getDialogPadding(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return 16;
+  if (size === "lg") return 32;
+  return 24;
+}
