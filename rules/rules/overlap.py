@@ -1882,3 +1882,10 @@ def get_cases_with_multiple_external_refs(
 ) -> list[CaseFacts]:
     """Return cases that carry two or more external references."""
     return [c for c in cases if len(c.external_refs) > 1]
+
+
+def count_cases_with_multiple_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases that carry two or more external references."""
+    return sum(1 for c in cases if len(c.external_refs) > 1)
