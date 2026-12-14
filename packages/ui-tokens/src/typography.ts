@@ -76,3 +76,7 @@ export function getDefaultLineHeight(): number {
 export function getDefaultFontWeight(): number {
   return weight.regular;
 }
+
+export function getDefaultLetterSpacing(): string {
+  return letterSpacing.normal;
+}
