@@ -1941,3 +1941,12 @@ def get_candidate_institution_id_set(
 ) -> set[str]:
     """Return set of non-empty institution_id strings across candidates."""
     return {c.institution_id for c in candidates if c.institution_id}
+
+
+def filter_matches_within_score_range(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+    max_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches to those with scores inclusively within [min_score, max_score]."""
+    return [m for m in matches if min_score <= m.score <= max_score]
