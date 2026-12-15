@@ -1911,3 +1911,11 @@ def is_all_cases_same_matter_type(
         return False
     types = {c.matter_type.strip().lower() for c in cases}
     return len(types) == 1
+
+
+def get_cases_received_on_date(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    target_date: object,
+) -> list[CaseFacts]:
+    """Filter cases received on the specified calendar date."""
+    return [c for c in cases if c.received_at.date() == target_date]
