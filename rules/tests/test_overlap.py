@@ -142,6 +142,7 @@ from rules.overlap import (
     get_resolution_score_range,
     get_unique_bureau_ids,
     get_unique_case_ids,
+    get_unique_case_matter_types,
     get_unique_match_reasons,
     is_all_cases_same_bureau,
     is_all_cases_same_matter_type,
@@ -2126,3 +2127,12 @@ def test_count_matches_within_score_range():
     m3 = ResolutionMatch("i3", 95.0, "permanent_id")
     assert count_matches_within_score_range([m1, m2, m3], 80.0, 95.0) == 2
     assert count_matches_within_score_range([], 0.0, 100.0) == 0
+
+
+def test_get_unique_case_matter_types():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="Admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type=" admission ", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="Scholarship", external_refs=(), description=None, received_at=now)
+    assert get_unique_case_matter_types([c1, c2, c3]) == ("admission", "scholarship")
+    assert get_unique_case_matter_types([]) == ()
