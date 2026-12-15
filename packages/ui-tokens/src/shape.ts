@@ -457,3 +457,9 @@ export function getChipGap(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidChipGapKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getCardBorderRadius(size: "sm" | "md" | "lg" = "md"): number {
+  if (size === "sm") return radius.tile;
+  if (size === "lg") return 32;
+  return radius.card;
+}
