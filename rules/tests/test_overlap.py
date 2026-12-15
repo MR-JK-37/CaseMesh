@@ -80,6 +80,7 @@ from rules.overlap import (
     filter_matches_by_institution_id,
     filter_matches_by_min_score,
     filter_matches_by_reason,
+    filter_matches_within_score_range,
     format_case_reference_summary,
     format_overlap_summary,
     get_all_category_names,
@@ -2108,3 +2109,11 @@ def test_get_candidate_institution_id_set():
     c2 = InstitutionCandidate(institution_id="i2", name="B")
     assert get_candidate_institution_id_set([c1, c2, c1]) == {"i1", "i2"}
     assert get_candidate_institution_id_set([]) == set()
+
+
+def test_filter_matches_within_score_range():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 85.0, "name")
+    m3 = ResolutionMatch("i3", 95.0, "permanent_id")
+    assert filter_matches_within_score_range([m1, m2, m3], 80.0, 90.0) == [m2]
+    assert filter_matches_within_score_range([], 0.0, 100.0) == []
