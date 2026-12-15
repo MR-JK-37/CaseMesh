@@ -923,6 +923,18 @@ def get_all_export_formats() -> tuple[str, ...]:
     return EXPORT_FORMATS
 
 
+TIMEZONE_MODES = (
+    "utc",
+    "ist",
+    "local",
+)
+
+
+def is_valid_timezone_mode(mode: str | None) -> bool:
+    """Return True if mode matches supported display timezone preferences."""
+    return mode in TIMEZONE_MODES
+
+
 
 
 
