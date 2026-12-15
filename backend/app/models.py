@@ -952,6 +952,11 @@ def is_valid_theme_mode(mode: str | None) -> bool:
     return mode in THEME_MODES
 
 
+def get_all_theme_modes() -> tuple[str, ...]:
+    """Return all supported UI theme preference modes."""
+    return THEME_MODES
+
+
 
 
 
