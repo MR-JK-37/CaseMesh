@@ -861,3 +861,14 @@ def sanitize_search_term(term: str) -> str:
     """Strip SQL wildcard characters and normalize whitespace in user search terms."""
     cleaned = term.replace("%", "").replace("_", "").replace("\\", "")
     return " ".join(cleaned.split())
+
+
+def is_valid_utc_timestamp_string(value: str) -> bool:
+    """Return True if value parses as a valid ISO-8601 timestamp string."""
+    from datetime import datetime
+
+    try:
+        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        return True
+    except ValueError:
+        return False
