@@ -842,3 +842,9 @@ def is_valid_latitude(lat: object) -> bool:
 def is_valid_longitude(lon: object) -> bool:
     """Return True if lon is a numeric geographic longitude in [-180.0, 180.0]."""
     return isinstance(lon, (int, float)) and not isinstance(lon, bool) and -180.0 <= lon <= 180.0
+
+
+def is_valid_aadhaar_format(aadhaar: str) -> bool:
+    """Validate whether string conforms to standard 12-digit Indian Aadhaar format."""
+    digits = "".join(ch for ch in aadhaar if ch.isdigit())
+    return len(digits) == 12 and digits[0] not in ("0", "1")
