@@ -463,3 +463,7 @@ export function getCardBorderRadius(size: "sm" | "md" | "lg" = "md"): number {
   if (size === "lg") return 32;
   return radius.card;
 }
+
+export function isValidCardSizeKey(size: string): size is "sm" | "md" | "lg" {
+  return size === "sm" || size === "md" || size === "lg";
+}
