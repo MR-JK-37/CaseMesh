@@ -95,6 +95,7 @@ from rules.overlap import (
     get_candidate_institution_ids,
     get_candidate_institution_names,
     get_candidate_names,
+    get_candidate_permanent_id_set,
     get_candidate_permanent_ids,
     get_candidate_names_by_district,
     get_candidate_names_by_state,
@@ -2092,3 +2093,10 @@ def test_count_cases_received_on_date():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert count_cases_received_on_date([c1, c2], dt.date(2026, 1, 10)) == 1
     assert count_cases_received_on_date([], dt.date(2026, 1, 10)) == 0
+
+
+def test_get_candidate_permanent_id_set():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id=" 1-100 ")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
+    assert get_candidate_permanent_id_set([c1, c2]) == {"1-100"}
+    assert get_candidate_permanent_id_set([]) == set()
