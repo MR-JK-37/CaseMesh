@@ -92,6 +92,7 @@ from rules.overlap import (
     get_candidate_by_permanent_id,
     get_candidate_districts,
     get_candidate_ids,
+    get_candidate_institution_id_set,
     get_candidate_institution_ids,
     get_candidate_institution_names,
     get_candidate_names,
@@ -2100,3 +2101,10 @@ def test_get_candidate_permanent_id_set():
     c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
     assert get_candidate_permanent_id_set([c1, c2]) == {"1-100"}
     assert get_candidate_permanent_id_set([]) == set()
+
+
+def test_get_candidate_institution_id_set():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    c2 = InstitutionCandidate(institution_id="i2", name="B")
+    assert get_candidate_institution_id_set([c1, c2, c1]) == {"i1", "i2"}
+    assert get_candidate_institution_id_set([]) == set()
