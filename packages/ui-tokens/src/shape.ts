@@ -473,3 +473,7 @@ export function getButtonBorderRadius(variant: "sm" | "md" | "pill" = "md"): num
   if (variant === "pill") return radius.pill;
   return radius.button;
 }
+
+export function isValidButtonRadiusKey(variant: string): variant is "sm" | "md" | "pill" {
+  return variant === "sm" || variant === "md" || variant === "pill";
+}
