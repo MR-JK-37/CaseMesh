@@ -848,3 +848,10 @@ def is_valid_aadhaar_format(aadhaar: str) -> bool:
     """Validate whether string conforms to standard 12-digit Indian Aadhaar format."""
     digits = "".join(ch for ch in aadhaar if ch.isdigit())
     return len(digits) == 12 and digits[0] not in ("0", "1")
+
+
+def is_valid_passport_format_india(passport: str) -> bool:
+    """Validate whether string conforms to standard 8-character Indian passport format."""
+    import re
+
+    return bool(re.match(r"^[A-PR-WY][1-9]\d{6}$", passport.strip().upper()))
