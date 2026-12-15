@@ -27,6 +27,7 @@ from rules.overlap import (
     count_matches_below_score,
     count_matches_for_institution,
     count_matches_with_reason,
+    count_matches_within_score_range,
     count_candidates_by_district,
     count_candidates_by_state,
     count_candidates_with_district,
@@ -2117,3 +2118,11 @@ def test_filter_matches_within_score_range():
     m3 = ResolutionMatch("i3", 95.0, "permanent_id")
     assert filter_matches_within_score_range([m1, m2, m3], 80.0, 90.0) == [m2]
     assert filter_matches_within_score_range([], 0.0, 100.0) == []
+
+
+def test_count_matches_within_score_range():
+    m1 = ResolutionMatch("i1", 70.0, "name")
+    m2 = ResolutionMatch("i2", 85.0, "name")
+    m3 = ResolutionMatch("i3", 95.0, "permanent_id")
+    assert count_matches_within_score_range([m1, m2, m3], 80.0, 95.0) == 2
+    assert count_matches_within_score_range([], 0.0, 100.0) == 0
