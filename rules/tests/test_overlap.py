@@ -12,6 +12,7 @@ from rules.overlap import (
     count_cases_by_matter_type,
     count_cases_received_after,
     count_cases_received_before,
+    count_cases_received_on_date,
     count_cases_with_bureau,
     count_cases_with_description,
     count_cases_with_empty_external_refs,
@@ -2082,3 +2083,12 @@ def test_get_cases_received_on_date():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert get_cases_received_on_date([c1, c2], dt.date(2026, 1, 10)) == [c1]
     assert get_cases_received_on_date([], dt.date(2026, 1, 10)) == []
+
+
+def test_count_cases_received_on_date():
+    t1 = dt.datetime(2026, 1, 10, 9, 0, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 11, 9, 0, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert count_cases_received_on_date([c1, c2], dt.date(2026, 1, 10)) == 1
+    assert count_cases_received_on_date([], dt.date(2026, 1, 10)) == 0
