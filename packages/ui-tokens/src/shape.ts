@@ -467,3 +467,9 @@ export function getCardBorderRadius(size: "sm" | "md" | "lg" = "md"): number {
 export function isValidCardSizeKey(size: string): size is "sm" | "md" | "lg" {
   return size === "sm" || size === "md" || size === "lg";
 }
+
+export function getButtonBorderRadius(variant: "sm" | "md" | "pill" = "md"): number {
+  if (variant === "sm") return radius.input;
+  if (variant === "pill") return radius.pill;
+  return radius.button;
+}
