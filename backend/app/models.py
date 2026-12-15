@@ -940,6 +940,18 @@ def get_all_timezone_modes() -> tuple[str, ...]:
     return TIMEZONE_MODES
 
 
+THEME_MODES = (
+    "light",
+    "dark",
+    "system",
+)
+
+
+def is_valid_theme_mode(mode: str | None) -> bool:
+    """Return True if mode matches supported UI theme preferences."""
+    return mode in THEME_MODES
+
+
 
 
 
