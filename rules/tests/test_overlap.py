@@ -138,6 +138,7 @@ from rules.overlap import (
     get_unique_case_ids,
     get_unique_match_reasons,
     is_all_cases_same_bureau,
+    is_all_cases_same_matter_type,
     has_any_case_with_description,
     has_any_case_without_bureau,
     has_any_candidates,
@@ -2061,3 +2062,13 @@ def test_is_all_cases_same_bureau():
     assert is_all_cases_same_bureau([c1, c2]) is True
     assert is_all_cases_same_bureau([c1, c3]) is False
     assert is_all_cases_same_bureau([]) is False
+
+
+def test_is_all_cases_same_matter_type():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="Admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b2", matter_type=" admission ", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="Scholarship", external_refs=(), description=None, received_at=now)
+    assert is_all_cases_same_matter_type([c1, c2]) is True
+    assert is_all_cases_same_matter_type([c1, c3]) is False
+    assert is_all_cases_same_matter_type([]) is False
