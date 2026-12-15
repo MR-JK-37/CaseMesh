@@ -821,3 +821,8 @@ def can_manage_security_settings(role: str) -> bool:
 def is_governance_role(role: str) -> bool:
     """Return True if role belongs to governance or compliance oversight tiers."""
     return role in ("super_admin", "competent_authority", "senior_management", "auditor")
+
+
+def has_any_action(role: str) -> bool:
+    """Return True if role has at least one permitted action in ROLES_PERMISSIONS."""
+    return bool(ROLES_PERMISSIONS.get(role))
