@@ -64,6 +64,7 @@
   "common.enabled": "Enabled",
   "common.disabled": "Disabled",
   "common.verified": "Verified",
+  "common.unverified": "Unverified",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
