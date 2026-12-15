@@ -816,3 +816,8 @@ def can_read_or_list_cases(role: str) -> bool:
 def can_manage_security_settings(role: str) -> bool:
     """Return True if role has authority to manage own sessions or TOTP enrollment."""
     return can_any(role, ("session:list_own", "session:revoke_own", "totp:enroll_self"))
+
+
+def is_governance_role(role: str) -> bool:
+    """Return True if role belongs to governance or compliance oversight tiers."""
+    return role in ("super_admin", "competent_authority", "senior_management", "auditor")
