@@ -1919,3 +1919,11 @@ def get_cases_received_on_date(
 ) -> list[CaseFacts]:
     """Filter cases received on the specified calendar date."""
     return [c for c in cases if c.received_at.date() == target_date]
+
+
+def count_cases_received_on_date(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    target_date: object,
+) -> int:
+    """Count cases received on the specified calendar date."""
+    return sum(1 for c in cases if c.received_at.date() == target_date)
