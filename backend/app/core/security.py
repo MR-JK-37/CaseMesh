@@ -855,3 +855,9 @@ def is_valid_passport_format_india(passport: str) -> bool:
     import re
 
     return bool(re.match(r"^[A-PR-WY][1-9]\d{6}$", passport.strip().upper()))
+
+
+def sanitize_search_term(term: str) -> str:
+    """Strip SQL wildcard characters and normalize whitespace in user search terms."""
+    cleaned = term.replace("%", "").replace("_", "").replace("\\", "")
+    return " ".join(cleaned.split())
