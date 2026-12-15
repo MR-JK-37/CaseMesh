@@ -1927,3 +1927,10 @@ def count_cases_received_on_date(
 ) -> int:
     """Count cases received on the specified calendar date."""
     return sum(1 for c in cases if c.received_at.date() == target_date)
+
+
+def get_candidate_permanent_id_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty permanent IDs across candidates."""
+    return {c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()}
