@@ -811,3 +811,8 @@ def get_action_count() -> int:
 def can_read_or_list_cases(role: str) -> bool:
     """Return True if role has authority to list cases or read case events."""
     return can_any(role, ("case:list", "case:read_events"))
+
+
+def can_manage_security_settings(role: str) -> bool:
+    """Return True if role has authority to manage own sessions or TOTP enrollment."""
+    return can_any(role, ("session:list_own", "session:revoke_own", "totp:enroll_self"))
