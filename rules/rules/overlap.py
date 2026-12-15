@@ -1934,3 +1934,10 @@ def get_candidate_permanent_id_set(
 ) -> set[str]:
     """Return set of trimmed non-empty permanent IDs across candidates."""
     return {c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()}
+
+
+def get_candidate_institution_id_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of non-empty institution_id strings across candidates."""
+    return {c.institution_id for c in candidates if c.institution_id}
