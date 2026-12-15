@@ -1959,3 +1959,10 @@ def count_matches_within_score_range(
 ) -> int:
     """Count resolution matches with scores inclusively within [min_score, max_score]."""
     return sum(1 for m in matches if min_score <= m.score <= max_score)
+
+
+def get_unique_case_matter_types(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Return sorted tuple of unique normalized non-empty matter_type strings."""
+    return tuple(sorted({c.matter_type.strip().lower() for c in cases if c.matter_type and c.matter_type.strip()}))
