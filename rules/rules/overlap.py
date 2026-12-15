@@ -1899,3 +1899,15 @@ def is_all_cases_same_bureau(
         return False
     bureaus = {c.bureau_id for c in cases}
     return len(bureaus) == 1 and None not in bureaus and "" not in bureaus
+
+
+def is_all_cases_same_matter_type(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if cases is non-empty and every case shares the same normalized matter_type."""
+    if not cases:
+        return False
+    if any(not c.matter_type or not c.matter_type.strip() for c in cases):
+        return False
+    types = {c.matter_type.strip().lower() for c in cases}
+    return len(types) == 1
