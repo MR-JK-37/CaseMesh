@@ -1950,3 +1950,12 @@ def filter_matches_within_score_range(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches to those with scores inclusively within [min_score, max_score]."""
     return [m for m in matches if min_score <= m.score <= max_score]
+
+
+def count_matches_within_score_range(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+    max_score: float,
+) -> int:
+    """Count resolution matches with scores inclusively within [min_score, max_score]."""
+    return sum(1 for m in matches if min_score <= m.score <= max_score)
