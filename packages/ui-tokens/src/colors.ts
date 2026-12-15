@@ -147,3 +147,7 @@ export function getGradientText(): string {
 export function getGradientDeco(): string {
   return gradDeco;
 }
+
+export function getStatusKeys(): readonly StatusKey[] {
+  return STATUS_KEYS;
+}
