@@ -106,6 +106,7 @@ from rules.overlap import (
     get_case_ids,
     get_case_matter_types,
     get_cases_count,
+    get_cases_received_on_date,
     get_cases_with_multiple_external_refs,
     get_compatible_categories,
     get_default_weights,
@@ -2072,3 +2073,12 @@ def test_is_all_cases_same_matter_type():
     assert is_all_cases_same_matter_type([c1, c2]) is True
     assert is_all_cases_same_matter_type([c1, c3]) is False
     assert is_all_cases_same_matter_type([]) is False
+
+
+def test_get_cases_received_on_date():
+    t1 = dt.datetime(2026, 1, 10, 9, 0, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 11, 9, 0, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert get_cases_received_on_date([c1, c2], dt.date(2026, 1, 10)) == [c1]
+    assert get_cases_received_on_date([], dt.date(2026, 1, 10)) == []
