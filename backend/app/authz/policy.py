@@ -806,3 +806,8 @@ def can_read_directory(role: str) -> bool:
 def get_action_count() -> int:
     """Return total number of distinct actions defined across all roles."""
     return len({act for perms in ROLES_PERMISSIONS.values() for act in perms})
+
+
+def can_read_or_list_cases(role: str) -> bool:
+    """Return True if role has authority to list cases or read case events."""
+    return can_any(role, ("case:list", "case:read_events"))
