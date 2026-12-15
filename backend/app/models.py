@@ -935,6 +935,11 @@ def is_valid_timezone_mode(mode: str | None) -> bool:
     return mode in TIMEZONE_MODES
 
 
+def get_all_timezone_modes() -> tuple[str, ...]:
+    """Return all supported display timezone modes."""
+    return TIMEZONE_MODES
+
+
 
 
 
