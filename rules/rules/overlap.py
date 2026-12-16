@@ -2002,3 +2002,11 @@ def get_matches_above_threshold_count(
 ) -> int:
     """Count resolution matches strictly above min_score."""
     return sum(1 for m in matches if m.score > min_score)
+
+
+def filter_matches_excluding_institution(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_id: str,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches excluding those referencing institution_id."""
+    return [m for m in matches if m.institution_id != institution_id]
