@@ -132,6 +132,7 @@ from rules.overlap import (
     get_match_institution_ids,
     get_match_reasons,
     get_match_scores,
+    get_matches_above_threshold_count,
     get_matches_count,
     get_max_external_refs_count,
     get_max_match_score,
@@ -2173,3 +2174,10 @@ def test_has_any_candidate_with_district():
     assert has_any_candidate_with_district([c1, c2]) is True
     assert has_any_candidate_with_district([c2]) is False
     assert has_any_candidate_with_district([]) is False
+
+
+def test_get_matches_above_threshold_count():
+    m1 = ResolutionMatch("i1", 80.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert get_matches_above_threshold_count([m1, m2], 80.0) == 1
+    assert get_matches_above_threshold_count([], 80.0) == 0
