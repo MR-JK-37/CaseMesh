@@ -125,6 +125,7 @@ from rules.overlap import (
     get_distinct_match_institution_ids,
     get_distinct_matter_types_count,
     get_distinct_states_count,
+    get_earliest_case_date,
     get_earliest_case_receipt_time,
     get_external_references_count,
     get_external_refs_by_case_id,
@@ -2198,3 +2199,12 @@ def test_get_case_descriptions():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_descriptions([c1, c2]) == ("Fee issue",)
     assert get_case_descriptions([]) == ()
+
+
+def test_get_earliest_case_date():
+    t1 = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 15, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert get_earliest_case_date([c1, c2]) == dt.date(2026, 1, 5)
+    assert get_earliest_case_date([]) is None
