@@ -79,6 +79,7 @@ from rules.overlap import (
     filter_matches_above_score,
     filter_matches_below_score,
     filter_matches_by_institution_id,
+    filter_matches_excluding_institution,
     filter_matches_by_min_score,
     filter_matches_by_reason,
     filter_matches_within_score_range,
@@ -2181,3 +2182,10 @@ def test_get_matches_above_threshold_count():
     m2 = ResolutionMatch("i2", 95.0, "permanent_id")
     assert get_matches_above_threshold_count([m1, m2], 80.0) == 1
     assert get_matches_above_threshold_count([], 80.0) == 0
+
+
+def test_filter_matches_excluding_institution():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    assert filter_matches_excluding_institution([m1, m2], "i1") == [m2]
+    assert filter_matches_excluding_institution([], "i1") == []
