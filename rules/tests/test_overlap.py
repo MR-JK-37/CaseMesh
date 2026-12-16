@@ -113,6 +113,7 @@ from rules.overlap import (
     get_cases_count,
     get_cases_received_on_date,
     get_cases_with_multiple_external_refs,
+    get_cases_without_external_refs,
     get_compatible_categories,
     get_default_weights,
     get_distinct_bureau_ids_count,
@@ -2136,3 +2137,11 @@ def test_get_unique_case_matter_types():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="Scholarship", external_refs=(), description=None, received_at=now)
     assert get_unique_case_matter_types([c1, c2, c3]) == ("admission", "scholarship")
     assert get_unique_case_matter_types([]) == ()
+
+
+def test_get_cases_without_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_cases_without_external_refs([c1, c2]) == [c2]
+    assert get_cases_without_external_refs([]) == []
