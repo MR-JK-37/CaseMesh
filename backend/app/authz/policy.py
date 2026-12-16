@@ -831,3 +831,8 @@ def has_any_action(role: str) -> bool:
 def can_ack_or_list_alerts(role: str) -> bool:
     """Return True if role has authority to list or acknowledge system alerts."""
     return can_any(role, ("alert:list", "alert:ack"))
+
+
+def can_verify_or_import_institutions(role: str) -> bool:
+    """Return True if role has authority to verify or bulk-import institutions."""
+    return can_any(role, ("institution:verify", "institution:import"))
