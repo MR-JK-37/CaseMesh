@@ -489,3 +489,7 @@ export function getInputBorderRadius(): number {
 export function getBadgeBorderRadius(): number {
   return radius.badge;
 }
+
+export function getPillBorderRadius(): number {
+  return radius.pill;
+}
