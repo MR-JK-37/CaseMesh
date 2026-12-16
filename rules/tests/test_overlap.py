@@ -148,6 +148,7 @@ from rules.overlap import (
     is_all_cases_same_bureau,
     is_all_cases_same_matter_type,
     has_any_case_with_description,
+    has_any_case_with_external_refs,
     has_any_case_without_bureau,
     has_any_candidates,
     has_any_cases,
@@ -2145,3 +2146,12 @@ def test_get_cases_without_external_refs():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_cases_without_external_refs([c1, c2]) == [c2]
     assert get_cases_without_external_refs([]) == []
+
+
+def test_has_any_case_with_external_refs():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert has_any_case_with_external_refs([c1, c2]) is True
+    assert has_any_case_with_external_refs([c2]) is False
+    assert has_any_case_with_external_refs([]) is False
