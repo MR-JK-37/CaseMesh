@@ -894,3 +894,10 @@ def mask_bank_account_tail(account: str) -> str:
     if len(digits) < 6:
         return "****"
     return f"XXXX{digits[-4:]}"
+
+
+def is_valid_hex_color_short_or_long(color: str) -> bool:
+    """Return True if color matches 3-digit or 6-digit #RRGGBB hex notation."""
+    import re
+
+    return bool(re.match(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", color.strip()))
