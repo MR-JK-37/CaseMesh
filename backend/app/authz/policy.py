@@ -836,3 +836,8 @@ def can_ack_or_list_alerts(role: str) -> bool:
 def can_verify_or_import_institutions(role: str) -> bool:
     """Return True if role has authority to verify or bulk-import institutions."""
     return can_any(role, ("institution:verify", "institution:import"))
+
+
+def is_operational_case_role(role: str) -> bool:
+    """Return True if role directly handles or triages grievance cases."""
+    return role in ("bureau_head", "case_officer", "regional_officer", "nodal_pg_officer")
