@@ -477,3 +477,7 @@ export function getButtonBorderRadius(variant: "sm" | "md" | "pill" = "md"): num
 export function isValidButtonRadiusKey(variant: string): variant is "sm" | "md" | "pill" {
   return variant === "sm" || variant === "md" || variant === "pill";
 }
+
+export function getTileBorderRadius(): number {
+  return radius.tile;
+}
