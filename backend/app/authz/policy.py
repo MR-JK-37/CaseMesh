@@ -841,3 +841,8 @@ def can_verify_or_import_institutions(role: str) -> bool:
 def is_operational_case_role(role: str) -> bool:
     """Return True if role directly handles or triages grievance cases."""
     return role in ("bureau_head", "case_officer", "regional_officer", "nodal_pg_officer")
+
+
+def get_all_scoped_actions_for_role(role: str) -> tuple[str, ...]:
+    """Return sorted tuple of actions granted with non-global scopes for role."""
+    return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc != Scope.ALL))
