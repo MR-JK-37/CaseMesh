@@ -1994,3 +1994,11 @@ def has_any_candidate_with_district(
 ) -> bool:
     """Return True if at least one candidate specifies a non-empty district."""
     return any(c.district is not None and bool(c.district.strip()) for c in candidates)
+
+
+def get_matches_above_threshold_count(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> int:
+    """Count resolution matches strictly above min_score."""
+    return sum(1 for m in matches if m.score > min_score)
