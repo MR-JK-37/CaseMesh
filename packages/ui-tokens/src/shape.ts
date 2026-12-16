@@ -481,3 +481,7 @@ export function isValidButtonRadiusKey(variant: string): variant is "sm" | "md" 
 export function getTileBorderRadius(): number {
   return radius.tile;
 }
+
+export function getInputBorderRadius(): number {
+  return radius.input;
+}
