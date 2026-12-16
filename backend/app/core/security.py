@@ -872,3 +872,17 @@ def is_valid_utc_timestamp_string(value: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def is_valid_iso_datetime_string(value: str) -> bool:
+    """Return True if value parses as an ISO-8601 datetime string (with time component)."""
+    from datetime import datetime
+
+    cleaned = value.strip()
+    if len(cleaned) <= 10:
+        return False
+    try:
+        datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+        return True
+    except ValueError:
+        return False
