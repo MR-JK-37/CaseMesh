@@ -151,3 +151,7 @@ export function getGradientDeco(): string {
 export function getStatusKeys(): readonly StatusKey[] {
   return STATUS_KEYS;
 }
+
+export function getBrandToneKeys(): readonly BrandToneKey[] {
+  return Object.keys(brand) as unknown as readonly BrandToneKey[];
+}
