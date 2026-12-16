@@ -957,6 +957,19 @@ def get_all_theme_modes() -> tuple[str, ...]:
     return THEME_MODES
 
 
+PAGINATION_DEFAULTS = (
+    10,
+    20,
+    50,
+    100,
+)
+
+
+def is_valid_page_size(size: int | None) -> bool:
+    """Return True if size matches supported table pagination page sizes."""
+    return size in PAGINATION_DEFAULTS
+
+
 
 
 
