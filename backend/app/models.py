@@ -988,6 +988,11 @@ def is_valid_mime_type_group(group: str | None) -> bool:
     return group in MIME_TYPE_GROUPS
 
 
+def get_all_mime_type_groups() -> tuple[str, ...]:
+    """Return all supported attachment MIME type categories."""
+    return MIME_TYPE_GROUPS
+
+
 
 
 
