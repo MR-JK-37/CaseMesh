@@ -975,6 +975,19 @@ def get_all_page_sizes() -> tuple[int, ...]:
     return PAGINATION_DEFAULTS
 
 
+MIME_TYPE_GROUPS = (
+    "pdf",
+    "image",
+    "spreadsheet",
+    "text",
+)
+
+
+def is_valid_mime_type_group(group: str | None) -> bool:
+    """Return True if group matches supported attachment MIME categories."""
+    return group in MIME_TYPE_GROUPS
+
+
 
 
 
