@@ -1966,3 +1966,10 @@ def get_unique_case_matter_types(
 ) -> tuple[str, ...]:
     """Return sorted tuple of unique normalized non-empty matter_type strings."""
     return tuple(sorted({c.matter_type.strip().lower() for c in cases if c.matter_type and c.matter_type.strip()}))
+
+
+def get_cases_without_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases that have no external references."""
+    return [c for c in cases if not c.external_refs]
