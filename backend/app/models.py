@@ -970,6 +970,11 @@ def is_valid_page_size(size: int | None) -> bool:
     return size in PAGINATION_DEFAULTS
 
 
+def get_all_page_sizes() -> tuple[int, ...]:
+    """Return all supported table pagination page sizes."""
+    return PAGINATION_DEFAULTS
+
+
 
 
 
