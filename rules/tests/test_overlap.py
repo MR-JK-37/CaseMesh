@@ -150,6 +150,7 @@ from rules.overlap import (
     has_any_case_with_description,
     has_any_case_with_external_refs,
     has_any_case_without_bureau,
+    has_any_candidate_with_state,
     has_any_candidates,
     has_any_cases,
     has_any_exact_match,
@@ -2155,3 +2156,11 @@ def test_has_any_case_with_external_refs():
     assert has_any_case_with_external_refs([c1, c2]) is True
     assert has_any_case_with_external_refs([c2]) is False
     assert has_any_case_with_external_refs([]) is False
+
+
+def test_has_any_candidate_with_state():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=None)
+    assert has_any_candidate_with_state([c1, c2]) is True
+    assert has_any_candidate_with_state([c2]) is False
+    assert has_any_candidate_with_state([]) is False
