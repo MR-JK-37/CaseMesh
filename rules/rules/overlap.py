@@ -1987,3 +1987,10 @@ def has_any_candidate_with_state(
 ) -> bool:
     """Return True if at least one candidate specifies a non-empty state."""
     return any(c.state is not None and bool(c.state.strip()) for c in candidates)
+
+
+def has_any_candidate_with_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if at least one candidate specifies a non-empty district."""
+    return any(c.district is not None and bool(c.district.strip()) for c in candidates)
