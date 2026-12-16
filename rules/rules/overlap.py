@@ -2010,3 +2010,10 @@ def filter_matches_excluding_institution(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches excluding those referencing institution_id."""
     return [m for m in matches if m.institution_id != institution_id]
+
+
+def get_case_descriptions(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Extract ordered tuple of trimmed non-empty case descriptions."""
+    return tuple(c.description.strip() for c in cases if c.description and c.description.strip())
