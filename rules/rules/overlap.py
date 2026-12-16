@@ -1980,3 +1980,10 @@ def has_any_case_with_external_refs(
 ) -> bool:
     """Return True if at least one case carries an external reference."""
     return any(bool(c.external_refs) for c in cases)
+
+
+def has_any_candidate_with_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if at least one candidate specifies a non-empty state."""
+    return any(c.state is not None and bool(c.state.strip()) for c in candidates)
