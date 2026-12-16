@@ -901,3 +901,10 @@ def is_valid_hex_color_short_or_long(color: str) -> bool:
     import re
 
     return bool(re.match(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$", color.strip()))
+
+
+def normalize_slug_underscores(text: str) -> str:
+    """Normalize arbitrary label into lowercase underscore-separated identifier."""
+    import re
+
+    return re.sub(r"[^a-z0-9_]+", "_", text.strip().lower()).strip("_")
