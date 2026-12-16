@@ -826,3 +826,8 @@ def is_governance_role(role: str) -> bool:
 def has_any_action(role: str) -> bool:
     """Return True if role has at least one permitted action in ROLES_PERMISSIONS."""
     return bool(ROLES_PERMISSIONS.get(role))
+
+
+def can_ack_or_list_alerts(role: str) -> bool:
+    """Return True if role has authority to list or acknowledge system alerts."""
+    return can_any(role, ("alert:list", "alert:ack"))
