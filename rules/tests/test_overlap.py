@@ -107,6 +107,7 @@ from rules.overlap import (
     get_candidates_count,
     get_case_age_days,
     get_case_bureau_ids,
+    get_case_descriptions,
     get_case_by_id,
     get_case_date_span_days,
     get_case_ids,
@@ -2189,3 +2190,11 @@ def test_filter_matches_excluding_institution():
     m2 = ResolutionMatch("i2", 80.0, "name")
     assert filter_matches_excluding_institution([m1, m2], "i1") == [m2]
     assert filter_matches_excluding_institution([], "i1") == []
+
+
+def test_get_case_descriptions():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=" Fee issue ", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_descriptions([c1, c2]) == ("Fee issue",)
+    assert get_case_descriptions([]) == ()
