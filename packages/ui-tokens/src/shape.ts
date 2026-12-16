@@ -485,3 +485,7 @@ export function getTileBorderRadius(): number {
 export function getInputBorderRadius(): number {
   return radius.input;
 }
+
+export function getBadgeBorderRadius(): number {
+  return radius.badge;
+}
