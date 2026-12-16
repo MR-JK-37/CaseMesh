@@ -2017,3 +2017,10 @@ def get_case_descriptions(
 ) -> tuple[str, ...]:
     """Extract ordered tuple of trimmed non-empty case descriptions."""
     return tuple(c.description.strip() for c in cases if c.description and c.description.strip())
+
+
+def get_earliest_case_date(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> object | None:
+    """Return earliest calendar date across case receipt timestamps, or None if empty."""
+    return min((c.received_at.date() for c in cases), default=None)
