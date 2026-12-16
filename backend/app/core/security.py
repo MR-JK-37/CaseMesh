@@ -886,3 +886,11 @@ def is_valid_iso_datetime_string(value: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def mask_bank_account_tail(account: str) -> str:
+    """Mask bank account digits leaving only the final 4 digits visible."""
+    digits = "".join(ch for ch in account if ch.isdigit())
+    if len(digits) < 6:
+        return "****"
+    return f"XXXX{digits[-4:]}"
