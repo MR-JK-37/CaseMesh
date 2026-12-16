@@ -1973,3 +1973,10 @@ def get_cases_without_external_refs(
 ) -> list[CaseFacts]:
     """Filter cases that have no external references."""
     return [c for c in cases if not c.external_refs]
+
+
+def has_any_case_with_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if at least one case carries an external reference."""
+    return any(bool(c.external_refs) for c in cases)
