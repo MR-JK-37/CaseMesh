@@ -851,3 +851,8 @@ def get_all_scoped_actions_for_role(role: str) -> tuple[str, ...]:
 def can_manage_bureaus_and_users(role: str) -> bool:
     """Return True if role has authority to both manage bureaus and create users."""
     return can_all(role, ("bureau:manage", "user:create"))
+
+
+def can_handle_full_case_lifecycle(role: str) -> bool:
+    """Return True if role has authority to register, assign, dispose, and reopen cases."""
+    return can_all(role, ("case:register", "case:assign", "case:dispose", "case:reopen"))
