@@ -493,3 +493,7 @@ export function getBadgeBorderRadius(): number {
 export function getPillBorderRadius(): number {
   return radius.pill;
 }
+
+export function getElevationKeys(): ElevationKey[] {
+  return Object.keys(elevation) as ElevationKey[];
+}
