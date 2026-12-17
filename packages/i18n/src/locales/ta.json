@@ -67,6 +67,7 @@
   "common.unverified": "சரிபார்க்கப்படாதது",
   "common.pending": "நிலுவையில்",
   "common.completed": "நிறைவடைந்தது",
+  "common.failed": "தோல்வியடைந்தது",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
