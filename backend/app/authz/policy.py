@@ -862,3 +862,8 @@ def get_role_scope_summary(role: str) -> dict[str, int]:
     """Return counts of permitted actions grouped by Scope value for role."""
     perms = ROLES_PERMISSIONS.get(role, {})
     return {sc.value: sum(1 for v in perms.values() if v == sc) for sc in Scope}
+
+
+def is_valid_action_name(action: str) -> bool:
+    """Return True if action is registered in at least one role permission set."""
+    return any(action in perms for perms in ROLES_PERMISSIONS.values())
