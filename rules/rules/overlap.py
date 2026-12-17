@@ -2079,3 +2079,10 @@ def count_matches_with_score_equal(
 ) -> int:
     """Count resolution matches whose score is within tol of target_score."""
     return sum(1 for m in matches if abs(m.score - target_score) <= tol)
+
+
+def has_any_candidate_without_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if at least one candidate lacks a non-empty permanent_id."""
+    return any(c.permanent_id is None or not c.permanent_id.strip() for c in candidates)
