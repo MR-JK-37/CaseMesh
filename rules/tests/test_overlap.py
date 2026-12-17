@@ -75,6 +75,7 @@ from rules.overlap import (
     filter_cases_without_bureau,
     filter_cases_with_description,
     filter_cases_with_external_refs,
+    filter_cases_with_single_external_ref,
     filter_cases_without_description,
     filter_matches_above_score,
     filter_matches_below_score,
@@ -2218,3 +2219,11 @@ def test_get_latest_case_date():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert get_latest_case_date([c1, c2]) == dt.date(2026, 1, 15)
     assert get_latest_case_date([]) is None
+
+
+def test_filter_cases_with_single_external_ref():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1",), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=("R1", "R2"), description=None, received_at=now)
+    assert filter_cases_with_single_external_ref([c1, c2]) == [c1]
+    assert filter_cases_with_single_external_ref([]) == []
