@@ -2070,3 +2070,12 @@ def get_match_scores_rounded(
 ) -> tuple[float, ...]:
     """Return ordered tuple of resolution match scores rounded to decimals places."""
     return tuple(round(m.score, decimals) for m in matches)
+
+
+def count_matches_with_score_equal(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    target_score: float,
+    tol: float = 1e-6,
+) -> int:
+    """Count resolution matches whose score is within tol of target_score."""
+    return sum(1 for m in matches if abs(m.score - target_score) <= tol)
