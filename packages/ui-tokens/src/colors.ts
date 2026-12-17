@@ -155,3 +155,7 @@ export function getStatusKeys(): readonly StatusKey[] {
 export function getBrandToneKeys(): readonly BrandToneKey[] {
   return Object.keys(brand) as unknown as readonly BrandToneKey[];
 }
+
+export function getSurfaceKeys(): SurfaceKey[] {
+  return Object.keys(surface.light) as SurfaceKey[];
+}
