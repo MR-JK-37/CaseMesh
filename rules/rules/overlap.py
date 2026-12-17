@@ -2062,3 +2062,11 @@ def filter_candidates_with_state_and_district(
         c for c in candidates
         if c.state and c.state.strip() and c.district and c.district.strip()
     ]
+
+
+def get_match_scores_rounded(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    decimals: int = 2,
+) -> tuple[float, ...]:
+    """Return ordered tuple of resolution match scores rounded to decimals places."""
+    return tuple(round(m.score, decimals) for m in matches)
