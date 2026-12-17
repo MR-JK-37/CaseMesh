@@ -1005,6 +1005,11 @@ def is_valid_locale_code(code: str | None) -> bool:
     return code in LOCALE_CODES
 
 
+def get_all_locale_codes() -> tuple[str, ...]:
+    """Return all supported UI localization language codes."""
+    return LOCALE_CODES
+
+
 
 
 
