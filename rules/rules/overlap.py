@@ -2031,3 +2031,10 @@ def get_latest_case_date(
 ) -> object | None:
     """Return latest calendar date across case receipt timestamps, or None if empty."""
     return max((c.received_at.date() for c in cases), default=None)
+
+
+def filter_cases_with_single_external_ref(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases that contain exactly one external reference."""
+    return [c for c in cases if len(c.external_refs) == 1]
