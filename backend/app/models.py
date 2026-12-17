@@ -1010,6 +1010,20 @@ def get_all_locale_codes() -> tuple[str, ...]:
     return LOCALE_CODES
 
 
+AUTH_EVENT_TYPES = (
+    "login_success",
+    "login_failed",
+    "logout",
+    "totp_enrolled",
+    "session_revoked",
+)
+
+
+def is_valid_auth_event_type(event_type: str | None) -> bool:
+    """Return True if event_type matches canonical authentication audit events."""
+    return event_type in AUTH_EVENT_TYPES
+
+
 
 
 
