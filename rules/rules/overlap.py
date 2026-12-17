@@ -2038,3 +2038,10 @@ def filter_cases_with_single_external_ref(
 ) -> list[CaseFacts]:
     """Filter cases that contain exactly one external reference."""
     return [c for c in cases if len(c.external_refs) == 1]
+
+
+def count_cases_with_single_external_ref(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases that contain exactly one external reference."""
+    return sum(1 for c in cases if len(c.external_refs) == 1)
