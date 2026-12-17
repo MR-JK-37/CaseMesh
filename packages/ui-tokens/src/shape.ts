@@ -501,3 +501,7 @@ export function getElevationKeys(): ElevationKey[] {
 export function getRadiusKeys(): RadiusKey[] {
   return Object.keys(radius) as RadiusKey[];
 }
+
+export function getZIndexKeys(): ZIndexKey[] {
+  return Object.keys(zIndex) as ZIndexKey[];
+}
