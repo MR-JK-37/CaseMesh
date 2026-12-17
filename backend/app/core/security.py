@@ -927,3 +927,8 @@ def is_valid_port_list_csv(ports_csv: str) -> bool:
     """Return True if comma-separated string contains one or more valid TCP/UDP port numbers."""
     parts = [p.strip() for p in ports_csv.split(",") if p.strip()]
     return bool(parts) and all(is_valid_port_range_string(p) for p in parts)
+
+
+def ensure_trailing_slash(path: str) -> str:
+    """Append a trailing forward slash to path if not already present."""
+    return path if path.endswith("/") else f"{path}/"
