@@ -993,6 +993,18 @@ def get_all_mime_type_groups() -> tuple[str, ...]:
     return MIME_TYPE_GROUPS
 
 
+LOCALE_CODES = (
+    "en",
+    "hi",
+    "ta",
+)
+
+
+def is_valid_locale_code(code: str | None) -> bool:
+    """Return True if code matches supported UI localization language codes."""
+    return code in LOCALE_CODES
+
+
 
 
 
