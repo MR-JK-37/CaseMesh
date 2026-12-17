@@ -856,3 +856,9 @@ def can_manage_bureaus_and_users(role: str) -> bool:
 def can_handle_full_case_lifecycle(role: str) -> bool:
     """Return True if role has authority to register, assign, dispose, and reopen cases."""
     return can_all(role, ("case:register", "case:assign", "case:dispose", "case:reopen"))
+
+
+def get_role_scope_summary(role: str) -> dict[str, int]:
+    """Return counts of permitted actions grouped by Scope value for role."""
+    perms = ROLES_PERMISSIONS.get(role, {})
+    return {sc.value: sum(1 for v in perms.values() if v == sc) for sc in Scope}
