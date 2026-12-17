@@ -140,6 +140,7 @@ from rules.overlap import (
     get_match_institution_ids,
     get_match_reasons,
     get_match_scores,
+    get_match_scores_rounded,
     get_matches_above_threshold_count,
     get_matches_count,
     get_max_external_refs_count,
@@ -2254,3 +2255,10 @@ def test_filter_candidates_with_state_and_district():
     c2 = InstitutionCandidate(institution_id="i2", name="B", state="MH", district=None)
     assert filter_candidates_with_state_and_district([c1, c2]) == [c1]
     assert filter_candidates_with_state_and_district([]) == []
+
+
+def test_get_match_scores_rounded():
+    m1 = ResolutionMatch("i1", 87.346, "name")
+    m2 = ResolutionMatch("i2", 95.1, "permanent_id")
+    assert get_match_scores_rounded([m1, m2], 1) == (87.3, 95.1)
+    assert get_match_scores_rounded([]) == ()
