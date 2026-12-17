@@ -2045,3 +2045,10 @@ def count_cases_with_single_external_ref(
 ) -> int:
     """Count cases that contain exactly one external reference."""
     return sum(1 for c in cases if len(c.external_refs) == 1)
+
+
+def get_distinct_case_bureaus(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Return sorted tuple of distinct trimmed non-empty bureau_id values."""
+    return tuple(sorted({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()}))
