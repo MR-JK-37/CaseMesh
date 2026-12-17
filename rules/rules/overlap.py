@@ -2024,3 +2024,10 @@ def get_earliest_case_date(
 ) -> object | None:
     """Return earliest calendar date across case receipt timestamps, or None if empty."""
     return min((c.received_at.date() for c in cases), default=None)
+
+
+def get_latest_case_date(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> object | None:
+    """Return latest calendar date across case receipt timestamps, or None if empty."""
+    return max((c.received_at.date() for c in cases), default=None)
