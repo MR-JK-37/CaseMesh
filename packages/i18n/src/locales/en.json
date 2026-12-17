@@ -68,6 +68,7 @@
   "common.pending": "Pending",
   "common.completed": "Completed",
   "common.failed": "Failed",
+  "common.retrying": "Retrying…",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
