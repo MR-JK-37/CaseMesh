@@ -1024,6 +1024,11 @@ def is_valid_auth_event_type(event_type: str | None) -> bool:
     return event_type in AUTH_EVENT_TYPES
 
 
+def get_all_auth_event_types() -> tuple[str, ...]:
+    """Return all canonical authentication audit event types."""
+    return AUTH_EVENT_TYPES
+
+
 
 
 
