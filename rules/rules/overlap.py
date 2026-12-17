@@ -2052,3 +2052,13 @@ def get_distinct_case_bureaus(
 ) -> tuple[str, ...]:
     """Return sorted tuple of distinct trimmed non-empty bureau_id values."""
     return tuple(sorted({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()}))
+
+
+def filter_candidates_with_state_and_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates that specify both non-empty state and district."""
+    return [
+        c for c in candidates
+        if c.state and c.state.strip() and c.district and c.district.strip()
+    ]
