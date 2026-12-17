@@ -497,3 +497,7 @@ export function getPillBorderRadius(): number {
 export function getElevationKeys(): ElevationKey[] {
   return Object.keys(elevation) as ElevationKey[];
 }
+
+export function getRadiusKeys(): RadiusKey[] {
+  return Object.keys(radius) as RadiusKey[];
+}
