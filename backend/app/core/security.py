@@ -908,3 +908,8 @@ def normalize_slug_underscores(text: str) -> str:
     import re
 
     return re.sub(r"[^a-z0-9_]+", "_", text.strip().lower()).strip("_")
+
+
+def is_valid_sha256_or_sha512_hex(digest: str) -> bool:
+    """Return True if digest is a valid 64-char SHA-256 or 128-char SHA-512 hex string."""
+    return is_valid_sha256_hex(digest) or is_valid_sha512_hex(digest)
