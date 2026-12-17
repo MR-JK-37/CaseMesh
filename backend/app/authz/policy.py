@@ -846,3 +846,8 @@ def is_operational_case_role(role: str) -> bool:
 def get_all_scoped_actions_for_role(role: str) -> tuple[str, ...]:
     """Return sorted tuple of actions granted with non-global scopes for role."""
     return tuple(sorted(act for act, sc in ROLES_PERMISSIONS.get(role, {}).items() if sc != Scope.ALL))
+
+
+def can_manage_bureaus_and_users(role: str) -> bool:
+    """Return True if role has authority to both manage bureaus and create users."""
+    return can_all(role, ("bureau:manage", "user:create"))
