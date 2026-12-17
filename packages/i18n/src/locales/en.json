@@ -67,6 +67,7 @@
   "common.unverified": "Unverified",
   "common.pending": "Pending",
   "common.completed": "Completed",
+  "common.failed": "Failed",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
