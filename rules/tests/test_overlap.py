@@ -54,6 +54,7 @@ from rules.overlap import (
     filter_candidates_without_district,
     filter_candidates_with_permanent_id,
     filter_candidates_with_state,
+    filter_candidates_with_state_and_district,
     filter_candidates_without_state,
     filter_candidates_without_permanent_id,
     filter_cases_by_bureau,
@@ -2246,3 +2247,10 @@ def test_get_distinct_case_bureaus():
     c3 = CaseFacts(case_id="c3", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_distinct_case_bureaus([c1, c2, c3]) == ("b1", "b2")
     assert get_distinct_case_bureaus([]) == ()
+
+
+def test_filter_candidates_with_state_and_district():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="MH", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state="MH", district=None)
+    assert filter_candidates_with_state_and_district([c1, c2]) == [c1]
+    assert filter_candidates_with_state_and_district([]) == []
