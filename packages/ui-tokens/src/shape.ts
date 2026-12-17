@@ -505,3 +505,7 @@ export function getRadiusKeys(): RadiusKey[] {
 export function getZIndexKeys(): ZIndexKey[] {
   return Object.keys(zIndex) as ZIndexKey[];
 }
+
+export function getMotionDurationKeys(): ("fast" | "normal" | "highlight")[] {
+  return ["fast", "normal", "highlight"];
+}
