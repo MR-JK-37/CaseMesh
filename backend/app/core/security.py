@@ -921,3 +921,9 @@ def mask_mobile_keep_prefix_suffix(phone: str) -> str:
     if len(digits) < 10:
         return "****"
     return f"{digits[:2]}******{digits[-2:]}"
+
+
+def is_valid_port_list_csv(ports_csv: str) -> bool:
+    """Return True if comma-separated string contains one or more valid TCP/UDP port numbers."""
+    parts = [p.strip() for p in ports_csv.split(",") if p.strip()]
+    return bool(parts) and all(is_valid_port_range_string(p) for p in parts)
