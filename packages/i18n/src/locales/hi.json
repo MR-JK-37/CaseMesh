@@ -70,6 +70,7 @@
   "common.failed": "विफल",
   "common.retrying": "पुनः प्रयास हो रहा है…",
   "common.succeeded": "सफल",
+  "common.cancelled": "रद्द",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
