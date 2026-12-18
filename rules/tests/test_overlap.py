@@ -156,6 +156,7 @@ from rules.overlap import (
     get_median_resolution_score,
     get_resolution_score_range,
     get_unique_bureau_ids,
+    get_unique_candidate_names,
     get_unique_case_ids,
     get_unique_case_matter_types,
     get_unique_match_reasons,
@@ -2309,3 +2310,11 @@ def test_filter_candidates_by_name_suffix():
     c2 = InstitutionCandidate(institution_id="i2", name="City Arts Institute")
     assert filter_candidates_by_name_suffix([c1, c2], " college ") == [c1]
     assert filter_candidates_by_name_suffix([c1, c2], " ") == []
+
+
+def test_get_unique_candidate_names():
+    c1 = InstitutionCandidate(institution_id="i1", name="Inst A")
+    c2 = InstitutionCandidate(institution_id="i2", name=" Inst A ")
+    c3 = InstitutionCandidate(institution_id="i3", name="Inst B")
+    assert get_unique_candidate_names([c1, c2, c3]) == ("Inst A", "Inst B")
+    assert get_unique_candidate_names([]) == ()
