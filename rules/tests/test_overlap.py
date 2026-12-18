@@ -12,6 +12,7 @@ from rules.overlap import (
     count_cases_by_matter_type,
     count_cases_received_after,
     count_cases_received_before,
+    count_cases_received_between_dates,
     count_cases_received_on_date,
     count_cases_with_bureau,
     count_cases_with_description,
@@ -2291,3 +2292,12 @@ def test_get_cases_received_between_dates():
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t3)
     assert get_cases_received_between_dates([c1, c2, c3], dt.date(2026, 1, 8), dt.date(2026, 1, 15)) == [c2]
     assert get_cases_received_between_dates([], dt.date(2026, 1, 1), dt.date(2026, 1, 31)) == []
+
+
+def test_count_cases_received_between_dates():
+    t1 = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    assert count_cases_received_between_dates([c1, c2], dt.date(2026, 1, 8), dt.date(2026, 1, 15)) == 1
+    assert count_cases_received_between_dates([], dt.date(2026, 1, 1), dt.date(2026, 1, 31)) == 0
