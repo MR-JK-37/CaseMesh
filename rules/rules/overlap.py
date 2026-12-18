@@ -2095,3 +2095,12 @@ def get_cases_received_between_dates(
 ) -> list[CaseFacts]:
     """Filter cases received inclusively between start_date and end_date."""
     return [c for c in cases if start_date <= c.received_at.date() <= end_date]
+
+
+def count_cases_received_between_dates(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    start_date: object,
+    end_date: object,
+) -> int:
+    """Count cases received inclusively between start_date and end_date."""
+    return sum(1 for c in cases if start_date <= c.received_at.date() <= end_date)
