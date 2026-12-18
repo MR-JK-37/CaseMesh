@@ -162,6 +162,7 @@ from rules.overlap import (
     get_unique_match_reasons,
     is_all_cases_same_bureau,
     is_all_cases_same_matter_type,
+    is_all_matches_above_score,
     has_any_case_with_description,
     has_any_case_with_external_refs,
     has_any_case_without_bureau,
@@ -2318,3 +2319,11 @@ def test_get_unique_candidate_names():
     c3 = InstitutionCandidate(institution_id="i3", name="Inst B")
     assert get_unique_candidate_names([c1, c2, c3]) == ("Inst A", "Inst B")
     assert get_unique_candidate_names([]) == ()
+
+
+def test_is_all_matches_above_score():
+    m1 = ResolutionMatch("i1", 85.0, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert is_all_matches_above_score([m1, m2], 80.0) is True
+    assert is_all_matches_above_score([m1, m2], 90.0) is False
+    assert is_all_matches_above_score([], 80.0) is False
