@@ -2122,3 +2122,11 @@ def get_unique_candidate_names(
 ) -> tuple[str, ...]:
     """Extract unique trimmed non-empty candidate names preserving first-seen order."""
     return tuple(dict.fromkeys(c.name.strip() for c in candidates if c.name and c.name.strip()))
+
+
+def is_all_matches_above_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> bool:
+    """Return True if matches is non-empty and all scores meet or exceed min_score."""
+    return bool(matches) and all(m.score >= min_score for m in matches)
