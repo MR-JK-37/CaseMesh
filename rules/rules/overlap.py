@@ -2152,3 +2152,15 @@ def get_case_count_by_bureau_map(
         if c.bureau_id:
             counts[c.bureau_id] = counts.get(c.bureau_id, 0) + 1
     return counts
+
+
+def get_case_count_by_matter_type_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping from normalized non-empty matter_type to case count."""
+    counts: dict[str, int] = {}
+    for c in cases:
+        if c.matter_type and c.matter_type.strip():
+            key = c.matter_type.strip().lower()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
