@@ -2104,3 +2104,14 @@ def count_cases_received_between_dates(
 ) -> int:
     """Count cases received inclusively between start_date and end_date."""
     return sum(1 for c in cases if start_date <= c.received_at.date() <= end_date)
+
+
+def filter_candidates_by_name_suffix(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    suffix: str,
+) -> list[InstitutionCandidate]:
+    """Filter institution candidates whose name ends with suffix (case-insensitive)."""
+    target = suffix.strip().lower()
+    if not target:
+        return []
+    return [c for c in candidates if c.name.strip().lower().endswith(target)]
