@@ -877,3 +877,8 @@ def can_import_or_alias_institutions(role: str) -> bool:
 def can_assign_or_escalate_cases(role: str) -> bool:
     """Return True if role has authority to assign or escalate cases."""
     return can_any(role, ("case:assign", "case:escalate"))
+
+
+def can_dispose_or_reopen_cases(role: str) -> bool:
+    """Return True if role has authority to dispose or reopen cases."""
+    return can_any(role, ("case:dispose", "case:reopen"))
