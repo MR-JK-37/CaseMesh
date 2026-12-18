@@ -872,3 +872,8 @@ def is_valid_action_name(action: str) -> bool:
 def can_import_or_alias_institutions(role: str) -> bool:
     """Return True if role has authority to import institutions or manage aliases."""
     return can_any(role, ("institution:import", "institution:alias_manage"))
+
+
+def can_assign_or_escalate_cases(role: str) -> bool:
+    """Return True if role has authority to assign or escalate cases."""
+    return can_any(role, ("case:assign", "case:escalate"))
