@@ -45,6 +45,7 @@ from rules.overlap import (
     filter_candidates_by_min_score,
     filter_candidates_by_name_prefix,
     filter_candidates_by_name_substring,
+    filter_candidates_by_name_suffix,
     filter_candidates_by_permanent_id,
     filter_candidates_by_permanent_ids,
     filter_candidates_by_district,
@@ -2301,3 +2302,10 @@ def test_count_cases_received_between_dates():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
     assert count_cases_received_between_dates([c1, c2], dt.date(2026, 1, 8), dt.date(2026, 1, 15)) == 1
     assert count_cases_received_between_dates([], dt.date(2026, 1, 1), dt.date(2026, 1, 31)) == 0
+
+
+def test_filter_candidates_by_name_suffix():
+    c1 = InstitutionCandidate(institution_id="i1", name="National Engineering College")
+    c2 = InstitutionCandidate(institution_id="i2", name="City Arts Institute")
+    assert filter_candidates_by_name_suffix([c1, c2], " college ") == [c1]
+    assert filter_candidates_by_name_suffix([c1, c2], " ") == []
