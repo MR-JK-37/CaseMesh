@@ -509,3 +509,7 @@ export function getZIndexKeys(): ZIndexKey[] {
 export function getMotionDurationKeys(): ("fast" | "normal" | "highlight")[] {
   return ["fast", "normal", "highlight"];
 }
+
+export function getSpringDamping(): number {
+  return motion.spring.damping;
+}
