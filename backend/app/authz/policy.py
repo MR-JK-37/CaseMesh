@@ -867,3 +867,8 @@ def get_role_scope_summary(role: str) -> dict[str, int]:
 def is_valid_action_name(action: str) -> bool:
     """Return True if action is registered in at least one role permission set."""
     return any(action in perms for perms in ROLES_PERMISSIONS.values())
+
+
+def can_import_or_alias_institutions(role: str) -> bool:
+    """Return True if role has authority to import institutions or manage aliases."""
+    return can_any(role, ("institution:import", "institution:alias_manage"))
