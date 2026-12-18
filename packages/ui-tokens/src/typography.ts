@@ -88,3 +88,7 @@ export function getFontWeightKeys(): FontWeightKey[] {
 export function getLineHeightKeys(): LineHeightKey[] {
   return Object.keys(lineHeight) as LineHeightKey[];
 }
+
+export function getLetterSpacingKeys(): LetterSpacingKey[] {
+  return Object.keys(letterSpacing) as LetterSpacingKey[];
+}
