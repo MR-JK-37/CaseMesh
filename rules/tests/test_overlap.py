@@ -117,6 +117,7 @@ from rules.overlap import (
     get_case_ids,
     get_case_matter_types,
     get_cases_count,
+    get_cases_received_between_dates,
     get_cases_received_on_date,
     get_cases_with_multiple_external_refs,
     get_cases_without_external_refs,
@@ -2279,3 +2280,14 @@ def test_has_any_candidate_without_permanent_id():
     assert has_any_candidate_without_permanent_id([c1, c2]) is True
     assert has_any_candidate_without_permanent_id([c1]) is False
     assert has_any_candidate_without_permanent_id([]) is False
+
+
+def test_get_cases_received_between_dates():
+    t1 = dt.datetime(2026, 1, 5, tzinfo=dt.timezone.utc)
+    t2 = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    t3 = dt.datetime(2026, 1, 20, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t1)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t2)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=t3)
+    assert get_cases_received_between_dates([c1, c2, c3], dt.date(2026, 1, 8), dt.date(2026, 1, 15)) == [c2]
+    assert get_cases_received_between_dates([], dt.date(2026, 1, 1), dt.date(2026, 1, 31)) == []
