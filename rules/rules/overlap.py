@@ -2115,3 +2115,10 @@ def filter_candidates_by_name_suffix(
     if not target:
         return []
     return [c for c in candidates if c.name.strip().lower().endswith(target)]
+
+
+def get_unique_candidate_names(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> tuple[str, ...]:
+    """Extract unique trimmed non-empty candidate names preserving first-seen order."""
+    return tuple(dict.fromkeys(c.name.strip() for c in candidates if c.name and c.name.strip()))
