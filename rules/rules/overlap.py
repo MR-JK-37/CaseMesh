@@ -2130,3 +2130,14 @@ def is_all_matches_above_score(
 ) -> bool:
     """Return True if matches is non-empty and all scores meet or exceed min_score."""
     return bool(matches) and all(m.score >= min_score for m in matches)
+
+
+def get_match_count_by_reason(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> dict[str, int]:
+    """Return mapping from non-empty match reason to occurrence count."""
+    counts: dict[str, int] = {}
+    for m in matches:
+        if m.reason:
+            counts[m.reason] = counts.get(m.reason, 0) + 1
+    return counts
