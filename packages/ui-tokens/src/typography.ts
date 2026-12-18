@@ -84,3 +84,7 @@ export function getDefaultLetterSpacing(): string {
 export function getFontWeightKeys(): FontWeightKey[] {
   return Object.keys(weight) as FontWeightKey[];
 }
+
+export function getLineHeightKeys(): LineHeightKey[] {
+  return Object.keys(lineHeight) as LineHeightKey[];
+}
