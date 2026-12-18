@@ -69,6 +69,7 @@
   "common.completed": "நிறைவடைந்தது",
   "common.failed": "தோல்வியடைந்தது",
   "common.retrying": "மீண்டும் முயற்சிக்கிறது…",
+  "common.succeeded": "வெற்றி",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
