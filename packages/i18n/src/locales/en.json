@@ -69,6 +69,7 @@
   "common.completed": "Completed",
   "common.failed": "Failed",
   "common.retrying": "Retrying…",
+  "common.succeeded": "Succeeded",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
