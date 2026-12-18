@@ -1060,6 +1060,11 @@ def is_valid_resolution_outcome(outcome: str | None) -> bool:
     return outcome in RESOLUTION_OUTCOMES
 
 
+def get_all_resolution_outcomes() -> tuple[str, ...]:
+    """Return all supported institution entity resolution outcomes."""
+    return RESOLUTION_OUTCOMES
+
+
 
 
 
