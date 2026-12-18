@@ -513,3 +513,7 @@ export function getMotionDurationKeys(): ("fast" | "normal" | "highlight")[] {
 export function getSpringDamping(): number {
   return motion.spring.damping;
 }
+
+export function getSpringStiffness(): number {
+  return motion.spring.stiffness;
+}
