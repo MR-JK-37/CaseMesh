@@ -142,6 +142,7 @@ from rules.overlap import (
     get_highest_scoring_match,
     get_lowest_scoring_match,
     get_match_institution_ids,
+    get_match_count_by_reason,
     get_match_reasons,
     get_match_scores,
     get_match_scores_rounded,
@@ -2327,3 +2328,11 @@ def test_is_all_matches_above_score():
     assert is_all_matches_above_score([m1, m2], 80.0) is True
     assert is_all_matches_above_score([m1, m2], 90.0) is False
     assert is_all_matches_above_score([], 80.0) is False
+
+
+def test_get_match_count_by_reason():
+    m1 = ResolutionMatch("i1", 95.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    m3 = ResolutionMatch("i3", 92.0, "permanent_id")
+    assert get_match_count_by_reason([m1, m2, m3]) == {"permanent_id": 2, "name": 1}
+    assert get_match_count_by_reason([]) == {}
