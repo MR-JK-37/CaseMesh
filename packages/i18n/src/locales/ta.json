@@ -70,6 +70,7 @@
   "common.failed": "தோல்வியடைந்தது",
   "common.retrying": "மீண்டும் முயற்சிக்கிறது…",
   "common.succeeded": "வெற்றி",
+  "common.cancelled": "ரத்து செய்யப்பட்டது",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
