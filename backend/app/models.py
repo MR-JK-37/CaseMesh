@@ -1029,6 +1029,19 @@ def get_all_auth_event_types() -> tuple[str, ...]:
     return AUTH_EVENT_TYPES
 
 
+INTEGRATION_STATUSES = (
+    "active",
+    "paused",
+    "error",
+    "disabled",
+)
+
+
+def is_valid_integration_status(status: str | None) -> bool:
+    """Return True if integration status matches supported connector health states."""
+    return status in INTEGRATION_STATUSES
+
+
 
 
 
