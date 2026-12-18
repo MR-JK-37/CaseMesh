@@ -939,3 +939,8 @@ def is_valid_slug_alphanumeric(slug: str) -> bool:
     import re
 
     return bool(re.match(r"^[a-z0-9]+(?:_[a-z0-9]+)*$", slug.strip()))
+
+
+def mask_secret_header_value(value: str) -> str:
+    """Redact sensitive HTTP header values for diagnostic logging."""
+    return "[REDACTED]" if value.strip() else ""
