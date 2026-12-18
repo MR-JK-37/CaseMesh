@@ -116,6 +116,7 @@ from rules.overlap import (
     get_case_descriptions,
     get_case_by_id,
     get_case_count_by_bureau_map,
+    get_case_count_by_matter_type_map,
     get_case_date_span_days,
     get_case_ids,
     get_case_matter_types,
@@ -2346,3 +2347,11 @@ def test_get_case_count_by_bureau_map():
     c3 = CaseFacts(case_id="c3", bureau_id=None, matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_count_by_bureau_map([c1, c2, c3]) == {"b1": 2}
     assert get_case_count_by_bureau_map([]) == {}
+
+
+def test_get_case_count_by_matter_type_map():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="Admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type=" admission ", external_refs=(), description=None, received_at=now)
+    assert get_case_count_by_matter_type_map([c1, c2]) == {"admission": 2}
+    assert get_case_count_by_matter_type_map([]) == {}
