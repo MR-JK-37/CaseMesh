@@ -882,3 +882,8 @@ def can_assign_or_escalate_cases(role: str) -> bool:
 def can_dispose_or_reopen_cases(role: str) -> bool:
     """Return True if role has authority to dispose or reopen cases."""
     return can_any(role, ("case:dispose", "case:reopen"))
+
+
+def get_roles_with_global_scope() -> tuple[str, ...]:
+    """Return tuple of role names holding at least one Scope.ALL permission."""
+    return tuple(r for r, perms in ROLES_PERMISSIONS.items() if any(sc == Scope.ALL for sc in perms.values()))
