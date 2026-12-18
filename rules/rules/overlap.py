@@ -2141,3 +2141,14 @@ def get_match_count_by_reason(
         if m.reason:
             counts[m.reason] = counts.get(m.reason, 0) + 1
     return counts
+
+
+def get_case_count_by_bureau_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping from non-empty bureau_id to case count."""
+    counts: dict[str, int] = {}
+    for c in cases:
+        if c.bureau_id:
+            counts[c.bureau_id] = counts.get(c.bureau_id, 0) + 1
+    return counts
