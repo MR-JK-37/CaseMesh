@@ -2086,3 +2086,12 @@ def has_any_candidate_without_permanent_id(
 ) -> bool:
     """Return True if at least one candidate lacks a non-empty permanent_id."""
     return any(c.permanent_id is None or not c.permanent_id.strip() for c in candidates)
+
+
+def get_cases_received_between_dates(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    start_date: object,
+    end_date: object,
+) -> list[CaseFacts]:
+    """Filter cases received inclusively between start_date and end_date."""
+    return [c for c in cases if start_date <= c.received_at.date() <= end_date]
