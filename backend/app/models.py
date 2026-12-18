@@ -1047,6 +1047,19 @@ def get_all_integration_statuses() -> tuple[str, ...]:
     return INTEGRATION_STATUSES
 
 
+RESOLUTION_OUTCOMES = (
+    "matched",
+    "ambiguous",
+    "unresolved",
+    "manual_override",
+)
+
+
+def is_valid_resolution_outcome(outcome: str | None) -> bool:
+    """Return True if resolution outcome matches supported entity matching states."""
+    return outcome in RESOLUTION_OUTCOMES
+
+
 
 
 
