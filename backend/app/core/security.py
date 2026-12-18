@@ -932,3 +932,10 @@ def is_valid_port_list_csv(ports_csv: str) -> bool:
 def ensure_trailing_slash(path: str) -> str:
     """Append a trailing forward slash to path if not already present."""
     return path if path.endswith("/") else f"{path}/"
+
+
+def is_valid_slug_alphanumeric(slug: str) -> bool:
+    """Validate whether string conforms to lowercase underscore-separated alphanumeric slug."""
+    import re
+
+    return bool(re.match(r"^[a-z0-9]+(?:_[a-z0-9]+)*$", slug.strip()))
