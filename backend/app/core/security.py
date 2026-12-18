@@ -949,3 +949,8 @@ def mask_secret_header_value(value: str) -> str:
 def is_valid_non_empty_list(value: object) -> bool:
     """Return True if value is a non-empty list or tuple."""
     return isinstance(value, (list, tuple)) and len(value) > 0
+
+
+def strip_trailing_slash(path: str) -> str:
+    """Remove trailing forward slashes from a path while preserving root \x27/\x27."""
+    return path.rstrip("/") or "/"
