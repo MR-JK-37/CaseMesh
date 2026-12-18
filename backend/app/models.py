@@ -1042,6 +1042,11 @@ def is_valid_integration_status(status: str | None) -> bool:
     return status in INTEGRATION_STATUSES
 
 
+def get_all_integration_statuses() -> tuple[str, ...]:
+    """Return all supported external integration connector statuses."""
+    return INTEGRATION_STATUSES
+
+
 
 
 
