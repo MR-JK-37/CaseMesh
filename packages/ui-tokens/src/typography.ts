@@ -80,3 +80,7 @@ export function getDefaultFontWeight(): number {
 export function getDefaultLetterSpacing(): string {
   return letterSpacing.normal;
 }
+
+export function getFontWeightKeys(): FontWeightKey[] {
+  return Object.keys(weight) as FontWeightKey[];
+}
