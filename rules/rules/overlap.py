@@ -2232,3 +2232,10 @@ def filter_matches_excluding_institution_ids(
     """Filter resolution matches excluding those whose institution_id is in institution_ids."""
     id_set = set(institution_ids)
     return [m for m in matches if m.institution_id not in id_set]
+
+
+def get_distinct_candidate_permanent_ids(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> tuple[str, ...]:
+    """Return sorted tuple of distinct trimmed non-empty permanent IDs across candidates."""
+    return tuple(sorted({c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()}))
