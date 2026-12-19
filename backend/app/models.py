@@ -1077,6 +1077,11 @@ def is_valid_webhook_retry_policy(policy: str | None) -> bool:
     return policy in WEBHOOK_RETRY_POLICIES
 
 
+def get_all_webhook_retry_policies() -> tuple[str, ...]:
+    """Return all supported webhook delivery retry backoff policies."""
+    return WEBHOOK_RETRY_POLICIES
+
+
 
 
 
