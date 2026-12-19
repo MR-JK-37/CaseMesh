@@ -887,3 +887,12 @@ def can_dispose_or_reopen_cases(role: str) -> bool:
 def get_roles_with_global_scope() -> tuple[str, ...]:
     """Return tuple of role names holding at least one Scope.ALL permission."""
     return tuple(r for r, perms in ROLES_PERMISSIONS.items() if any(sc == Scope.ALL for sc in perms.values()))
+
+
+def get_roles_with_bureau_scope() -> tuple[str, ...]:
+    """Return all roles that have at least one OWN_BUREAU-scoped action."""
+    return tuple(
+        role
+        for role in ROLES
+        if any(scope == Scope.OWN_BUREAU for scope in ROLE_PERMISSIONS.get(role, {}).values())
+    )
