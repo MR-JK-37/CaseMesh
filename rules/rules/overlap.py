@@ -2206,3 +2206,10 @@ def has_all_cases_external_refs(
 ) -> bool:
     """Return True if cases is non-empty and every case carries at least one external reference."""
     return bool(cases) and all(bool(c.external_refs) for c in cases)
+
+
+def has_all_cases_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if cases is non-empty and every case has a non-empty description."""
+    return bool(cases) and all(c.description is not None and bool(c.description.strip()) for c in cases)
