@@ -1095,6 +1095,11 @@ def is_valid_case_sla_tier(tier: str | None) -> bool:
     return tier in CASE_SLA_TIERS
 
 
+def get_all_case_sla_tiers() -> tuple[str, ...]:
+    """Return all defined case turnaround SLA tiers."""
+    return CASE_SLA_TIERS
+
+
 
 
 
