@@ -1082,6 +1082,19 @@ def get_all_webhook_retry_policies() -> tuple[str, ...]:
     return WEBHOOK_RETRY_POLICIES
 
 
+CASE_SLA_TIERS = (
+    "tier_1_24h",
+    "tier_2_72h",
+    "tier_3_7d",
+    "tier_4_15d",
+)
+
+
+def is_valid_case_sla_tier(tier: str | None) -> bool:
+    """Return True if SLA tier matches defined case turnaround window classifications."""
+    return tier in CASE_SLA_TIERS
+
+
 
 
 
