@@ -525,3 +525,7 @@ export function getFastMotionDuration(): number {
 export function getNormalMotionDuration(): number {
   return motion.durationNormalMs;
 }
+
+export function getHighlightFadeDuration(): number {
+  return motion.highlightFadeMs;
+}
