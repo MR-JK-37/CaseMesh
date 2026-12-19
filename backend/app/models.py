@@ -1065,6 +1065,18 @@ def get_all_resolution_outcomes() -> tuple[str, ...]:
     return RESOLUTION_OUTCOMES
 
 
+WEBHOOK_RETRY_POLICIES = (
+    "exponential_backoff",
+    "fixed_interval",
+    "no_retry",
+)
+
+
+def is_valid_webhook_retry_policy(policy: str | None) -> bool:
+    """Return True if retry policy matches supported webhook delivery backoff strategies."""
+    return policy in WEBHOOK_RETRY_POLICIES
+
+
 
 
 
