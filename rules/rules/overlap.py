@@ -2188,3 +2188,14 @@ def get_candidate_count_by_district_map(
             key = c.district.strip().lower()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def filter_cases_by_description_prefix(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    prefix: str,
+) -> list[CaseFacts]:
+    """Filter cases whose trimmed description starts with prefix (case-insensitive)."""
+    target = prefix.strip().lower()
+    if not target:
+        return []
+    return [c for c in cases if c.description and c.description.strip().lower().startswith(target)]
