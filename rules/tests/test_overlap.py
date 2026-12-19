@@ -99,6 +99,7 @@ from rules.overlap import (
     get_candidate_by_institution_id,
     get_candidate_by_name,
     get_candidate_by_permanent_id,
+    get_candidate_count_by_state_map,
     get_candidate_districts,
     get_candidate_ids,
     get_candidate_institution_id_set,
@@ -2355,3 +2356,11 @@ def test_get_case_count_by_matter_type_map():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type=" admission ", external_refs=(), description=None, received_at=now)
     assert get_case_count_by_matter_type_map([c1, c2]) == {"admission": 2}
     assert get_case_count_by_matter_type_map([]) == {}
+
+
+def test_get_candidate_count_by_state_map():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=" karnataka ")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", state=None)
+    assert get_candidate_count_by_state_map([c1, c2, c3]) == {"karnataka": 2}
+    assert get_candidate_count_by_state_map([]) == {}
