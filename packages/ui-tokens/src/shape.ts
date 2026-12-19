@@ -521,3 +521,7 @@ export function getSpringStiffness(): number {
 export function getFastMotionDuration(): number {
   return motion.durationFastMs;
 }
+
+export function getNormalMotionDuration(): number {
+  return motion.durationNormalMs;
+}
