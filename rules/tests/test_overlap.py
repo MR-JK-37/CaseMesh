@@ -87,6 +87,7 @@ from rules.overlap import (
     filter_matches_below_score,
     filter_matches_by_institution_id,
     filter_matches_excluding_institution,
+    filter_matches_excluding_institution_ids,
     filter_matches_by_min_score,
     filter_matches_by_reason,
     filter_matches_within_score_range,
@@ -2410,3 +2411,10 @@ def test_get_match_score_spread():
     m2 = ResolutionMatch("i2", 95.0, "permanent_id")
     assert get_match_score_spread([m1, m2]) == 22.5
     assert get_match_score_spread([]) == 0.0
+
+
+def test_filter_matches_excluding_institution_ids():
+    m1 = ResolutionMatch("i1", 90.0, "permanent_id")
+    m2 = ResolutionMatch("i2", 80.0, "name")
+    assert filter_matches_excluding_institution_ids([m1, m2], {"i1"}) == [m2]
+    assert filter_matches_excluding_institution_ids([], {"i1"}) == []
