@@ -149,6 +149,7 @@ from rules.overlap import (
     get_match_institution_ids,
     get_match_count_by_reason,
     get_match_reasons,
+    get_match_score_spread,
     get_match_scores,
     get_match_scores_rounded,
     get_matches_above_threshold_count,
@@ -2402,3 +2403,10 @@ def test_has_all_cases_description():
     assert has_all_cases_description([c1]) is True
     assert has_all_cases_description([c1, c2]) is False
     assert has_all_cases_description([]) is False
+
+
+def test_get_match_score_spread():
+    m1 = ResolutionMatch("i1", 72.5, "name")
+    m2 = ResolutionMatch("i2", 95.0, "permanent_id")
+    assert get_match_score_spread([m1, m2]) == 22.5
+    assert get_match_score_spread([]) == 0.0
