@@ -914,3 +914,8 @@ def get_roles_with_self_scope() -> tuple[str, ...]:
         for role in ROLES
         if any(scope == Scope.SELF for scope in ROLE_PERMISSIONS.get(role, {}).values())
     )
+
+
+def can_create_or_update_users(role: str) -> bool:
+    """Return True if role can create users or update user roles."""
+    return can_any(role, ("user:create", "user:update_role"))
