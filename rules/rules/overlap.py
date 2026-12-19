@@ -2213,3 +2213,13 @@ def has_all_cases_description(
 ) -> bool:
     """Return True if cases is non-empty and every case has a non-empty description."""
     return bool(cases) and all(c.description is not None and bool(c.description.strip()) for c in cases)
+
+
+def get_match_score_spread(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> float:
+    """Return difference between highest and lowest match scores, or 0.0 if empty."""
+    if not matches:
+        return 0.0
+    scores = [m.score for m in matches]
+    return float(max(scores) - min(scores))
