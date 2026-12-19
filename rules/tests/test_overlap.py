@@ -132,6 +132,7 @@ from rules.overlap import (
     get_compatible_categories,
     get_default_weights,
     get_distinct_bureau_ids_count,
+    get_distinct_candidate_permanent_ids,
     get_distinct_case_bureaus,
     get_distinct_case_dates,
     get_distinct_districts_count,
@@ -2418,3 +2419,11 @@ def test_filter_matches_excluding_institution_ids():
     m2 = ResolutionMatch("i2", 80.0, "name")
     assert filter_matches_excluding_institution_ids([m1, m2], {"i1"}) == [m2]
     assert filter_matches_excluding_institution_ids([], {"i1"}) == []
+
+
+def test_get_distinct_candidate_permanent_ids():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id=" 1-200 ")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id="1-100")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=None)
+    assert get_distinct_candidate_permanent_ids([c1, c2, c3, c1]) == ("1-100", "1-200")
+    assert get_distinct_candidate_permanent_ids([]) == ()
