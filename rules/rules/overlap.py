@@ -2199,3 +2199,10 @@ def filter_cases_by_description_prefix(
     if not target:
         return []
     return [c for c in cases if c.description and c.description.strip().lower().startswith(target)]
+
+
+def has_all_cases_external_refs(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if cases is non-empty and every case carries at least one external reference."""
+    return bool(cases) and all(bool(c.external_refs) for c in cases)
