@@ -159,3 +159,7 @@ export function getBrandToneKeys(): readonly BrandToneKey[] {
 export function getSurfaceKeys(): SurfaceKey[] {
   return Object.keys(surface.light) as SurfaceKey[];
 }
+
+export function getAccentColor(): string {
+  return brand[600];
+}
