@@ -959,3 +959,15 @@ def strip_trailing_slash(path: str) -> str:
 def is_valid_non_empty_dict(value: object) -> bool:
     """Return True if value is a dict with at least one entry."""
     return isinstance(value, dict) and len(value) > 0
+
+
+def mask_email_preserve_first_last(email: str) -> str:
+    """Mask email local part preserving first and last characters."""
+    if "@" not in email:
+        return "***"
+    local, domain = email.split("@", 1)
+    if len(local) <= 2:
+        masked_local = "*" * len(local)
+    else:
+        masked_local = local[0] + ("*" * (len(local) - 2)) + local[-1]
+    return f"{masked_local}@{domain}"
