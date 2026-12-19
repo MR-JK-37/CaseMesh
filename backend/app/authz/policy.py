@@ -905,3 +905,12 @@ def get_roles_with_region_scope() -> tuple[str, ...]:
         for role in ROLES
         if any(scope == Scope.OWN_REGION for scope in ROLE_PERMISSIONS.get(role, {}).values())
     )
+
+
+def get_roles_with_self_scope() -> tuple[str, ...]:
+    """Return all roles that have at least one SELF-scoped action."""
+    return tuple(
+        role
+        for role in ROLES
+        if any(scope == Scope.SELF for scope in ROLE_PERMISSIONS.get(role, {}).values())
+    )
