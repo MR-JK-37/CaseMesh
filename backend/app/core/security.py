@@ -977,3 +977,8 @@ def is_valid_semver_major_minor(version: str) -> bool:
     """Return True if version matches major.minor numeric format."""
     parts = version.strip().split(".")
     return len(parts) == 2 and all(part.isdigit() for part in parts)
+
+
+def normalize_header_name(name: str) -> str:
+    """Normalize an HTTP header name to lowercase trimmed form."""
+    return name.strip().lower()
