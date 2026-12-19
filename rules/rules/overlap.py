@@ -2164,3 +2164,15 @@ def get_case_count_by_matter_type_map(
             key = c.matter_type.strip().lower()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def get_candidate_count_by_state_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping from normalized non-empty state name to candidate count."""
+    counts: dict[str, int] = {}
+    for c in candidates:
+        if c.state and c.state.strip():
+            key = c.state.strip().lower()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
