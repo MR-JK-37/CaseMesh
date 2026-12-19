@@ -71,6 +71,7 @@
   "common.retrying": "Retrying…",
   "common.succeeded": "Succeeded",
   "common.cancelled": "Cancelled",
+  "common.queued": "Queued",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
