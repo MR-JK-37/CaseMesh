@@ -67,6 +67,7 @@ from rules.overlap import (
     filter_cases_by_case_ids,
     filter_cases_by_date_range,
     filter_cases_by_description_keyword,
+    filter_cases_by_description_prefix,
     filter_cases_by_external_ref,
     filter_cases_by_matter_type,
     filter_cases_by_matter_types,
@@ -2373,3 +2374,11 @@ def test_get_candidate_count_by_district_map():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district=None)
     assert get_candidate_count_by_district_map([c1, c2, c3]) == {"pune": 2}
     assert get_candidate_count_by_district_map([]) == {}
+
+
+def test_filter_cases_by_description_prefix():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Fee refund request", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="Hostel issue", received_at=now)
+    assert filter_cases_by_description_prefix([c1, c2], " fee ") == [c1]
+    assert filter_cases_by_description_prefix([c1, c2], " ") == []
