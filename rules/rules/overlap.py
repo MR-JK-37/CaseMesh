@@ -2223,3 +2223,12 @@ def get_match_score_spread(
         return 0.0
     scores = [m.score for m in matches]
     return float(max(scores) - min(scores))
+
+
+def filter_matches_excluding_institution_ids(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[ResolutionMatch]:
+    """Filter resolution matches excluding those whose institution_id is in institution_ids."""
+    id_set = set(institution_ids)
+    return [m for m in matches if m.institution_id not in id_set]
