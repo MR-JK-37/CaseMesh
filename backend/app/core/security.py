@@ -954,3 +954,8 @@ def is_valid_non_empty_list(value: object) -> bool:
 def strip_trailing_slash(path: str) -> str:
     """Remove trailing forward slashes from a path while preserving root \x27/\x27."""
     return path.rstrip("/") or "/"
+
+
+def is_valid_non_empty_dict(value: object) -> bool:
+    """Return True if value is a dict with at least one entry."""
+    return isinstance(value, dict) and len(value) > 0
