@@ -529,3 +529,7 @@ export function getNormalMotionDuration(): number {
 export function getHighlightFadeDuration(): number {
   return motion.highlightFadeMs;
 }
+
+export function getCardRadius(): number {
+  return radius.card;
+}
