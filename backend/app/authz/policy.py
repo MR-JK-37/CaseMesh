@@ -928,3 +928,8 @@ def get_roles_without_global_scope() -> tuple[str, ...]:
         for role in ROLES
         if all(scope != Scope.ALL for scope in ROLE_PERMISSIONS.get(role, {}).values())
     )
+
+
+def get_roles_with_action(action: str) -> tuple[str, ...]:
+    """Return all roles permitted to perform the specified action."""
+    return tuple(role for role in ROLES if action in ROLE_PERMISSIONS.get(role, {}))
