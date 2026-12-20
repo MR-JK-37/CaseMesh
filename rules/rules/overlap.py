@@ -2246,3 +2246,14 @@ def get_candidate_names_set(
 ) -> set[str]:
     """Return set of trimmed non-empty candidate names."""
     return {c.name.strip() for c in candidates if c.name and c.name.strip()}
+
+
+def filter_candidates_by_state_prefix(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    prefix: str,
+) -> list[InstitutionCandidate]:
+    """Filter candidates whose state starts with the given case-insensitive prefix."""
+    norm = prefix.strip().lower()
+    if not norm:
+        return []
+    return [c for c in candidates if c.state and c.state.strip().lower().startswith(norm)]
