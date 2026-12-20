@@ -1100,6 +1100,19 @@ def get_all_case_sla_tiers() -> tuple[str, ...]:
     return CASE_SLA_TIERS
 
 
+DIGEST_RECIPIENT_SCOPES = (
+    "bureau_head",
+    "regional_officer",
+    "senior_management",
+    "all_officers",
+)
+
+
+def is_valid_digest_recipient_scope(scope: str | None) -> bool:
+    """Return True if scope matches supported digest notification recipient scopes."""
+    return scope in DIGEST_RECIPIENT_SCOPES
+
+
 
 
 
