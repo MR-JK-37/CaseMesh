@@ -2292,7 +2292,7 @@ def get_case_external_ref_count_map(
     cases: list[CaseFacts] | tuple[CaseFacts, ...],
 ) -> dict[str, int]:
     """Return mapping of case_id to number of external references for each case."""
-    return {c.case_id: len(c.external_references) for c in cases}
+    return {c.case_id: len(c.external_refs) for c in cases}
 
 
 def filter_matches_by_institution_ids(

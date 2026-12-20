@@ -43,6 +43,14 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    count_cases_with_description_prefix,
+    filter_candidates_by_state_prefix,
+    filter_matches_by_institution_ids,
+    get_candidate_names_set,
+    get_case_external_ref_count_map,
+    has_all_candidates_district,
+    has_all_candidates_permanent_id,
+    has_all_candidates_state,
     filter_candidates_by_name_prefix,
     filter_candidates_by_name_substring,
     filter_candidates_by_name_suffix,
@@ -2477,6 +2485,14 @@ def test_count_cases_with_description_prefix():
 
 
 def test_get_case_external_ref_count_map():
-    c1 = create_case_facts(case_id="c1", external_references=("REF1", "REF2"))
-    c2 = create_case_facts(case_id="c2", external_references=())
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("REF1", "REF2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_external_ref_count_map([c1, c2]) == {"c1": 2, "c2": 0}
+
+
+def test_filter_matches_by_institution_ids():
+    m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="exact")
+    m2 = ResolutionMatch(institution_id="i2", score=0.7, reason="fuzzy")
+    m3 = ResolutionMatch(institution_id="i3", score=0.5, reason="alias")
+    assert [m.institution_id for m in filter_matches_by_institution_ids([m1, m2, m3], {"i1", "i3"})] == ["i1", "i3"]
