@@ -992,3 +992,11 @@ def is_valid_non_empty_tuple(value: object) -> bool:
 def is_valid_non_empty_set(value: object) -> bool:
     """Return True if value is a set with at least one element."""
     return isinstance(value, set) and len(value) > 0
+
+
+def mask_token_tail(token: str, visible: int = 4) -> str:
+    """Mask all but the last visible characters of a token string."""
+    cleaned = token.strip()
+    if len(cleaned) <= visible:
+        return "*" * len(cleaned)
+    return ("*" * (len(cleaned) - visible)) + cleaned[-visible:]
