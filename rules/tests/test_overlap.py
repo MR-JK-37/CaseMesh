@@ -2442,3 +2442,11 @@ def test_filter_candidates_by_state_prefix():
     c3 = InstitutionCandidate(institution_id="i3", name="C", state="Tamil Nadu")
     assert [c.institution_id for c in filter_candidates_by_state_prefix([c1, c2, c3], "ka")] == ["i1"]
     assert filter_candidates_by_state_prefix([c1], "") == []
+
+
+def test_has_all_candidates_permanent_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="P1")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id="")
+    assert has_all_candidates_permanent_id([c1]) is True
+    assert has_all_candidates_permanent_id([c1, c2]) is False
+    assert has_all_candidates_permanent_id([]) is False
