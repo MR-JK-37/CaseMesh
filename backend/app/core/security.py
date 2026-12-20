@@ -1000,3 +1000,9 @@ def mask_token_tail(token: str, visible: int = 4) -> str:
     if len(cleaned) <= visible:
         return "*" * len(cleaned)
     return ("*" * (len(cleaned) - visible)) + cleaned[-visible:]
+
+
+def is_valid_iso_currency_code(code: str) -> bool:
+    """Return True if code is a 3-letter uppercase alphabetic ISO 4217 currency code."""
+    cleaned = code.strip()
+    return len(cleaned) == 3 and cleaned.isalpha() and cleaned.isupper()
