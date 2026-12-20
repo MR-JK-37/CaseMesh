@@ -987,3 +987,8 @@ def normalize_header_name(name: str) -> str:
 def is_valid_non_empty_tuple(value: object) -> bool:
     """Return True if value is a tuple with at least one item."""
     return isinstance(value, tuple) and len(value) > 0
+
+
+def is_valid_non_empty_set(value: object) -> bool:
+    """Return True if value is a set with at least one element."""
+    return isinstance(value, set) and len(value) > 0
