@@ -2434,3 +2434,11 @@ def test_get_candidate_names_set():
     c2 = InstitutionCandidate(institution_id="i2", name="  Beta Inst  ", permanent_id="P2")
     assert get_candidate_names_set([c1, c2]) == {"Alpha Inst", "Beta Inst"}
     assert get_candidate_names_set([]) == set()
+
+
+def test_filter_candidates_by_state_prefix():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state="Kerala")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", state="Tamil Nadu")
+    assert [c.institution_id for c in filter_candidates_by_state_prefix([c1, c2, c3], "ka")] == ["i1"]
+    assert filter_candidates_by_state_prefix([c1], "") == []
