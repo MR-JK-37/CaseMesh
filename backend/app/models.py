@@ -1113,6 +1113,11 @@ def is_valid_digest_recipient_scope(scope: str | None) -> bool:
     return scope in DIGEST_RECIPIENT_SCOPES
 
 
+def get_all_digest_recipient_scopes() -> tuple[str, ...]:
+    """Return all supported digest notification recipient scopes."""
+    return DIGEST_RECIPIENT_SCOPES
+
+
 
 
 
