@@ -938,3 +938,8 @@ def get_roles_with_action(action: str) -> tuple[str, ...]:
 def can_manage_bureaus_or_users(role: str) -> bool:
     """Return True if role can manage bureaus or create/update users."""
     return can_any(role, ("bureau:manage", "user:create", "user:update_role"))
+
+
+def can_manage_institutions_or_aliases(role: str) -> bool:
+    """Return True if role can import institutions or manage institution aliases."""
+    return can_any(role, ("institution:import", "institution:alias_manage"))
