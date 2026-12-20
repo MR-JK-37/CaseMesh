@@ -2458,3 +2458,11 @@ def test_has_all_candidates_state():
     assert has_all_candidates_state([c1]) is True
     assert has_all_candidates_state([c1, c2]) is False
     assert has_all_candidates_state([]) is False
+
+
+def test_has_all_candidates_district():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district="")
+    assert has_all_candidates_district([c1]) is True
+    assert has_all_candidates_district([c1, c2]) is False
+    assert has_all_candidates_district([]) is False
