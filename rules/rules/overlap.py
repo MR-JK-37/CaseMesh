@@ -2278,3 +2278,11 @@ def has_all_candidates_district(
 ) -> bool:
     """Return True if candidates is non-empty and every candidate has a non-empty district."""
     return bool(candidates) and all(c.district is not None and bool(c.district.strip()) for c in candidates)
+
+
+def count_cases_with_description_prefix(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    prefix: str,
+) -> int:
+    """Count cases whose description starts with the given case-insensitive prefix."""
+    return len(filter_cases_by_description_prefix(cases, prefix))
