@@ -74,6 +74,7 @@
   "common.queued": "Queued",
   "common.running": "Running",
   "common.paused": "Paused",
+  "common.archived": "Archived",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
