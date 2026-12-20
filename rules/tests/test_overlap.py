@@ -2466,3 +2466,11 @@ def test_has_all_candidates_district():
     assert has_all_candidates_district([c1]) is True
     assert has_all_candidates_district([c1, c2]) is False
     assert has_all_candidates_district([]) is False
+
+
+def test_count_cases_with_description_prefix():
+    c1 = create_case_facts(case_id="c1", description="Delay in scholarship")
+    c2 = create_case_facts(case_id="c2", description="Delay in verification")
+    c3 = create_case_facts(case_id="c3", description="Fee refund issue")
+    assert count_cases_with_description_prefix([c1, c2, c3], "delay") == 2
+    assert count_cases_with_description_prefix([c1, c2], "") == 0
