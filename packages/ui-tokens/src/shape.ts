@@ -549,3 +549,7 @@ export function getButtonRadius(): number {
 export function getPillRadius(): number {
   return radius.pill;
 }
+
+export function getBadgeRadius(): number {
+  return radius.badge;
+}
