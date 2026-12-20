@@ -2427,3 +2427,10 @@ def test_get_distinct_candidate_permanent_ids():
     c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=None)
     assert get_distinct_candidate_permanent_ids([c1, c2, c3, c1]) == ("1-100", "1-200")
     assert get_distinct_candidate_permanent_ids([]) == ()
+
+
+def test_get_candidate_names_set():
+    c1 = InstitutionCandidate(institution_id="i1", name="Alpha Inst", permanent_id="P1")
+    c2 = InstitutionCandidate(institution_id="i2", name="  Beta Inst  ", permanent_id="P2")
+    assert get_candidate_names_set([c1, c2]) == {"Alpha Inst", "Beta Inst"}
+    assert get_candidate_names_set([]) == set()
