@@ -2450,3 +2450,11 @@ def test_has_all_candidates_permanent_id():
     assert has_all_candidates_permanent_id([c1]) is True
     assert has_all_candidates_permanent_id([c1, c2]) is False
     assert has_all_candidates_permanent_id([]) is False
+
+
+def test_has_all_candidates_state():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Delhi")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=None)
+    assert has_all_candidates_state([c1]) is True
+    assert has_all_candidates_state([c1, c2]) is False
+    assert has_all_candidates_state([]) is False
