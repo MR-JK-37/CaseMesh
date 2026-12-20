@@ -2293,3 +2293,12 @@ def get_case_external_ref_count_map(
 ) -> dict[str, int]:
     """Return mapping of case_id to number of external references for each case."""
     return {c.case_id: len(c.external_references) for c in cases}
+
+
+def filter_matches_by_institution_ids(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    institution_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[ResolutionMatch]:
+    """Filter resolution matches keeping only those whose institution_id is in institution_ids."""
+    id_set = set(institution_ids)
+    return [m for m in matches if m.institution_id in id_set]
