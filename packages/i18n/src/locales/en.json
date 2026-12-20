@@ -73,6 +73,7 @@
   "common.cancelled": "Cancelled",
   "common.queued": "Queued",
   "common.running": "Running",
+  "common.paused": "Paused",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
