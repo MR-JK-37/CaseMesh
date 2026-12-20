@@ -541,3 +541,7 @@ export function getTileRadius(): number {
 export function getInputRadius(): number {
   return radius.input;
 }
+
+export function getButtonRadius(): number {
+  return radius.button;
+}
