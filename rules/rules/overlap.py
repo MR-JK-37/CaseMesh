@@ -2239,3 +2239,10 @@ def get_distinct_candidate_permanent_ids(
 ) -> tuple[str, ...]:
     """Return sorted tuple of distinct trimmed non-empty permanent IDs across candidates."""
     return tuple(sorted({c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()}))
+
+
+def get_candidate_names_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty candidate names."""
+    return {c.name.strip() for c in candidates if c.name and c.name.strip()}
