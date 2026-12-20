@@ -73,6 +73,7 @@
   "common.cancelled": "रद्द",
   "common.queued": "कतारबद्ध",
   "common.running": "चल रहा है",
+  "common.paused": "रोका गया",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
