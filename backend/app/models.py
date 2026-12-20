@@ -1118,6 +1118,18 @@ def get_all_digest_recipient_scopes() -> tuple[str, ...]:
     return DIGEST_RECIPIENT_SCOPES
 
 
+AUDIT_RETENTION_TIERS = (
+    "standard_1y",
+    "regulatory_5y",
+    "permanent",
+)
+
+
+def is_valid_audit_retention_tier(tier: str | None) -> bool:
+    """Return True if tier matches supported audit log retention classifications."""
+    return tier in AUDIT_RETENTION_TIERS
+
+
 
 
 
