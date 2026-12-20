@@ -2257,3 +2257,10 @@ def filter_candidates_by_state_prefix(
     if not norm:
         return []
     return [c for c in candidates if c.state and c.state.strip().lower().startswith(norm)]
+
+
+def has_all_candidates_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if candidates is non-empty and every candidate has a non-empty permanent_id."""
+    return bool(candidates) and all(c.permanent_id is not None and bool(c.permanent_id.strip()) for c in candidates)
