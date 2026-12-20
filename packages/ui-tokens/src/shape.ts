@@ -533,3 +533,7 @@ export function getHighlightFadeDuration(): number {
 export function getCardRadius(): number {
   return radius.card;
 }
+
+export function getTileRadius(): number {
+  return radius.tile;
+}
