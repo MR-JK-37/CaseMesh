@@ -919,3 +919,12 @@ def get_roles_with_self_scope() -> tuple[str, ...]:
 def can_create_or_update_users(role: str) -> bool:
     """Return True if role can create users or update user roles."""
     return can_any(role, ("user:create", "user:update_role"))
+
+
+def get_roles_without_global_scope() -> tuple[str, ...]:
+    """Return all roles that have no Scope.ALL actions."""
+    return tuple(
+        role
+        for role in ROLES
+        if all(scope != Scope.ALL for scope in ROLE_PERMISSIONS.get(role, {}).values())
+    )
