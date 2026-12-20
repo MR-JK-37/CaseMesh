@@ -545,3 +545,7 @@ export function getInputRadius(): number {
 export function getButtonRadius(): number {
   return radius.button;
 }
+
+export function getPillRadius(): number {
+  return radius.pill;
+}
