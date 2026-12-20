@@ -2264,3 +2264,10 @@ def has_all_candidates_permanent_id(
 ) -> bool:
     """Return True if candidates is non-empty and every candidate has a non-empty permanent_id."""
     return bool(candidates) and all(c.permanent_id is not None and bool(c.permanent_id.strip()) for c in candidates)
+
+
+def has_all_candidates_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if candidates is non-empty and every candidate has a non-empty state."""
+    return bool(candidates) and all(c.state is not None and bool(c.state.strip()) for c in candidates)
