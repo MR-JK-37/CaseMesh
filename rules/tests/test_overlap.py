@@ -2474,3 +2474,9 @@ def test_count_cases_with_description_prefix():
     c3 = create_case_facts(case_id="c3", description="Fee refund issue")
     assert count_cases_with_description_prefix([c1, c2, c3], "delay") == 2
     assert count_cases_with_description_prefix([c1, c2], "") == 0
+
+
+def test_get_case_external_ref_count_map():
+    c1 = create_case_facts(case_id="c1", external_references=("REF1", "REF2"))
+    c2 = create_case_facts(case_id="c2", external_references=())
+    assert get_case_external_ref_count_map([c1, c2]) == {"c1": 2, "c2": 0}
