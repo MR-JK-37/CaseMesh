@@ -1130,6 +1130,11 @@ def is_valid_audit_retention_tier(tier: str | None) -> bool:
     return tier in AUDIT_RETENTION_TIERS
 
 
+def get_all_audit_retention_tiers() -> tuple[str, ...]:
+    """Return all supported audit log retention tiers."""
+    return AUDIT_RETENTION_TIERS
+
+
 
 
 
