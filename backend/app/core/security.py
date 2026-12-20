@@ -982,3 +982,8 @@ def is_valid_semver_major_minor(version: str) -> bool:
 def normalize_header_name(name: str) -> str:
     """Normalize an HTTP header name to lowercase trimmed form."""
     return name.strip().lower()
+
+
+def is_valid_non_empty_tuple(value: object) -> bool:
+    """Return True if value is a tuple with at least one item."""
+    return isinstance(value, tuple) and len(value) > 0
