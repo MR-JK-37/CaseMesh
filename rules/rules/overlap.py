@@ -2286,3 +2286,10 @@ def count_cases_with_description_prefix(
 ) -> int:
     """Count cases whose description starts with the given case-insensitive prefix."""
     return len(filter_cases_by_description_prefix(cases, prefix))
+
+
+def get_case_external_ref_count_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping of case_id to number of external references for each case."""
+    return {c.case_id: len(c.external_references) for c in cases}
