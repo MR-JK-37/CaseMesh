@@ -553,3 +553,7 @@ export function getPillRadius(): number {
 export function getBadgeRadius(): number {
   return radius.badge;
 }
+
+export function getSoftElevation(): string {
+  return elevation.soft;
+}
