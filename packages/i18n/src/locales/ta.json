@@ -75,6 +75,7 @@
   "common.running": "இயங்குகிறது",
   "common.paused": "இடைநிறுத்தப்பட்டது",
   "common.archived": "காப்பகப்படுத்தப்பட்டது",
+  "common.retrying": "மீண்டும் முயற்சிக்கிறது",
   "common.status": "நிலை",
   "common.view": "பார்",
   "common.edit": "திருத்து",
