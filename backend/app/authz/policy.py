@@ -948,3 +948,8 @@ def can_manage_institutions_or_aliases(role: str) -> bool:
 def can_list_or_read_institutions(role: str) -> bool:
     """Return True if role can list or read institutions."""
     return can_any(role, ("institution:list", "institution:read"))
+
+
+def can_list_or_read_users(role: str) -> bool:
+    """Return True if role can list or read users."""
+    return can_any(role, ("user:list", "user:read"))
