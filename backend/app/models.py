@@ -1135,6 +1135,18 @@ def get_all_audit_retention_tiers() -> tuple[str, ...]:
     return AUDIT_RETENTION_TIERS
 
 
+NOTIFICATION_CHANNEL_PRIORITIES = (
+    "immediate",
+    "batched",
+    "digest_only",
+)
+
+
+def is_valid_notification_channel_priority(priority: str | None) -> bool:
+    """Return True if priority matches supported notification channel delivery priorities."""
+    return priority in NOTIFICATION_CHANNEL_PRIORITIES
+
+
 
 
 
