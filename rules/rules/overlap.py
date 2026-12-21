@@ -2314,3 +2314,14 @@ def get_candidate_permanent_id_count_map(
             pid = c.permanent_id.strip()
             counts[pid] = counts.get(pid, 0) + 1
     return counts
+
+
+def filter_candidates_by_district_prefix(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    prefix: str,
+) -> list[InstitutionCandidate]:
+    """Filter candidates whose district starts with the given case-insensitive prefix."""
+    norm = prefix.strip().lower()
+    if not norm:
+        return []
+    return [c for c in candidates if c.district and c.district.strip().lower().startswith(norm)]
