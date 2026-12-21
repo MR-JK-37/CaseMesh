@@ -75,6 +75,7 @@
   "common.running": "Running",
   "common.paused": "Paused",
   "common.archived": "Archived",
+  "common.retrying": "Retrying",
   "common.status": "Status",
   "common.view": "View",
   "common.edit": "Edit",
