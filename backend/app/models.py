@@ -1147,6 +1147,11 @@ def is_valid_notification_channel_priority(priority: str | None) -> bool:
     return priority in NOTIFICATION_CHANNEL_PRIORITIES
 
 
+def get_all_notification_channel_priorities() -> tuple[str, ...]:
+    """Return all supported notification channel delivery priorities."""
+    return NOTIFICATION_CHANNEL_PRIORITIES
+
+
 
 
 
