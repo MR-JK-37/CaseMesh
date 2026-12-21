@@ -569,3 +569,7 @@ export function getHoverElevation(): string {
 export function getMobileGutter(): number {
   return spacing.gutter.mobile;
 }
+
+export function getDesktopGutter(): number {
+  return spacing.gutter.desktop;
+}
