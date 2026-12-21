@@ -1022,3 +1022,13 @@ def is_valid_iso_country_code(code: str) -> bool:
     """Return True if code is a 2-letter uppercase alphabetic ISO 3166-1 alpha-2 country code."""
     cleaned = code.strip()
     return len(cleaned) == 2 and cleaned.isalpha() and cleaned.isupper()
+
+
+def mask_email_domain(email: str) -> str:
+    """Mask the domain portion of an email address while keeping local part."""
+    if "@" not in email:
+        return "***"
+    local, domain = email.split("@", 1)
+    if not domain:
+        return f"{local}@***"
+    return f"{local}@{domain[0]}***"
