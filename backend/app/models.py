@@ -1165,6 +1165,11 @@ def is_valid_data_classification_level(level: str | None) -> bool:
     return level in DATA_CLASSIFICATION_LEVELS
 
 
+def get_all_data_classification_levels() -> tuple[str, ...]:
+    """Return all supported data classification tiers."""
+    return DATA_CLASSIFICATION_LEVELS
+
+
 
 
 
