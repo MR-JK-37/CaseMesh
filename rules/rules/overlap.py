@@ -2339,3 +2339,10 @@ def get_distinct_case_matter_types_tuple(
 ) -> tuple[str, ...]:
     """Return sorted tuple of distinct trimmed non-empty matter_type values across cases."""
     return tuple(sorted({c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()}))
+
+
+def get_match_scores_set(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> set[float]:
+    """Return set of distinct match scores across matches."""
+    return {m.score for m in matches}
