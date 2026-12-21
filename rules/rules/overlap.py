@@ -2302,3 +2302,15 @@ def filter_matches_by_institution_ids(
     """Filter resolution matches keeping only those whose institution_id is in institution_ids."""
     id_set = set(institution_ids)
     return [m for m in matches if m.institution_id in id_set]
+
+
+def get_candidate_permanent_id_count_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed permanent_id to number of candidates with that ID."""
+    counts: dict[str, int] = {}
+    for c in candidates:
+        if c.permanent_id and c.permanent_id.strip():
+            pid = c.permanent_id.strip()
+            counts[pid] = counts.get(pid, 0) + 1
+    return counts
