@@ -1011,3 +1011,8 @@ def is_valid_iso_currency_code(code: str) -> bool:
 def is_valid_non_empty_frozenset(value: object) -> bool:
     """Return True if value is a frozenset with at least one element."""
     return isinstance(value, frozenset) and len(value) > 0
+
+
+def normalize_whitespace_collapsed(value: str) -> str:
+    """Collapse consecutive whitespace characters to single spaces and trim ends."""
+    return " ".join(value.split())
