@@ -2325,3 +2325,10 @@ def filter_candidates_by_district_prefix(
     if not norm:
         return []
     return [c for c in candidates if c.district and c.district.strip().lower().startswith(norm)]
+
+
+def has_all_cases_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> bool:
+    """Return True if cases is non-empty and every case has a non-empty bureau_id."""
+    return bool(cases) and all(bool(c.bureau_id and c.bureau_id.strip()) for c in cases)
