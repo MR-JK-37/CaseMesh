@@ -1152,6 +1152,19 @@ def get_all_notification_channel_priorities() -> tuple[str, ...]:
     return NOTIFICATION_CHANNEL_PRIORITIES
 
 
+DATA_CLASSIFICATION_LEVELS = (
+    "public",
+    "internal",
+    "confidential",
+    "restricted",
+)
+
+
+def is_valid_data_classification_level(level: str | None) -> bool:
+    """Return True if level matches supported data classification tiers."""
+    return level in DATA_CLASSIFICATION_LEVELS
+
+
 
 
 
