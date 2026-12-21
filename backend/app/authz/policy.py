@@ -953,3 +953,8 @@ def can_list_or_read_institutions(role: str) -> bool:
 def can_list_or_read_users(role: str) -> bool:
     """Return True if role can list or read users."""
     return can_any(role, ("user:list", "user:read"))
+
+
+def can_list_bureaus_or_regions(role: str) -> bool:
+    """Return True if role can list bureaus or regions."""
+    return can_any(role, ("bureau:list", "region:list"))
