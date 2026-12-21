@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_match_scores_set,
     get_distinct_case_matter_types_tuple,
     has_all_cases_bureau,
     filter_candidates_by_district_prefix,
@@ -2530,3 +2531,10 @@ def test_get_distinct_case_matter_types_tuple():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="fee_refund", external_refs=(), description=None, received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_distinct_case_matter_types_tuple([c1, c2, c1]) == ("admission", "fee_refund")
+
+
+def test_get_match_scores_set():
+    m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="exact")
+    m2 = ResolutionMatch(institution_id="i2", score=0.9, reason="alias")
+    m3 = ResolutionMatch(institution_id="i3", score=0.5, reason="fuzzy")
+    assert get_match_scores_set([m1, m2, m3]) == {0.9, 0.5}
