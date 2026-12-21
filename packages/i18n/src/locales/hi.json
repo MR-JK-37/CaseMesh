@@ -75,6 +75,7 @@
   "common.running": "चल रहा है",
   "common.paused": "रोका गया",
   "common.archived": "संग्रहीत",
+  "common.retrying": "पुनः प्रयास कर रहा है",
   "common.status": "स्थिति",
   "common.view": "देखें",
   "common.edit": "संपादित करें",
