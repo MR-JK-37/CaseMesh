@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_distinct_case_matter_types_tuple,
     has_all_cases_bureau,
     filter_candidates_by_district_prefix,
     get_candidate_permanent_id_count_map,
@@ -2522,3 +2523,10 @@ def test_has_all_cases_bureau():
     assert has_all_cases_bureau([c1]) is True
     assert has_all_cases_bureau([c1, c2]) is False
     assert has_all_cases_bureau([]) is False
+
+
+def test_get_distinct_case_matter_types_tuple():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="fee_refund", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_distinct_case_matter_types_tuple([c1, c2, c1]) == ("admission", "fee_refund")
