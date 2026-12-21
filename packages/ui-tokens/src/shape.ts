@@ -565,3 +565,7 @@ export function getTightElevation(): string {
 export function getHoverElevation(): string {
   return elevation.hover;
 }
+
+export function getMobileGutter(): number {
+  return spacing.gutter.mobile;
+}
