@@ -1016,3 +1016,9 @@ def is_valid_non_empty_frozenset(value: object) -> bool:
 def normalize_whitespace_collapsed(value: str) -> str:
     """Collapse consecutive whitespace characters to single spaces and trim ends."""
     return " ".join(value.split())
+
+
+def is_valid_iso_country_code(code: str) -> bool:
+    """Return True if code is a 2-letter uppercase alphabetic ISO 3166-1 alpha-2 country code."""
+    cleaned = code.strip()
+    return len(cleaned) == 2 and cleaned.isalpha() and cleaned.isupper()
