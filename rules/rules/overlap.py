@@ -2346,3 +2346,11 @@ def get_match_scores_set(
 ) -> set[float]:
     """Return set of distinct match scores across matches."""
     return {m.score for m in matches}
+
+
+def filter_matches_above_or_equal_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches keeping those with score >= min_score."""
+    return [m for m in matches if m.score >= min_score]
