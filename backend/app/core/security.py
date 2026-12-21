@@ -1006,3 +1006,8 @@ def is_valid_iso_currency_code(code: str) -> bool:
     """Return True if code is a 3-letter uppercase alphabetic ISO 4217 currency code."""
     cleaned = code.strip()
     return len(cleaned) == 3 and cleaned.isalpha() and cleaned.isupper()
+
+
+def is_valid_non_empty_frozenset(value: object) -> bool:
+    """Return True if value is a frozenset with at least one element."""
+    return isinstance(value, frozenset) and len(value) > 0
