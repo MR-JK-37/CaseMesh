@@ -2332,3 +2332,10 @@ def has_all_cases_bureau(
 ) -> bool:
     """Return True if cases is non-empty and every case has a non-empty bureau_id."""
     return bool(cases) and all(bool(c.bureau_id and c.bureau_id.strip()) for c in cases)
+
+
+def get_distinct_case_matter_types_tuple(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> tuple[str, ...]:
+    """Return sorted tuple of distinct trimmed non-empty matter_type values across cases."""
+    return tuple(sorted({c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()}))
