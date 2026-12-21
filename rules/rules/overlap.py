@@ -2362,3 +2362,10 @@ def count_matches_above_or_equal_score(
 ) -> int:
     """Count resolution matches with score >= min_score."""
     return len(filter_matches_above_or_equal_score(matches, min_score))
+
+
+def get_case_ids_set(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty case_id values across cases."""
+    return {c.case_id.strip() for c in cases if c.case_id and c.case_id.strip()}
