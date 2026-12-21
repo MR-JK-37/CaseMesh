@@ -958,3 +958,8 @@ def can_list_or_read_users(role: str) -> bool:
 def can_list_bureaus_or_regions(role: str) -> bool:
     """Return True if role can list bureaus or regions."""
     return can_any(role, ("bureau:list", "region:list"))
+
+
+def get_roles_with_audit_read() -> tuple[str, ...]:
+    """Return all roles permitted to read audit logs."""
+    return get_roles_with_action("audit:read")
