@@ -561,3 +561,7 @@ export function getSoftElevation(): string {
 export function getTightElevation(): string {
   return elevation.tight;
 }
+
+export function getHoverElevation(): string {
+  return elevation.hover;
+}
