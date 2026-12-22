@@ -2407,3 +2407,10 @@ def get_distinct_match_reasons_tuple(
 ) -> tuple[str, ...]:
     """Return sorted tuple of distinct trimmed non-empty match reasons."""
     return tuple(sorted({m.reason.strip() for m in matches if m.reason and m.reason.strip()}))
+
+
+def get_case_bureau_ids_set(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty bureau_id values across cases."""
+    return {c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()}
