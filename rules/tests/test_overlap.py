@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    filter_candidates_by_name_contains,
     get_candidate_institution_id_count_map,
     get_case_ids_set,
     count_matches_above_or_equal_score,
@@ -2569,3 +2570,10 @@ def test_get_candidate_institution_id_count_map():
     c2 = InstitutionCandidate(institution_id=" i1 ", name="B")
     c3 = InstitutionCandidate(institution_id="i2", name="C")
     assert get_candidate_institution_id_count_map([c1, c2, c3]) == {"i1": 2, "i2": 1}
+
+
+def test_filter_candidates_by_name_contains():
+    c1 = InstitutionCandidate(institution_id="i1", name="National Institute")
+    c2 = InstitutionCandidate(institution_id="i2", name="State College")
+    assert [c.institution_id for c in filter_candidates_by_name_contains([c1, c2], "INSTITUTE")] == ["i1"]
+    assert filter_candidates_by_name_contains([c1], " ") == []
