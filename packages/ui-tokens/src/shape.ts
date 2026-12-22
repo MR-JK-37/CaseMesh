@@ -589,3 +589,7 @@ export function getToastZIndex(): number {
 export function getTooltipZIndex(): number {
   return zIndex.tooltip;
 }
+
+export function getHeaderZIndex(): number {
+  return zIndex.header;
+}
