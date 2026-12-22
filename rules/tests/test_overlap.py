@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_all_matches_above_or_equal_score,
     filter_candidates_by_name_contains,
     get_candidate_institution_id_count_map,
     get_case_ids_set,
@@ -2577,3 +2578,11 @@ def test_filter_candidates_by_name_contains():
     c2 = InstitutionCandidate(institution_id="i2", name="State College")
     assert [c.institution_id for c in filter_candidates_by_name_contains([c1, c2], "INSTITUTE")] == ["i1"]
     assert filter_candidates_by_name_contains([c1], " ") == []
+
+
+def test_has_all_matches_above_or_equal_score():
+    m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="exact")
+    m2 = ResolutionMatch(institution_id="i2", score=0.7, reason="fuzzy")
+    assert has_all_matches_above_or_equal_score([m1, m2], 0.7) is True
+    assert has_all_matches_above_or_equal_score([m1, m2], 0.8) is False
+    assert has_all_matches_above_or_equal_score([], 0.5) is False
