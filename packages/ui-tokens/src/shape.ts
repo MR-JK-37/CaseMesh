@@ -577,3 +577,7 @@ export function getDesktopGutter(): number {
 export function getTabletGutter(): number {
   return spacing.gutter.tablet;
 }
+
+export function getModalZIndex(): number {
+  return zIndex.modal;
+}
