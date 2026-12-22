@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_case_bureau_ids_set,
     get_distinct_match_reasons_tuple,
     has_all_matches_above_or_equal_score,
     filter_candidates_by_name_contains,
@@ -2593,3 +2594,10 @@ def test_get_distinct_match_reasons_tuple():
     m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="fuzzy")
     m2 = ResolutionMatch(institution_id="i2", score=0.8, reason="exact")
     assert get_distinct_match_reasons_tuple([m1, m2, m1]) == ("exact", "fuzzy")
+
+
+def test_get_case_bureau_ids_set():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id=" b2 ", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_bureau_ids_set([c1, c2]) == {"b1", "b2"}
