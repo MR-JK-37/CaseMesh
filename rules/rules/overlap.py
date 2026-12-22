@@ -2414,3 +2414,14 @@ def get_case_bureau_ids_set(
 ) -> set[str]:
     """Return set of trimmed non-empty bureau_id values across cases."""
     return {c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()}
+
+
+def filter_cases_by_description_suffix(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    suffix: str,
+) -> list[CaseFacts]:
+    """Filter cases whose description ends with the given case-insensitive suffix."""
+    norm = suffix.strip().lower()
+    if not norm:
+        return []
+    return [c for c in cases if c.description and c.description.strip().lower().endswith(norm)]
