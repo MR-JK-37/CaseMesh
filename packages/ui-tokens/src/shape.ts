@@ -585,3 +585,7 @@ export function getModalZIndex(): number {
 export function getToastZIndex(): number {
   return zIndex.toast;
 }
+
+export function getTooltipZIndex(): number {
+  return zIndex.tooltip;
+}
