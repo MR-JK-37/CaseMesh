@@ -2425,3 +2425,11 @@ def filter_cases_by_description_suffix(
     if not norm:
         return []
     return [c for c in cases if c.description and c.description.strip().lower().endswith(norm)]
+
+
+def count_cases_with_description_suffix(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    suffix: str,
+) -> int:
+    """Count cases whose description ends with the given case-insensitive suffix."""
+    return len(filter_cases_by_description_suffix(cases, suffix))
