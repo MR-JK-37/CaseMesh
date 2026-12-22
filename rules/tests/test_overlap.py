@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    filter_cases_by_description_suffix,
     get_case_bureau_ids_set,
     get_distinct_match_reasons_tuple,
     has_all_matches_above_or_equal_score,
@@ -2601,3 +2602,11 @@ def test_get_case_bureau_ids_set():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id=" b2 ", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert get_case_bureau_ids_set([c1, c2]) == {"b1", "b2"}
+
+
+def test_filter_cases_by_description_suffix():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Fee refund pending", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="Hostel issue", received_at=now)
+    assert filter_cases_by_description_suffix([c1, c2], "PENDING") == [c1]
+    assert filter_cases_by_description_suffix([c1], "") == []
