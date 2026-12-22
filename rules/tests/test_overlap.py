@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_match_institution_ids_set,
     count_cases_with_description_suffix,
     filter_cases_by_description_suffix,
     get_case_bureau_ids_set,
@@ -2618,3 +2619,9 @@ def test_count_cases_with_description_suffix():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Fee refund pending", received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="Approval pending", received_at=now)
     assert count_cases_with_description_suffix([c1, c2], "pending") == 2
+
+
+def test_get_match_institution_ids_set():
+    m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="exact")
+    m2 = ResolutionMatch(institution_id=" i2 ", score=0.8, reason="alias")
+    assert get_match_institution_ids_set([m1, m2]) == {"i1", "i2"}
