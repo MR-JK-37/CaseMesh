@@ -968,3 +968,8 @@ def get_roles_with_audit_read() -> tuple[str, ...]:
 def get_roles_with_case_register() -> tuple[str, ...]:
     """Return all roles permitted to register cases."""
     return get_roles_with_action("case:register")
+
+
+def get_roles_with_case_dispose() -> tuple[str, ...]:
+    """Return all roles permitted to dispose cases."""
+    return get_roles_with_action("case:dispose")
