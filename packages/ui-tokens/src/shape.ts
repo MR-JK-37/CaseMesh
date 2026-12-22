@@ -573,3 +573,7 @@ export function getMobileGutter(): number {
 export function getDesktopGutter(): number {
   return spacing.gutter.desktop;
 }
+
+export function getTabletGutter(): number {
+  return spacing.gutter.tablet;
+}
