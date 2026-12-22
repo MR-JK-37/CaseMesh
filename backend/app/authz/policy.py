@@ -963,3 +963,8 @@ def can_list_bureaus_or_regions(role: str) -> bool:
 def get_roles_with_audit_read() -> tuple[str, ...]:
     """Return all roles permitted to read audit logs."""
     return get_roles_with_action("audit:read")
+
+
+def get_roles_with_case_register() -> tuple[str, ...]:
+    """Return all roles permitted to register cases."""
+    return get_roles_with_action("case:register")
