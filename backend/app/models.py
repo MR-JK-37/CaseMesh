@@ -1170,6 +1170,19 @@ def get_all_data_classification_levels() -> tuple[str, ...]:
     return DATA_CLASSIFICATION_LEVELS
 
 
+WORKFLOW_TRIGGER_TYPES = (
+    "manual",
+    "scheduled",
+    "webhook",
+    "event_driven",
+)
+
+
+def is_valid_workflow_trigger_type(trigger_type: str | None) -> bool:
+    """Return True if trigger_type matches supported workflow trigger mechanisms."""
+    return trigger_type in WORKFLOW_TRIGGER_TYPES
+
+
 
 
 
