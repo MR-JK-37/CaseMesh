@@ -2381,3 +2381,14 @@ def get_candidate_institution_id_count_map(
             iid = c.institution_id.strip()
             counts[iid] = counts.get(iid, 0) + 1
     return counts
+
+
+def filter_candidates_by_name_contains(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    substring: str,
+) -> list[InstitutionCandidate]:
+    """Filter candidates whose name contains the given case-insensitive substring."""
+    norm = substring.strip().lower()
+    if not norm:
+        return []
+    return [c for c in candidates if c.name and norm in c.name.lower()]
