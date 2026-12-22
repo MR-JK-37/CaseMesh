@@ -1032,3 +1032,8 @@ def mask_email_domain(email: str) -> str:
     if not domain:
         return f"{local}@***"
     return f"{local}@{domain[0]}***"
+
+
+def is_valid_non_empty_bytes(value: object) -> bool:
+    """Return True if value is a bytes object with length > 0."""
+    return isinstance(value, bytes) and len(value) > 0
