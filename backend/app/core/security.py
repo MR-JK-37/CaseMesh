@@ -1042,3 +1042,8 @@ def is_valid_non_empty_bytes(value: object) -> bool:
 def is_valid_positive_float(value: object) -> bool:
     """Return True if value is an int or float (not bool) strictly greater than 0."""
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
+
+
+def is_valid_non_negative_float(value: object) -> bool:
+    """Return True if value is an int or float (not bool) greater than or equal to 0."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
