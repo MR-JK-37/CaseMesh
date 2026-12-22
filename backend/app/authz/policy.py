@@ -978,3 +978,8 @@ def get_roles_with_case_dispose() -> tuple[str, ...]:
 def can_manage_saved_views_or_sessions(role: str) -> bool:
     """Return True if role can manage saved views or list own sessions."""
     return can_any(role, ("view:manage", "session:list_own"))
+
+
+def can_read_or_import_institutions(role: str) -> bool:
+    """Return True if role can read or import institutions."""
+    return can_any(role, ("institution:read", "institution:import"))
