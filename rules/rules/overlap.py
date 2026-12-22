@@ -2433,3 +2433,10 @@ def count_cases_with_description_suffix(
 ) -> int:
     """Count cases whose description ends with the given case-insensitive suffix."""
     return len(filter_cases_by_description_suffix(cases, suffix))
+
+
+def get_match_institution_ids_set(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty institution_id values across matches."""
+    return {m.institution_id.strip() for m in matches if m.institution_id and m.institution_id.strip()}
