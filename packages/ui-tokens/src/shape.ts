@@ -581,3 +581,7 @@ export function getTabletGutter(): number {
 export function getModalZIndex(): number {
   return zIndex.modal;
 }
+
+export function getToastZIndex(): number {
+  return zIndex.toast;
+}
