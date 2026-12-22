@@ -1188,6 +1188,19 @@ def get_all_workflow_trigger_types() -> tuple[str, ...]:
     return WORKFLOW_TRIGGER_TYPES
 
 
+ESCALATION_REASONS = (
+    "sla_breach",
+    "high_severity",
+    "manual_override",
+    "repeated_overlap",
+)
+
+
+def is_valid_escalation_reason(reason: str | None) -> bool:
+    """Return True if reason matches defined case escalation reason codes."""
+    return reason in ESCALATION_REASONS
+
+
 
 
 
