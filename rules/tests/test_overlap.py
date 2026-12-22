@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_distinct_match_reasons_tuple,
     has_all_matches_above_or_equal_score,
     filter_candidates_by_name_contains,
     get_candidate_institution_id_count_map,
@@ -2586,3 +2587,9 @@ def test_has_all_matches_above_or_equal_score():
     assert has_all_matches_above_or_equal_score([m1, m2], 0.7) is True
     assert has_all_matches_above_or_equal_score([m1, m2], 0.8) is False
     assert has_all_matches_above_or_equal_score([], 0.5) is False
+
+
+def test_get_distinct_match_reasons_tuple():
+    m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="fuzzy")
+    m2 = ResolutionMatch(institution_id="i2", score=0.8, reason="exact")
+    assert get_distinct_match_reasons_tuple([m1, m2, m1]) == ("exact", "fuzzy")
