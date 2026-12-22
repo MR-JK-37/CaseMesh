@@ -1201,6 +1201,11 @@ def is_valid_escalation_reason(reason: str | None) -> bool:
     return reason in ESCALATION_REASONS
 
 
+def get_all_escalation_reasons() -> tuple[str, ...]:
+    """Return all defined case escalation reason codes."""
+    return ESCALATION_REASONS
+
+
 
 
 
