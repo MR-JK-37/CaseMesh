@@ -2400,3 +2400,10 @@ def has_all_matches_above_or_equal_score(
 ) -> bool:
     """Return True if matches is non-empty and every match has score >= min_score."""
     return bool(matches) and all(m.score >= min_score for m in matches)
+
+
+def get_distinct_match_reasons_tuple(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[str, ...]:
+    """Return sorted tuple of distinct trimmed non-empty match reasons."""
+    return tuple(sorted({m.reason.strip() for m in matches if m.reason and m.reason.strip()}))
