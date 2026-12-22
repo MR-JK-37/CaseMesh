@@ -2369,3 +2369,15 @@ def get_case_ids_set(
 ) -> set[str]:
     """Return set of trimmed non-empty case_id values across cases."""
     return {c.case_id.strip() for c in cases if c.case_id and c.case_id.strip()}
+
+
+def get_candidate_institution_id_count_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed institution_id to number of candidates with that ID."""
+    counts: dict[str, int] = {}
+    for c in candidates:
+        if c.institution_id and c.institution_id.strip():
+            iid = c.institution_id.strip()
+            counts[iid] = counts.get(iid, 0) + 1
+    return counts
