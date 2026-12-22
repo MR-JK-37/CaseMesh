@@ -2392,3 +2392,11 @@ def filter_candidates_by_name_contains(
     if not norm:
         return []
     return [c for c in candidates if c.name and norm in c.name.lower()]
+
+
+def has_all_matches_above_or_equal_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> bool:
+    """Return True if matches is non-empty and every match has score >= min_score."""
+    return bool(matches) and all(m.score >= min_score for m in matches)
