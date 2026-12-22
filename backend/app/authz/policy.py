@@ -973,3 +973,8 @@ def get_roles_with_case_register() -> tuple[str, ...]:
 def get_roles_with_case_dispose() -> tuple[str, ...]:
     """Return all roles permitted to dispose cases."""
     return get_roles_with_action("case:dispose")
+
+
+def can_manage_saved_views_or_sessions(role: str) -> bool:
+    """Return True if role can manage saved views or list own sessions."""
+    return can_any(role, ("view:manage", "session:list_own"))
