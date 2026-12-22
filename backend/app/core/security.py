@@ -1047,3 +1047,11 @@ def is_valid_positive_float(value: object) -> bool:
 def is_valid_non_negative_float(value: object) -> bool:
     """Return True if value is an int or float (not bool) greater than or equal to 0."""
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
+
+
+def mask_string_keep_ends(value: str, keep: int = 2) -> str:
+    """Mask middle characters of a string while keeping leading and trailing characters."""
+    cleaned = value.strip()
+    if len(cleaned) <= keep * 2:
+        return "*" * len(cleaned)
+    return cleaned[:keep] + ("*" * (len(cleaned) - keep * 2)) + cleaned[-keep:]
