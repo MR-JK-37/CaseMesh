@@ -64,6 +64,7 @@
   "common.enabled": "सक्षम",
   "common.disabled": "अक्षम",
   "common.verified": "सत्यापित",
+  "common.rejected": "अस्वीकृत",
   "common.unverified": "असत्यापित",
   "common.pending": "लंबित",
   "common.completed": "पूर्ण",
