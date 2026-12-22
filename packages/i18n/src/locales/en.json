@@ -65,6 +65,7 @@
   "common.disabled": "Disabled",
   "common.verified": "Verified",
   "common.rejected": "Rejected",
+  "common.approved": "Approved",
   "common.unverified": "Unverified",
   "common.pending": "Pending",
   "common.completed": "Completed",
