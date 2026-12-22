@@ -1183,6 +1183,11 @@ def is_valid_workflow_trigger_type(trigger_type: str | None) -> bool:
     return trigger_type in WORKFLOW_TRIGGER_TYPES
 
 
+def get_all_workflow_trigger_types() -> tuple[str, ...]:
+    """Return all supported workflow trigger mechanisms."""
+    return WORKFLOW_TRIGGER_TYPES
+
+
 
 
 
