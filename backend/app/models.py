@@ -1224,6 +1224,19 @@ def get_all_integration_auth_modes() -> tuple[str, ...]:
     return INTEGRATION_AUTH_MODES
 
 
+EVIDENCE_VERIFICATION_STATES = (
+    "unverified",
+    "pending_review",
+    "verified",
+    "rejected",
+)
+
+
+def is_valid_evidence_verification_state(state: str | None) -> bool:
+    """Return True if state matches supported evidence verification lifecycle states."""
+    return state in EVIDENCE_VERIFICATION_STATES
+
+
 
 
 
