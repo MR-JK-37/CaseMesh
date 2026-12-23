@@ -2454,3 +2454,10 @@ def get_candidate_districts_set(
 ) -> set[str]:
     """Return set of trimmed non-empty candidate district values."""
     return {c.district.strip() for c in candidates if c.district and c.district.strip()}
+
+
+def has_all_matches_exact(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> bool:
+    """Return True if matches is non-empty and every match has reason == 'exact'."""
+    return bool(matches) and all(m.reason == "exact" for m in matches)
