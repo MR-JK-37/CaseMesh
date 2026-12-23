@@ -163,3 +163,7 @@ export function getSurfaceKeys(): SurfaceKey[] {
 export function getAccentColor(): string {
   return brand[600];
 }
+
+export function getCanvasLightColor(): string {
+  return canvas.light;
+}
