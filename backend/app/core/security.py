@@ -1060,3 +1060,8 @@ def mask_string_keep_ends(value: str, keep: int = 2) -> str:
 def is_valid_ascii_printable(value: str) -> bool:
     """Return True if value is non-empty and contains only printable ASCII characters."""
     return bool(value) and all(32 <= ord(ch) <= 126 for ch in value)
+
+
+def strip_prefix_safe(value: str, prefix: str) -> str:
+    """Remove prefix from value if present, returning value unchanged otherwise."""
+    return value[len(prefix):] if prefix and value.startswith(prefix) else value
