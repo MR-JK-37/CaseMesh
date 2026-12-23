@@ -2477,3 +2477,10 @@ def count_matches_below_or_equal_score(
 ) -> int:
     """Count resolution matches with score <= max_score."""
     return len(filter_matches_below_or_equal_score(matches, max_score))
+
+
+def get_case_description_length_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping of case_id to trimmed description character length (0 if None)."""
+    return {c.case_id: len(c.description.strip()) if c.description else 0 for c in cases}
