@@ -1237,6 +1237,11 @@ def is_valid_evidence_verification_state(state: str | None) -> bool:
     return state in EVIDENCE_VERIFICATION_STATES
 
 
+def get_all_evidence_verification_states() -> tuple[str, ...]:
+    """Return all supported evidence verification lifecycle states."""
+    return EVIDENCE_VERIFICATION_STATES
+
+
 
 
 
