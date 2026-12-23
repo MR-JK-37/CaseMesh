@@ -1219,6 +1219,11 @@ def is_valid_integration_auth_mode(mode: str | None) -> bool:
     return mode in INTEGRATION_AUTH_MODES
 
 
+def get_all_integration_auth_modes() -> tuple[str, ...]:
+    """Return all supported external integration authentication modes."""
+    return INTEGRATION_AUTH_MODES
+
+
 
 
 
