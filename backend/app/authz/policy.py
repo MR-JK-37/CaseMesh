@@ -993,3 +993,8 @@ def get_roles_with_case_assign() -> tuple[str, ...]:
 def get_roles_with_case_escalate() -> tuple[str, ...]:
     """Return all roles permitted to escalate cases."""
     return get_roles_with_action("case:escalate")
+
+
+def can_manage_bureaus_and_regions(role: str) -> bool:
+    """Return True if role can manage both bureaus and regions."""
+    return can_all(role, ("bureau:manage", "region:manage"))
