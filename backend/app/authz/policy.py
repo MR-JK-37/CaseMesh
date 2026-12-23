@@ -983,3 +983,8 @@ def can_manage_saved_views_or_sessions(role: str) -> bool:
 def can_read_or_import_institutions(role: str) -> bool:
     """Return True if role can read or import institutions."""
     return can_any(role, ("institution:read", "institution:import"))
+
+
+def get_roles_with_case_assign() -> tuple[str, ...]:
+    """Return all roles permitted to assign cases."""
+    return get_roles_with_action("case:assign")
