@@ -2440,3 +2440,10 @@ def get_match_institution_ids_set(
 ) -> set[str]:
     """Return set of trimmed non-empty institution_id values across matches."""
     return {m.institution_id.strip() for m in matches if m.institution_id and m.institution_id.strip()}
+
+
+def get_candidate_states_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty candidate state values."""
+    return {c.state.strip() for c in candidates if c.state and c.state.strip()}
