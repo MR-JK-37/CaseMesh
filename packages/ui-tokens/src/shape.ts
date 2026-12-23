@@ -597,3 +597,7 @@ export function getHeaderZIndex(): number {
 export function getDropdownZIndex(): number {
   return zIndex.dropdown;
 }
+
+export function getCardZIndex(): number {
+  return zIndex.card;
+}
