@@ -2495,3 +2495,11 @@ def filter_cases_by_description_contains(
     if not norm:
         return []
     return [c for c in cases if c.description and norm in c.description.lower()]
+
+
+def count_cases_with_description_contains(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    substring: str,
+) -> int:
+    """Count cases whose description contains the given case-insensitive substring."""
+    return len(filter_cases_by_description_contains(cases, substring))
