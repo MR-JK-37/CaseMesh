@@ -593,3 +593,7 @@ export function getTooltipZIndex(): number {
 export function getHeaderZIndex(): number {
   return zIndex.header;
 }
+
+export function getDropdownZIndex(): number {
+  return zIndex.dropdown;
+}
