@@ -2447,3 +2447,10 @@ def get_candidate_states_set(
 ) -> set[str]:
     """Return set of trimmed non-empty candidate state values."""
     return {c.state.strip() for c in candidates if c.state and c.state.strip()}
+
+
+def get_candidate_districts_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty candidate district values."""
+    return {c.district.strip() for c in candidates if c.district and c.district.strip()}
