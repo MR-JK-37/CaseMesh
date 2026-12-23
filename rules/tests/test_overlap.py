@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_case_description_length_map,
     count_matches_below_or_equal_score,
     filter_matches_below_or_equal_score,
     has_all_matches_exact,
@@ -2665,3 +2666,10 @@ def test_count_matches_below_or_equal_score():
     m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="exact")
     m2 = ResolutionMatch(institution_id="i2", score=0.7, reason="fuzzy")
     assert count_matches_below_or_equal_score([m1, m2], 0.7) == 1
+
+
+def test_get_case_description_length_map():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=" hello ", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_description_length_map([c1, c2]) == {"c1": 5, "c2": 0}
