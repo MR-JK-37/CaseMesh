@@ -1206,6 +1206,19 @@ def get_all_escalation_reasons() -> tuple[str, ...]:
     return ESCALATION_REASONS
 
 
+INTEGRATION_AUTH_MODES = (
+    "hmac_sha256",
+    "bearer_token",
+    "mutual_tls",
+    "api_key",
+)
+
+
+def is_valid_integration_auth_mode(mode: str | None) -> bool:
+    """Return True if mode matches supported external integration auth mechanisms."""
+    return mode in INTEGRATION_AUTH_MODES
+
+
 
 
 
