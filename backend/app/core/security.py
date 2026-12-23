@@ -1065,3 +1065,8 @@ def is_valid_ascii_printable(value: str) -> bool:
 def strip_prefix_safe(value: str, prefix: str) -> str:
     """Remove prefix from value if present, returning value unchanged otherwise."""
     return value[len(prefix):] if prefix and value.startswith(prefix) else value
+
+
+def strip_suffix_safe(value: str, suffix: str) -> str:
+    """Remove suffix from value if present, returning value unchanged otherwise."""
+    return value[:-len(suffix)] if suffix and value.endswith(suffix) else value
