@@ -998,3 +998,8 @@ def get_roles_with_case_escalate() -> tuple[str, ...]:
 def can_manage_bureaus_and_regions(role: str) -> bool:
     """Return True if role can manage both bureaus and regions."""
     return can_all(role, ("bureau:manage", "region:manage"))
+
+
+def can_read_audit_or_cases(role: str) -> bool:
+    """Return True if role can read audit logs or list cases."""
+    return can_any(role, ("audit:read", "case:list"))
