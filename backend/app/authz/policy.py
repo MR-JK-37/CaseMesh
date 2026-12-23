@@ -988,3 +988,8 @@ def can_read_or_import_institutions(role: str) -> bool:
 def get_roles_with_case_assign() -> tuple[str, ...]:
     """Return all roles permitted to assign cases."""
     return get_roles_with_action("case:assign")
+
+
+def get_roles_with_case_escalate() -> tuple[str, ...]:
+    """Return all roles permitted to escalate cases."""
+    return get_roles_with_action("case:escalate")
