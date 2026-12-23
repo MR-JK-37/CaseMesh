@@ -2484,3 +2484,14 @@ def get_case_description_length_map(
 ) -> dict[str, int]:
     """Return mapping of case_id to trimmed description character length (0 if None)."""
     return {c.case_id: len(c.description.strip()) if c.description else 0 for c in cases}
+
+
+def filter_cases_by_description_contains(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    substring: str,
+) -> list[CaseFacts]:
+    """Filter cases whose description contains the given case-insensitive substring."""
+    norm = substring.strip().lower()
+    if not norm:
+        return []
+    return [c for c in cases if c.description and norm in c.description.lower()]
