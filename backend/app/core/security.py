@@ -1070,3 +1070,10 @@ def strip_prefix_safe(value: str, prefix: str) -> str:
 def strip_suffix_safe(value: str, suffix: str) -> str:
     """Remove suffix from value if present, returning value unchanged otherwise."""
     return value[:-len(suffix)] if suffix and value.endswith(suffix) else value
+
+
+def is_valid_lowercase_slug(slug: str) -> bool:
+    """Return True if slug is non-empty lowercase ASCII letters, digits, or hyphens without leading/trailing hyphens."""
+    return bool(slug) and not slug.startswith("-") and not slug.endswith("-") and all(
+        ("a" <= ch <= "z") or ("0" <= ch <= "9") or ch == "-" for ch in slug
+    )
