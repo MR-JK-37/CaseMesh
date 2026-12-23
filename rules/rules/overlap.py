@@ -2461,3 +2461,11 @@ def has_all_matches_exact(
 ) -> bool:
     """Return True if matches is non-empty and every match has reason == 'exact'."""
     return bool(matches) and all(m.reason == "exact" for m in matches)
+
+
+def filter_matches_below_or_equal_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches keeping those with score <= max_score."""
+    return [m for m in matches if m.score <= max_score]
