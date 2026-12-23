@@ -1055,3 +1055,8 @@ def mask_string_keep_ends(value: str, keep: int = 2) -> str:
     if len(cleaned) <= keep * 2:
         return "*" * len(cleaned)
     return cleaned[:keep] + ("*" * (len(cleaned) - keep * 2)) + cleaned[-keep:]
+
+
+def is_valid_ascii_printable(value: str) -> bool:
+    """Return True if value is non-empty and contains only printable ASCII characters."""
+    return bool(value) and all(32 <= ord(ch) <= 126 for ch in value)
