@@ -2469,3 +2469,11 @@ def filter_matches_below_or_equal_score(
 ) -> list[ResolutionMatch]:
     """Filter resolution matches keeping those with score <= max_score."""
     return [m for m in matches if m.score <= max_score]
+
+
+def count_matches_below_or_equal_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> int:
+    """Count resolution matches with score <= max_score."""
+    return len(filter_matches_below_or_equal_score(matches, max_score))
