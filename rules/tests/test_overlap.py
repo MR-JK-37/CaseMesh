@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_candidate_states_set,
     get_match_institution_ids_set,
     count_cases_with_description_suffix,
     filter_cases_by_description_suffix,
@@ -2625,3 +2626,10 @@ def test_get_match_institution_ids_set():
     m1 = ResolutionMatch(institution_id="i1", score=0.9, reason="exact")
     m2 = ResolutionMatch(institution_id=" i2 ", score=0.8, reason="alias")
     assert get_match_institution_ids_set([m1, m2]) == {"i1", "i2"}
+
+
+def test_get_candidate_states_set():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=" Kerala ")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", state=None)
+    assert get_candidate_states_set([c1, c2, c3]) == {"Karnataka", "Kerala"}
