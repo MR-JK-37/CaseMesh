@@ -1996,3 +1996,16 @@ def is_valid_webhook_signature_algorithm(algorithm: str | None) -> bool:
 def get_all_webhook_signature_algorithms() -> tuple[str, ...]:
     """Return all supported webhook signature algorithms."""
     return WEBHOOK_SIGNATURE_ALGORITHMS
+
+
+EXPORT_FILE_ENCODINGS = (
+    "utf-8",
+    "utf-8-sig",
+    "iso-8859-1",
+    "ascii",
+)
+
+
+def is_valid_export_file_encoding(encoding: str | None) -> bool:
+    """Return True if encoding matches supported export file encodings."""
+    return encoding in EXPORT_FILE_ENCODINGS
