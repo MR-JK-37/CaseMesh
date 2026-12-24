@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_match_reasons_set,
     get_candidate_permanent_ids_normalized_set,
     count_cases_with_description_contains,
     filter_cases_by_description_contains,
@@ -2698,3 +2699,10 @@ def test_get_candidate_permanent_ids_normalized_set():
     c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id="c-202")
     c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=None)
     assert get_candidate_permanent_ids_normalized_set([c1, c2, c3]) == {"1-101", "C-202"}
+
+
+def test_get_match_reasons_set():
+    m1 = ResolutionMatch(institution_id="i1", score=1.0, reason="exact")
+    m2 = ResolutionMatch(institution_id="i2", score=0.8, reason=" alias ")
+    m3 = ResolutionMatch(institution_id="i3", score=0.6, reason="")
+    assert get_match_reasons_set([m1, m2, m3]) == {"exact", "alias"}
