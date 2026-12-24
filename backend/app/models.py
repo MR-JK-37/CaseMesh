@@ -1943,3 +1943,16 @@ class SavedView(Base):
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     filters: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+AUDIT_EXPORT_FORMATS = (
+    "csv",
+    "json",
+    "jsonl",
+    "parquet",
+)
+
+
+def is_valid_audit_export_format(fmt: str | None) -> bool:
+    """Return True if fmt matches supported audit export formats."""
+    return fmt in AUDIT_EXPORT_FORMATS
