@@ -1008,3 +1008,8 @@ def can_read_audit_or_cases(role: str) -> bool:
 def get_roles_with_case_reopen() -> tuple[str, ...]:
     """Return all roles permitted to reopen disposed cases."""
     return get_roles_with_action("case:reopen")
+
+
+def get_roles_with_case_transfer_resolve() -> tuple[str, ...]:
+    """Return all roles permitted to resolve case transfers."""
+    return get_roles_with_action("case:transfer_resolve")
