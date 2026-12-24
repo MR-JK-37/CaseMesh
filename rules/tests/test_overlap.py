@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_candidate_permanent_ids_normalized_set,
     count_cases_with_description_contains,
     filter_cases_by_description_contains,
     get_case_description_length_map,
@@ -2690,3 +2691,10 @@ def test_count_cases_with_description_contains():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Scholarship delay", received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="Scholarship portal", received_at=now)
     assert count_cases_with_description_contains([c1, c2], "scholarship") == 2
+
+
+def test_get_candidate_permanent_ids_normalized_set():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id=" 1-101 ")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id="c-202")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=None)
+    assert get_candidate_permanent_ids_normalized_set([c1, c2, c3]) == {"1-101", "C-202"}
