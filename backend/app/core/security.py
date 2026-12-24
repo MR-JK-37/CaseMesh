@@ -1097,3 +1097,8 @@ def collapse_whitespace(value: str) -> str:
 def is_valid_uppercase_code(code: str) -> bool:
     """Return True if code is non-empty uppercase ASCII letters, digits, or underscores."""
     return bool(code) and all(("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == "_" for ch in code)
+
+
+def is_valid_binary_string(value: str) -> bool:
+    """Return True if value is non-empty and contains only binary digits (0 or 1)."""
+    return bool(value) and all(ch in ("0", "1") for ch in value)
