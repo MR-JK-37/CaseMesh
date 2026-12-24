@@ -2574,3 +2574,10 @@ def get_candidate_ids_set(
         for c in candidates
         if c.institution_id and c.institution_id.strip()
     }
+
+
+def get_match_scores_sorted_asc(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> list[float]:
+    """Return resolution match scores sorted in ascending order."""
+    return sorted(m.score for m in matches)
