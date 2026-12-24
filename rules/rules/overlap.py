@@ -2609,3 +2609,14 @@ def get_case_descriptions_non_empty(
 ) -> list[str]:
     """Return list of trimmed non-empty descriptions across cases."""
     return [c.description.strip() for c in cases if c.description and c.description.strip()]
+
+
+def filter_cases_by_bureau_exact(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> list[CaseFacts]:
+    """Filter cases matching the exact trimmed bureau_id."""
+    target = bureau_id.strip()
+    if not target:
+        return []
+    return [c for c in cases if c.bureau_id == target]
