@@ -2521,3 +2521,10 @@ def get_match_reasons_set(
 ) -> set[str]:
     """Return set of trimmed non-empty reason values across resolution matches."""
     return {m.reason.strip() for m in matches if m.reason and m.reason.strip()}
+
+
+def has_any_match_exact(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> bool:
+    """Return True if at least one resolution match has reason == 'exact'."""
+    return any(m.reason == "exact" for m in matches)
