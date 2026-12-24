@@ -2602,3 +2602,10 @@ def has_any_candidate_with_permanent_id(
 ) -> bool:
     """Return True if at least one candidate has a non-empty permanent_id."""
     return any(bool(c.permanent_id and c.permanent_id.strip()) for c in candidates)
+
+
+def get_case_descriptions_non_empty(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[str]:
+    """Return list of trimmed non-empty descriptions across cases."""
+    return [c.description.strip() for c in cases if c.description and c.description.strip()]
