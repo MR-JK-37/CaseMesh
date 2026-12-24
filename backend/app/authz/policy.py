@@ -1013,3 +1013,8 @@ def get_roles_with_case_reopen() -> tuple[str, ...]:
 def get_roles_with_case_transfer_resolve() -> tuple[str, ...]:
     """Return all roles permitted to resolve case transfers."""
     return get_roles_with_action("case:transfer_resolve")
+
+
+def can_manage_overlaps_list_and_decide(role: str) -> bool:
+    """Return True if role can both list and decide overlap flags."""
+    return can_all(role, ("overlap:list", "overlap:decide"))
