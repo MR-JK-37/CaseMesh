@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_any_candidate_with_permanent_id,
     has_all_candidates_with_permanent_id,
     get_match_scores_sorted_desc,
     get_match_scores_sorted_asc,
@@ -2791,3 +2792,11 @@ def test_has_all_candidates_with_permanent_id():
     assert has_all_candidates_with_permanent_id([c1]) is True
     assert has_all_candidates_with_permanent_id([c1, c2]) is False
     assert has_all_candidates_with_permanent_id([]) is False
+
+
+def test_has_any_candidate_with_permanent_id():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-101")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=" ")
+    assert has_any_candidate_with_permanent_id([c1, c2]) is True
+    assert has_any_candidate_with_permanent_id([c2]) is False
+    assert has_any_candidate_with_permanent_id([]) is False
