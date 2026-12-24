@@ -1974,3 +1974,8 @@ DATA_RETENTION_POLICIES = (
 def is_valid_data_retention_policy(policy: str | None) -> bool:
     """Return True if policy matches supported data retention policy identifiers."""
     return policy in DATA_RETENTION_POLICIES
+
+
+def get_all_data_retention_policies() -> tuple[str, ...]:
+    """Return all supported data retention policy identifiers."""
+    return DATA_RETENTION_POLICIES
