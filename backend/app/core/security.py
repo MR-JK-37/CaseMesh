@@ -1112,3 +1112,8 @@ def is_valid_uppercase_ascii(value: str) -> bool:
 def is_valid_lowercase_ascii(value: str) -> bool:
     """Return True if value is non-empty and contains only lowercase ASCII letters (a-z)."""
     return bool(value) and all("a" <= ch <= "z" for ch in value)
+
+
+def strip_newlines(value: str) -> str:
+    """Remove CR and LF newline characters from value."""
+    return value.replace("\r", "").replace("\n", "")
