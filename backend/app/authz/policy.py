@@ -1028,3 +1028,8 @@ def can_list_alerts_or_overlaps(role: str) -> bool:
 def get_roles_with_case_remark() -> tuple[str, ...]:
     """Return all roles permitted to add remarks to cases."""
     return get_roles_with_action("case:remark")
+
+
+def get_roles_with_overlap_confirm() -> tuple[str, ...]:
+    """Return all roles permitted to confirm overlap flags."""
+    return get_roles_with_action("overlap:confirm")
