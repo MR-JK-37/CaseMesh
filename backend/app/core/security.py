@@ -1092,3 +1092,8 @@ def is_valid_numeric_string(value: str) -> bool:
 def collapse_whitespace(value: str) -> str:
     """Collapse consecutive whitespace sequences into single spaces and strip ends."""
     return " ".join(value.split())
+
+
+def is_valid_uppercase_code(code: str) -> bool:
+    """Return True if code is non-empty uppercase ASCII letters, digits, or underscores."""
+    return bool(code) and all(("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == "_" for ch in code)
