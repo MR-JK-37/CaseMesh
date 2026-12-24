@@ -637,3 +637,7 @@ export function getBadgeRadiusValue(): number {
 export function getSoftElevationValue(): string {
   return elevation.soft;
 }
+
+export function getTightElevationValue(): string {
+  return elevation.tight;
+}
