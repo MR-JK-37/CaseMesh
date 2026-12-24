@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_case_descriptions_non_empty,
     has_any_candidate_with_permanent_id,
     has_all_candidates_with_permanent_id,
     get_match_scores_sorted_desc,
@@ -2800,3 +2801,11 @@ def test_has_any_candidate_with_permanent_id():
     assert has_any_candidate_with_permanent_id([c1, c2]) is True
     assert has_any_candidate_with_permanent_id([c2]) is False
     assert has_any_candidate_with_permanent_id([]) is False
+
+
+def test_get_case_descriptions_non_empty():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=" Delay ", received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="   ", received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert get_case_descriptions_non_empty([c1, c2, c3]) == ["Delay"]
