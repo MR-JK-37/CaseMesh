@@ -167,3 +167,7 @@ export function getAccentColor(): string {
 export function getCanvasLightColor(): string {
   return canvas.light;
 }
+
+export function getCanvasDarkColor(): string {
+  return canvas.dark;
+}
