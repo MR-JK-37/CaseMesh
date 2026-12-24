@@ -2556,3 +2556,10 @@ def filter_cases_with_non_empty_description(
 ) -> list[CaseFacts]:
     """Filter cases keeping those with a non-empty trimmed description."""
     return [c for c in cases if c.description and c.description.strip()]
+
+
+def count_cases_with_non_empty_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Count cases that have a non-empty trimmed description."""
+    return len(filter_cases_with_non_empty_description(cases))
