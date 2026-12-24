@@ -1961,3 +1961,16 @@ def is_valid_audit_export_format(fmt: str | None) -> bool:
 def get_all_audit_export_formats() -> tuple[str, ...]:
     """Return all supported audit export formats."""
     return AUDIT_EXPORT_FORMATS
+
+
+DATA_RETENTION_POLICIES = (
+    "standard_1y",
+    "extended_3y",
+    "regulatory_7y",
+    "permanent",
+)
+
+
+def is_valid_data_retention_policy(policy: str | None) -> bool:
+    """Return True if policy matches supported data retention policy identifiers."""
+    return policy in DATA_RETENTION_POLICIES
