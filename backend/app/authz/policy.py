@@ -1018,3 +1018,8 @@ def get_roles_with_case_transfer_resolve() -> tuple[str, ...]:
 def can_manage_overlaps_list_and_decide(role: str) -> bool:
     """Return True if role can both list and decide overlap flags."""
     return can_all(role, ("overlap:list", "overlap:decide"))
+
+
+def can_list_alerts_or_overlaps(role: str) -> bool:
+    """Return True if role can list alerts or overlap flags."""
+    return can_any(role, ("alert:list", "overlap:list"))
