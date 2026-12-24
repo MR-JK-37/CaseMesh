@@ -609,3 +609,7 @@ export function getBaseZIndex(): number {
 export function getGridSize(): number {
   return spacing.grid;
 }
+
+export function getCardRadiusValue(): number {
+  return radius.card;
+}
