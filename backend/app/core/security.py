@@ -1102,3 +1102,8 @@ def is_valid_uppercase_code(code: str) -> bool:
 def is_valid_binary_string(value: str) -> bool:
     """Return True if value is non-empty and contains only binary digits (0 or 1)."""
     return bool(value) and all(ch in ("0", "1") for ch in value)
+
+
+def is_valid_uppercase_ascii(value: str) -> bool:
+    """Return True if value is non-empty and contains only uppercase ASCII letters (A-Z)."""
+    return bool(value) and all("A" <= ch <= "Z" for ch in value)
