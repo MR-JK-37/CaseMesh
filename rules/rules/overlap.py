@@ -2503,3 +2503,14 @@ def count_cases_with_description_contains(
 ) -> int:
     """Count cases whose description contains the given case-insensitive substring."""
     return len(filter_cases_by_description_contains(cases, substring))
+
+
+def get_candidate_permanent_ids_normalized_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of uppercased trimmed non-empty candidate permanent_id values."""
+    return {
+        c.permanent_id.strip().upper()
+        for c in candidates
+        if c.permanent_id and c.permanent_id.strip()
+    }
