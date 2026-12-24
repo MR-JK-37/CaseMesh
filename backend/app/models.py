@@ -1991,3 +1991,8 @@ WEBHOOK_SIGNATURE_ALGORITHMS = (
 def is_valid_webhook_signature_algorithm(algorithm: str | None) -> bool:
     """Return True if algorithm matches supported webhook signature algorithms."""
     return algorithm in WEBHOOK_SIGNATURE_ALGORITHMS
+
+
+def get_all_webhook_signature_algorithms() -> tuple[str, ...]:
+    """Return all supported webhook signature algorithms."""
+    return WEBHOOK_SIGNATURE_ALGORITHMS
