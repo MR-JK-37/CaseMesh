@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_candidate_ids_set,
     count_cases_with_non_empty_description,
     filter_cases_with_non_empty_description,
     get_case_matter_types_set,
@@ -2758,3 +2759,10 @@ def test_count_cases_with_non_empty_description():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description="Fee issue", received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="admission", external_refs=(), description="", received_at=now)
     assert count_cases_with_non_empty_description([c1, c2]) == 1
+
+
+def test_get_candidate_ids_set():
+    c1 = InstitutionCandidate(institution_id="i1", name="A")
+    c2 = InstitutionCandidate(institution_id=" i2 ", name="B")
+    c3 = InstitutionCandidate(institution_id="i1", name="A dup")
+    assert get_candidate_ids_set([c1, c2, c3]) == {"i1", "i2"}
