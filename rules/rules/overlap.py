@@ -2595,3 +2595,10 @@ def has_all_candidates_with_permanent_id(
 ) -> bool:
     """Return True if candidates is non-empty and every candidate has a non-empty permanent_id."""
     return bool(candidates) and all(bool(c.permanent_id and c.permanent_id.strip()) for c in candidates)
+
+
+def has_any_candidate_with_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if at least one candidate has a non-empty permanent_id."""
+    return any(bool(c.permanent_id and c.permanent_id.strip()) for c in candidates)
