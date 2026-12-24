@@ -2009,3 +2009,8 @@ EXPORT_FILE_ENCODINGS = (
 def is_valid_export_file_encoding(encoding: str | None) -> bool:
     """Return True if encoding matches supported export file encodings."""
     return encoding in EXPORT_FILE_ENCODINGS
+
+
+def get_all_export_file_encodings() -> tuple[str, ...]:
+    """Return all supported export file encodings."""
+    return EXPORT_FILE_ENCODINGS
