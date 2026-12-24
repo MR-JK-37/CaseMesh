@@ -2620,3 +2620,11 @@ def filter_cases_by_bureau_exact(
     if not target:
         return []
     return [c for c in cases if c.bureau_id == target]
+
+
+def count_cases_by_bureau_exact(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> int:
+    """Count cases matching the exact trimmed bureau_id."""
+    return len(filter_cases_by_bureau_exact(cases, bureau_id))
