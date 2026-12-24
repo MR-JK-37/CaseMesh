@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    count_cases_by_bureau_exact,
     filter_cases_by_bureau_exact,
     get_case_descriptions_non_empty,
     has_any_candidate_with_permanent_id,
@@ -2818,3 +2819,11 @@ def test_filter_cases_by_bureau_exact():
     c2 = CaseFacts(case_id="c2", bureau_id="AB", matter_type="admission", external_refs=(), description=None, received_at=now)
     assert filter_cases_by_bureau_exact([c1, c2], " PGRC ") == [c1]
     assert filter_cases_by_bureau_exact([c1], "") == []
+
+
+def test_count_cases_by_bureau_exact():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="PGRC", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="PGRC", matter_type="exam", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="AB", matter_type="exam", external_refs=(), description=None, received_at=now)
+    assert count_cases_by_bureau_exact([c1, c2, c3], "PGRC") == 2
