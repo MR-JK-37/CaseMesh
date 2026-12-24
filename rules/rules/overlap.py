@@ -2542,3 +2542,10 @@ def has_all_candidates_with_district(
 ) -> bool:
     """Return True if candidates is non-empty and every candidate has a non-empty district."""
     return bool(candidates) and all(bool(c.district and c.district.strip()) for c in candidates)
+
+
+def get_case_matter_types_set(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty matter_type values across cases."""
+    return {c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()}
