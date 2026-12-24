@@ -1956,3 +1956,8 @@ AUDIT_EXPORT_FORMATS = (
 def is_valid_audit_export_format(fmt: str | None) -> bool:
     """Return True if fmt matches supported audit export formats."""
     return fmt in AUDIT_EXPORT_FORMATS
+
+
+def get_all_audit_export_formats() -> tuple[str, ...]:
+    """Return all supported audit export formats."""
+    return AUDIT_EXPORT_FORMATS
