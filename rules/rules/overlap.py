@@ -2581,3 +2581,10 @@ def get_match_scores_sorted_asc(
 ) -> list[float]:
     """Return resolution match scores sorted in ascending order."""
     return sorted(m.score for m in matches)
+
+
+def get_match_scores_sorted_desc(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> list[float]:
+    """Return resolution match scores sorted in descending order."""
+    return sorted((m.score for m in matches), reverse=True)
