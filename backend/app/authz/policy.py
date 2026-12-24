@@ -1033,3 +1033,8 @@ def get_roles_with_case_remark() -> tuple[str, ...]:
 def get_roles_with_overlap_confirm() -> tuple[str, ...]:
     """Return all roles permitted to confirm overlap flags."""
     return get_roles_with_action("overlap:confirm")
+
+
+def can_confirm_or_dismiss_overlaps(role: str) -> bool:
+    """Return True if role can confirm or dismiss overlap flags."""
+    return can_any(role, ("overlap:confirm", "overlap:dismiss"))
