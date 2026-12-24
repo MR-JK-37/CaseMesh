@@ -2528,3 +2528,10 @@ def has_any_match_exact(
 ) -> bool:
     """Return True if at least one resolution match has reason == 'exact'."""
     return any(m.reason == "exact" for m in matches)
+
+
+def has_all_candidates_with_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if candidates is non-empty and every candidate has a non-empty state."""
+    return bool(candidates) and all(bool(c.state and c.state.strip()) for c in candidates)
