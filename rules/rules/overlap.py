@@ -2549,3 +2549,10 @@ def get_case_matter_types_set(
 ) -> set[str]:
     """Return set of trimmed non-empty matter_type values across cases."""
     return {c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()}
+
+
+def filter_cases_with_non_empty_description(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[CaseFacts]:
+    """Filter cases keeping those with a non-empty trimmed description."""
+    return [c for c in cases if c.description and c.description.strip()]
