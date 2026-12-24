@@ -2535,3 +2535,10 @@ def has_all_candidates_with_state(
 ) -> bool:
     """Return True if candidates is non-empty and every candidate has a non-empty state."""
     return bool(candidates) and all(bool(c.state and c.state.strip()) for c in candidates)
+
+
+def has_all_candidates_with_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if candidates is non-empty and every candidate has a non-empty district."""
+    return bool(candidates) and all(bool(c.district and c.district.strip()) for c in candidates)
