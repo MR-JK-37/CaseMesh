@@ -1979,3 +1979,15 @@ def is_valid_data_retention_policy(policy: str | None) -> bool:
 def get_all_data_retention_policies() -> tuple[str, ...]:
     """Return all supported data retention policy identifiers."""
     return DATA_RETENTION_POLICIES
+
+
+WEBHOOK_SIGNATURE_ALGORITHMS = (
+    "hmac-sha256",
+    "hmac-sha512",
+    "ed25519",
+)
+
+
+def is_valid_webhook_signature_algorithm(algorithm: str | None) -> bool:
+    """Return True if algorithm matches supported webhook signature algorithms."""
+    return algorithm in WEBHOOK_SIGNATURE_ALGORITHMS
