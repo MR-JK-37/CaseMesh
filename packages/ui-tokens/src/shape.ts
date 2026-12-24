@@ -613,3 +613,7 @@ export function getGridSize(): number {
 export function getCardRadiusValue(): number {
   return radius.card;
 }
+
+export function getTileRadiusValue(): number {
+  return radius.tile;
+}
