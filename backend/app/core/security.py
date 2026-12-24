@@ -1077,3 +1077,8 @@ def is_valid_lowercase_slug(slug: str) -> bool:
     return bool(slug) and not slug.startswith("-") and not slug.endswith("-") and all(
         ("a" <= ch <= "z") or ("0" <= ch <= "9") or ch == "-" for ch in slug
     )
+
+
+def is_valid_octal_string(value: str) -> bool:
+    """Return True if value is non-empty and contains only octal digits (0-7)."""
+    return bool(value) and all("0" <= ch <= "7" for ch in value)
