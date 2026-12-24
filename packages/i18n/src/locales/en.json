@@ -69,6 +69,7 @@
   "common.suspended": "Suspended",
   "common.expired": "Expired",
   "common.escalated": "Escalated",
+  "common.reopened": "Reopened",
   "common.resolved": "Resolved",
   "common.overdue": "Overdue",
   "common.unverified": "Unverified",
