@@ -2514,3 +2514,10 @@ def get_candidate_permanent_ids_normalized_set(
         for c in candidates
         if c.permanent_id and c.permanent_id.strip()
     }
+
+
+def get_match_reasons_set(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty reason values across resolution matches."""
+    return {m.reason.strip() for m in matches if m.reason and m.reason.strip()}
