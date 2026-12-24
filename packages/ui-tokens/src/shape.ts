@@ -617,3 +617,7 @@ export function getCardRadiusValue(): number {
 export function getTileRadiusValue(): number {
   return radius.tile;
 }
+
+export function getInputRadiusValue(): number {
+  return radius.input;
+}
