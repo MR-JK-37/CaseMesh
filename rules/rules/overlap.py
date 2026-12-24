@@ -2588,3 +2588,10 @@ def get_match_scores_sorted_desc(
 ) -> list[float]:
     """Return resolution match scores sorted in descending order."""
     return sorted((m.score for m in matches), reverse=True)
+
+
+def has_all_candidates_with_permanent_id(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if candidates is non-empty and every candidate has a non-empty permanent_id."""
+    return bool(candidates) and all(bool(c.permanent_id and c.permanent_id.strip()) for c in candidates)
