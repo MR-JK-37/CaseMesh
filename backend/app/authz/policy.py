@@ -1003,3 +1003,8 @@ def can_manage_bureaus_and_regions(role: str) -> bool:
 def can_read_audit_or_cases(role: str) -> bool:
     """Return True if role can read audit logs or list cases."""
     return can_any(role, ("audit:read", "case:list"))
+
+
+def get_roles_with_case_reopen() -> tuple[str, ...]:
+    """Return all roles permitted to reopen disposed cases."""
+    return get_roles_with_action("case:reopen")
