@@ -2563,3 +2563,14 @@ def count_cases_with_non_empty_description(
 ) -> int:
     """Count cases that have a non-empty trimmed description."""
     return len(filter_cases_with_non_empty_description(cases))
+
+
+def get_candidate_ids_set(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> set[str]:
+    """Return set of trimmed non-empty institution_id values across candidates."""
+    return {
+        c.institution_id.strip()
+        for c in candidates
+        if c.institution_id and c.institution_id.strip()
+    }
