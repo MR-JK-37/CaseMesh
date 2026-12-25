@@ -2660,3 +2660,14 @@ def has_any_candidate_in_states(
     if not targets:
         return False
     return any(c.state and c.state.strip().lower() in targets for c in candidates)
+
+
+def has_any_candidate_in_districts(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    districts: set[str] | list[str] | tuple[str, ...],
+) -> bool:
+    """Return True if at least one candidate belongs to any of the given districts (case-insensitive)."""
+    targets = {d.strip().lower() for d in districts if d and d.strip()}
+    if not targets:
+        return False
+    return any(c.district and c.district.strip().lower() in targets for c in candidates)
