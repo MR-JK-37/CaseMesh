@@ -2026,3 +2026,8 @@ NOTIFICATION_TEMPLATE_FORMATS = (
 def is_valid_notification_template_format(fmt: str | None) -> bool:
     """Return True if fmt matches supported notification template formats."""
     return fmt in NOTIFICATION_TEMPLATE_FORMATS
+
+
+def get_all_notification_template_formats() -> tuple[str, ...]:
+    """Return all supported notification template formats."""
+    return NOTIFICATION_TEMPLATE_FORMATS
