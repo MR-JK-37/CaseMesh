@@ -175,3 +175,7 @@ export function getCanvasDarkColor(): string {
 export function getBrandPrimaryColor(): string {
   return brand[500];
 }
+
+export function getBrandDarkColor(): string {
+  return brand[700];
+}
