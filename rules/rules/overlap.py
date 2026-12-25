@@ -2628,3 +2628,10 @@ def count_cases_by_bureau_exact(
 ) -> int:
     """Count cases matching the exact trimmed bureau_id."""
     return len(filter_cases_by_bureau_exact(cases, bureau_id))
+
+
+def get_candidate_states_sorted(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty candidate state values."""
+    return sorted({c.state.strip() for c in candidates if c.state and c.state.strip()})
