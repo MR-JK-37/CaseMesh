@@ -2649,3 +2649,14 @@ def get_match_institution_ids_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty institution_id values across matches."""
     return sorted({m.institution_id.strip() for m in matches if m.institution_id and m.institution_id.strip()})
+
+
+def has_any_candidate_in_states(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    states: set[str] | list[str] | tuple[str, ...],
+) -> bool:
+    """Return True if at least one candidate belongs to any of the given states (case-insensitive)."""
+    targets = {s.strip().lower() for s in states if s and s.strip()}
+    if not targets:
+        return False
+    return any(c.state and c.state.strip().lower() in targets for c in candidates)
