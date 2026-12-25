@@ -1053,3 +1053,8 @@ def get_roles_with_overlap_dismiss() -> tuple[str, ...]:
 def get_roles_with_overlap_coordinate() -> tuple[str, ...]:
     """Return all roles permitted to coordinate overlap threads."""
     return get_roles_with_action("overlap:coordinate")
+
+
+def can_manage_institutions_verify_and_import(role: str) -> bool:
+    """Return True if role can both verify and import institutions."""
+    return can_all(role, ("institution:verify", "institution:import"))
