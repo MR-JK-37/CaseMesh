@@ -2014,3 +2014,15 @@ def is_valid_export_file_encoding(encoding: str | None) -> bool:
 def get_all_export_file_encodings() -> tuple[str, ...]:
     """Return all supported export file encodings."""
     return EXPORT_FILE_ENCODINGS
+
+
+NOTIFICATION_TEMPLATE_FORMATS = (
+    "plain_text",
+    "html",
+    "markdown",
+)
+
+
+def is_valid_notification_template_format(fmt: str | None) -> bool:
+    """Return True if fmt matches supported notification template formats."""
+    return fmt in NOTIFICATION_TEMPLATE_FORMATS
