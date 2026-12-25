@@ -2689,3 +2689,11 @@ def filter_cases_by_bureau_excluding(
     if not excluded:
         return list(cases)
     return [c for c in cases if c.bureau_id != excluded]
+
+
+def count_cases_by_bureau_excluding(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> int:
+    """Count cases not belonging to the trimmed bureau_id."""
+    return len(filter_cases_by_bureau_excluding(cases, bureau_id))
