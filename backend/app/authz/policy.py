@@ -1058,3 +1058,8 @@ def get_roles_with_overlap_coordinate() -> tuple[str, ...]:
 def can_manage_institutions_verify_and_import(role: str) -> bool:
     """Return True if role can both verify and import institutions."""
     return can_all(role, ("institution:verify", "institution:import"))
+
+
+def can_read_cases_or_overlaps(role: str) -> bool:
+    """Return True if role can list cases or overlap flags."""
+    return can_any(role, ("case:list", "overlap:list"))
