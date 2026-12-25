@@ -2044,3 +2044,8 @@ CACHE_EVICTION_POLICIES = (
 def is_valid_cache_eviction_policy(policy: str | None) -> bool:
     """Return True if policy matches supported cache eviction policies."""
     return policy in CACHE_EVICTION_POLICIES
+
+
+def get_all_cache_eviction_policies() -> tuple[str, ...]:
+    """Return all supported cache eviction policies."""
+    return CACHE_EVICTION_POLICIES
