@@ -653,3 +653,7 @@ export function getMobileGutterValue(): number {
 export function getTabletGutterValue(): number {
   return spacing.gutter.tablet;
 }
+
+export function getDesktopGutterValue(): number {
+  return spacing.gutter.desktop;
+}
