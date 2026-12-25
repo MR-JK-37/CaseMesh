@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_match_institution_ids_sorted,
     get_candidate_districts_sorted,
     get_candidate_states_sorted,
     count_cases_by_bureau_exact,
@@ -2844,3 +2845,10 @@ def test_get_candidate_districts_sorted():
     c2 = InstitutionCandidate(institution_id="i2", name="B", district=" Agra ")
     c3 = InstitutionCandidate(institution_id="i3", name="C", district="")
     assert get_candidate_districts_sorted([c1, c2, c3]) == ["Agra", "Pune"]
+
+
+def test_get_match_institution_ids_sorted():
+    m1 = ResolutionMatch(institution_id="i3", score=0.9, reason="exact")
+    m2 = ResolutionMatch(institution_id=" i1 ", score=0.8, reason="alias")
+    m3 = ResolutionMatch(institution_id="i1", score=0.7, reason="fuzzy")
+    assert get_match_institution_ids_sorted([m1, m2, m3]) == ["i1", "i3"]
