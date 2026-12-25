@@ -1043,3 +1043,8 @@ def can_confirm_or_dismiss_overlaps(role: str) -> bool:
 def can_manage_users_and_roles(role: str) -> bool:
     """Return True if role can create users and update user roles."""
     return can_all(role, ("user:create", "user:update_role"))
+
+
+def get_roles_with_overlap_dismiss() -> tuple[str, ...]:
+    """Return all roles permitted to dismiss overlap flags."""
+    return get_roles_with_action("overlap:dismiss")
