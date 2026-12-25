@@ -2031,3 +2031,16 @@ def is_valid_notification_template_format(fmt: str | None) -> bool:
 def get_all_notification_template_formats() -> tuple[str, ...]:
     """Return all supported notification template formats."""
     return NOTIFICATION_TEMPLATE_FORMATS
+
+
+CACHE_EVICTION_POLICIES = (
+    "lru",
+    "lfu",
+    "ttl",
+    "fifo",
+)
+
+
+def is_valid_cache_eviction_policy(policy: str | None) -> bool:
+    """Return True if policy matches supported cache eviction policies."""
+    return policy in CACHE_EVICTION_POLICIES
