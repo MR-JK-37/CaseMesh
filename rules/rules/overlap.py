@@ -2642,3 +2642,10 @@ def get_candidate_districts_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty candidate district values."""
     return sorted({c.district.strip() for c in candidates if c.district and c.district.strip()})
+
+
+def get_match_institution_ids_sorted(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty institution_id values across matches."""
+    return sorted({m.institution_id.strip() for m in matches if m.institution_id and m.institution_id.strip()})
