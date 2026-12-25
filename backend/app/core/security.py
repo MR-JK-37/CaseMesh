@@ -1127,3 +1127,8 @@ def is_valid_identifier_name(name: str) -> bool:
     if not (("a" <= first <= "z") or ("A" <= first <= "Z") or first == "_"):
         return False
     return all(("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == "_" for ch in name[1:])
+
+
+def strip_spaces(value: str) -> str:
+    """Remove all ASCII space characters from value."""
+    return value.replace(" ", "")
