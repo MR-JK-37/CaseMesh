@@ -1048,3 +1048,8 @@ def can_manage_users_and_roles(role: str) -> bool:
 def get_roles_with_overlap_dismiss() -> tuple[str, ...]:
     """Return all roles permitted to dismiss overlap flags."""
     return get_roles_with_action("overlap:dismiss")
+
+
+def get_roles_with_overlap_coordinate() -> tuple[str, ...]:
+    """Return all roles permitted to coordinate overlap threads."""
+    return get_roles_with_action("overlap:coordinate")
