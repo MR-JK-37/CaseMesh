@@ -2671,3 +2671,10 @@ def has_any_candidate_in_districts(
     if not targets:
         return False
     return any(c.district and c.district.strip().lower() in targets for c in candidates)
+
+
+def get_case_ids_sorted(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty case_id values across cases."""
+    return sorted({c.case_id.strip() for c in cases if c.case_id and c.case_id.strip()})
