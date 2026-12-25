@@ -1132,3 +1132,8 @@ def is_valid_identifier_name(name: str) -> bool:
 def strip_spaces(value: str) -> str:
     """Remove all ASCII space characters from value."""
     return value.replace(" ", "")
+
+
+def is_valid_single_line(value: str) -> bool:
+    """Return True if value contains no CR or LF newline characters."""
+    return "\r" not in value and "\n" not in value
