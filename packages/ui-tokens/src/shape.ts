@@ -645,3 +645,7 @@ export function getTightElevationValue(): string {
 export function getHoverElevationValue(): string {
   return elevation.hover;
 }
+
+export function getMobileGutterValue(): number {
+  return spacing.gutter.mobile;
+}
