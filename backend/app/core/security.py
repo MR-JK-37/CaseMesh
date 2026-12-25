@@ -1117,3 +1117,13 @@ def is_valid_lowercase_ascii(value: str) -> bool:
 def strip_newlines(value: str) -> str:
     """Remove CR and LF newline characters from value."""
     return value.replace("\r", "").replace("\n", "")
+
+
+def is_valid_identifier_name(name: str) -> bool:
+    """Return True if name is non-empty ASCII starting with a letter/underscore and containing letters, digits, or underscores."""
+    if not name:
+        return False
+    first = name[0]
+    if not (("a" <= first <= "z") or ("A" <= first <= "Z") or first == "_"):
+        return False
+    return all(("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == "_" for ch in name[1:])
