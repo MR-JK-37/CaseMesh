@@ -70,6 +70,7 @@
   "common.expired": "Expired",
   "common.escalated": "Escalated",
   "common.reopened": "Reopened",
+  "common.dismissed": "Dismissed",
   "common.resolved": "Resolved",
   "common.overdue": "Overdue",
   "common.unverified": "Unverified",
