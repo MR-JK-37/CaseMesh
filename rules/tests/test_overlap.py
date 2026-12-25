@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_case_ids_sorted,
     has_any_candidate_in_districts,
     has_any_candidate_in_states,
     get_match_institution_ids_sorted,
@@ -2870,3 +2871,10 @@ def test_has_any_candidate_in_districts():
     assert has_any_candidate_in_districts([c1, c2], ["mysuru"]) is True
     assert has_any_candidate_in_districts([c1, c2], ["chennai"]) is False
     assert has_any_candidate_in_districts([c1], set()) is False
+
+
+def test_get_case_ids_sorted():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id=" c1 ", bureau_id="b1", matter_type="exam", external_refs=(), description=None, received_at=now)
+    assert get_case_ids_sorted([c1, c2]) == ["c1", "c3"]
