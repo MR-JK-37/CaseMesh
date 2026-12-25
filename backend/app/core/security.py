@@ -1137,3 +1137,8 @@ def strip_spaces(value: str) -> str:
 def is_valid_single_line(value: str) -> bool:
     """Return True if value contains no CR or LF newline characters."""
     return "\r" not in value and "\n" not in value
+
+
+def has_no_whitespace(value: str) -> bool:
+    """Return True if value is non-empty and contains no whitespace characters."""
+    return bool(value) and not any(ch.isspace() for ch in value)
