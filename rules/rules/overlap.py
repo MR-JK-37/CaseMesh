@@ -2725,3 +2725,10 @@ def has_any_candidate_without_state(
 ) -> bool:
     """Return True if at least one candidate is missing a non-empty state."""
     return any(not (c.state and c.state.strip()) for c in candidates)
+
+
+def has_any_candidate_without_district(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if at least one candidate is missing a non-empty district."""
+    return any(not (c.district and c.district.strip()) for c in candidates)
