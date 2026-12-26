@@ -2697,3 +2697,10 @@ def count_cases_by_bureau_excluding(
 ) -> int:
     """Count cases not belonging to the trimmed bureau_id."""
     return len(filter_cases_by_bureau_excluding(cases, bureau_id))
+
+
+def get_candidate_names_sorted(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty candidate name values."""
+    return sorted({c.name.strip() for c in candidates if c.name and c.name.strip()})
