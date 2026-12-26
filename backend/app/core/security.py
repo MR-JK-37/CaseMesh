@@ -1156,3 +1156,8 @@ def is_valid_kebab_case(value: str) -> bool:
     return bool(value) and not value.startswith("-") and not value.endswith("-") and all(
         ("a" <= ch <= "z") or ("0" <= ch <= "9") or ch == "-" for ch in value
     )
+
+
+def strip_tabs(value: str) -> str:
+    """Remove all tab characters from value."""
+    return value.replace("\t", "")
