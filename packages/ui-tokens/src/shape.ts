@@ -661,3 +661,7 @@ export function getDesktopGutterValue(): number {
 export function getModalZIndexValue(): number {
   return zIndex.modal;
 }
+
+export function getToastZIndexValue(): number {
+  return zIndex.toast;
+}
