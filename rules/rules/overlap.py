@@ -2739,3 +2739,14 @@ def get_case_matter_types_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty matter_type values across cases."""
     return sorted({c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()})
+
+
+def filter_cases_by_matter_type_exact(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> list[CaseFacts]:
+    """Filter cases matching the exact trimmed matter_type."""
+    target = matter_type.strip()
+    if not target:
+        return []
+    return [c for c in cases if c.matter_type == target]
