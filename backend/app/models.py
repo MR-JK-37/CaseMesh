@@ -2049,3 +2049,15 @@ def is_valid_cache_eviction_policy(policy: str | None) -> bool:
 def get_all_cache_eviction_policies() -> tuple[str, ...]:
     """Return all supported cache eviction policies."""
     return CACHE_EVICTION_POLICIES
+
+
+PASSWORD_HASH_ALGORITHMS = (
+    "argon2id",
+    "scrypt",
+    "bcrypt",
+)
+
+
+def is_valid_password_hash_algorithm(algorithm: str | None) -> bool:
+    """Return True if algorithm matches supported password hashing algorithms."""
+    return algorithm in PASSWORD_HASH_ALGORITHMS
