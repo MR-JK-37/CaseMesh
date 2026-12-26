@@ -2704,3 +2704,10 @@ def get_candidate_names_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty candidate name values."""
     return sorted({c.name.strip() for c in candidates if c.name and c.name.strip()})
+
+
+def get_candidate_permanent_ids_sorted(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty candidate permanent_id values."""
+    return sorted({c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()})
