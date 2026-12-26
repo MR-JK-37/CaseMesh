@@ -1063,3 +1063,8 @@ def can_manage_institutions_verify_and_import(role: str) -> bool:
 def can_read_cases_or_overlaps(role: str) -> bool:
     """Return True if role can list cases or overlap flags."""
     return can_any(role, ("case:list", "overlap:list"))
+
+
+def get_roles_with_overlap_decide() -> tuple[str, ...]:
+    """Return all roles permitted to decide overlap flags."""
+    return get_roles_with_action("overlap:decide")
