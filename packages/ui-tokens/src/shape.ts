@@ -665,3 +665,7 @@ export function getModalZIndexValue(): number {
 export function getToastZIndexValue(): number {
   return zIndex.toast;
 }
+
+export function getTooltipZIndexValue(): number {
+  return zIndex.tooltip;
+}
