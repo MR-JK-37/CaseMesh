@@ -1073,3 +1073,8 @@ def get_roles_with_overlap_decide() -> tuple[str, ...]:
 def get_roles_with_alert_ack() -> tuple[str, ...]:
     """Return all roles permitted to acknowledge alerts."""
     return get_roles_with_action("alert:ack")
+
+
+def can_manage_alerts_list_and_ack(role: str) -> bool:
+    """Return True if role can both list and acknowledge alerts."""
+    return can_all(role, ("alert:list", "alert:ack"))
