@@ -2718,3 +2718,10 @@ def get_match_reasons_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty match reason values."""
     return sorted({m.reason.strip() for m in matches if m.reason and m.reason.strip()})
+
+
+def has_any_candidate_without_state(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> bool:
+    """Return True if at least one candidate is missing a non-empty state."""
+    return any(not (c.state and c.state.strip()) for c in candidates)
