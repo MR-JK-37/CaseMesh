@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_any_candidate_without_district,
     has_any_candidate_without_state,
     get_match_reasons_sorted,
     get_candidate_permanent_ids_sorted,
@@ -2929,3 +2930,11 @@ def test_has_any_candidate_without_state():
     assert has_any_candidate_without_state([c1, c2]) is True
     assert has_any_candidate_without_state([c1]) is False
     assert has_any_candidate_without_state([]) is False
+
+
+def test_has_any_candidate_without_district():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district=None)
+    assert has_any_candidate_without_district([c1, c2]) is True
+    assert has_any_candidate_without_district([c1]) is False
+    assert has_any_candidate_without_district([]) is False
