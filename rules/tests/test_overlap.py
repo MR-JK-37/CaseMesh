@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_candidate_permanent_ids_sorted,
     get_candidate_names_sorted,
     count_cases_by_bureau_excluding,
     filter_cases_by_bureau_excluding,
@@ -2904,3 +2905,10 @@ def test_get_candidate_names_sorted():
     c2 = InstitutionCandidate(institution_id="i2", name=" Alpha Inst ")
     c3 = InstitutionCandidate(institution_id="i3", name="Alpha Inst")
     assert get_candidate_names_sorted([c1, c2, c3]) == ["Alpha Inst", "Zeta Inst"]
+
+
+def test_get_candidate_permanent_ids_sorted():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id="1-200")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=" 1-100 ")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", permanent_id=None)
+    assert get_candidate_permanent_ids_sorted([c1, c2, c3]) == ["1-100", "1-200"]
