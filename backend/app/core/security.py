@@ -1142,3 +1142,10 @@ def is_valid_single_line(value: str) -> bool:
 def has_no_whitespace(value: str) -> bool:
     """Return True if value is non-empty and contains no whitespace characters."""
     return bool(value) and not any(ch.isspace() for ch in value)
+
+
+def is_valid_snake_case(value: str) -> bool:
+    """Return True if value is non-empty lowercase ASCII letters, digits, or underscores without leading/trailing underscores."""
+    return bool(value) and not value.startswith("_") and not value.endswith("_") and all(
+        ("a" <= ch <= "z") or ("0" <= ch <= "9") or ch == "_" for ch in value
+    )
