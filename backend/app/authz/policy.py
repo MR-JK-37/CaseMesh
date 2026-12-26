@@ -1078,3 +1078,8 @@ def get_roles_with_alert_ack() -> tuple[str, ...]:
 def can_manage_alerts_list_and_ack(role: str) -> bool:
     """Return True if role can both list and acknowledge alerts."""
     return can_all(role, ("alert:list", "alert:ack"))
+
+
+def can_read_institutions_or_bureaus(role: str) -> bool:
+    """Return True if role can read institutions or list bureaus."""
+    return can_any(role, ("institution:read", "bureau:list"))
