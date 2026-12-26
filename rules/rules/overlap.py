@@ -2732,3 +2732,10 @@ def has_any_candidate_without_district(
 ) -> bool:
     """Return True if at least one candidate is missing a non-empty district."""
     return any(not (c.district and c.district.strip()) for c in candidates)
+
+
+def get_case_matter_types_sorted(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty matter_type values across cases."""
+    return sorted({c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()})
