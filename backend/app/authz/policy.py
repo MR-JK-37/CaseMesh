@@ -1068,3 +1068,8 @@ def can_read_cases_or_overlaps(role: str) -> bool:
 def get_roles_with_overlap_decide() -> tuple[str, ...]:
     """Return all roles permitted to decide overlap flags."""
     return get_roles_with_action("overlap:decide")
+
+
+def get_roles_with_alert_ack() -> tuple[str, ...]:
+    """Return all roles permitted to acknowledge alerts."""
+    return get_roles_with_action("alert:ack")
