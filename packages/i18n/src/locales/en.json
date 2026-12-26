@@ -71,6 +71,7 @@
   "common.escalated": "Escalated",
   "common.reopened": "Reopened",
   "common.assigned": "Assigned",
+  "common.open": "Open",
   "common.closed": "Closed",
   "common.dismissed": "Dismissed",
   "common.resolved": "Resolved",
