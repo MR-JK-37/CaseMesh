@@ -179,3 +179,7 @@ export function getBrandPrimaryColor(): string {
 export function getBrandDarkColor(): string {
   return brand[700];
 }
+
+export function getBrandLightColor(): string {
+  return brand[300];
+}
