@@ -2061,3 +2061,8 @@ PASSWORD_HASH_ALGORITHMS = (
 def is_valid_password_hash_algorithm(algorithm: str | None) -> bool:
     """Return True if algorithm matches supported password hashing algorithms."""
     return algorithm in PASSWORD_HASH_ALGORITHMS
+
+
+def get_all_password_hash_algorithms() -> tuple[str, ...]:
+    """Return all supported password hashing algorithms."""
+    return PASSWORD_HASH_ALGORITHMS
