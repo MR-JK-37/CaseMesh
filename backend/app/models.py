@@ -2078,3 +2078,8 @@ SESSION_STORAGE_BACKENDS = (
 def is_valid_session_storage_backend(backend: str | None) -> bool:
     """Return True if backend matches supported session storage backends."""
     return backend in SESSION_STORAGE_BACKENDS
+
+
+def get_all_session_storage_backends() -> tuple[str, ...]:
+    """Return all supported session storage backends."""
+    return SESSION_STORAGE_BACKENDS
