@@ -1161,3 +1161,8 @@ def is_valid_kebab_case(value: str) -> bool:
 def strip_tabs(value: str) -> str:
     """Remove all tab characters from value."""
     return value.replace("\t", "")
+
+
+def has_no_control_characters(value: str) -> bool:
+    """Return True if value contains no ASCII control characters (0x00-0x1F or 0x7F)."""
+    return all(ord(ch) >= 32 and ord(ch) != 127 for ch in value)
