@@ -2066,3 +2066,15 @@ def is_valid_password_hash_algorithm(algorithm: str | None) -> bool:
 def get_all_password_hash_algorithms() -> tuple[str, ...]:
     """Return all supported password hashing algorithms."""
     return PASSWORD_HASH_ALGORITHMS
+
+
+SESSION_STORAGE_BACKENDS = (
+    "postgres",
+    "redis",
+    "memory",
+)
+
+
+def is_valid_session_storage_backend(backend: str | None) -> bool:
+    """Return True if backend matches supported session storage backends."""
+    return backend in SESSION_STORAGE_BACKENDS
