@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_any_candidate_without_state,
     get_match_reasons_sorted,
     get_candidate_permanent_ids_sorted,
     get_candidate_names_sorted,
@@ -2920,3 +2921,11 @@ def test_get_match_reasons_sorted():
     m2 = ResolutionMatch(institution_id="i2", score=1.0, reason=" exact ")
     m3 = ResolutionMatch(institution_id="i3", score=0.8, reason="alias")
     assert get_match_reasons_sorted([m1, m2, m3]) == ["alias", "exact", "fuzzy"]
+
+
+def test_has_any_candidate_without_state():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state=" ")
+    assert has_any_candidate_without_state([c1, c2]) is True
+    assert has_any_candidate_without_state([c1]) is False
+    assert has_any_candidate_without_state([]) is False
