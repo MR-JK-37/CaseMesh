@@ -669,3 +669,7 @@ export function getToastZIndexValue(): number {
 export function getTooltipZIndexValue(): number {
   return zIndex.tooltip;
 }
+
+export function getHeaderZIndexValue(): number {
+  return zIndex.header;
+}
