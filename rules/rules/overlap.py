@@ -2750,3 +2750,11 @@ def filter_cases_by_matter_type_exact(
     if not target:
         return []
     return [c for c in cases if c.matter_type == target]
+
+
+def count_cases_by_matter_type_exact(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> int:
+    """Count cases matching the exact trimmed matter_type."""
+    return len(filter_cases_by_matter_type_exact(cases, matter_type))
