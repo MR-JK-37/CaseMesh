@@ -2711,3 +2711,10 @@ def get_candidate_permanent_ids_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty candidate permanent_id values."""
     return sorted({c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()})
+
+
+def get_match_reasons_sorted(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty match reason values."""
+    return sorted({m.reason.strip() for m in matches if m.reason and m.reason.strip()})
