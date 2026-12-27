@@ -2783,3 +2783,11 @@ def has_all_matches_above_score(
 ) -> bool:
     """Return True if matches is non-empty and every match has score > min_score."""
     return bool(matches) and all(m.score > min_score for m in matches)
+
+
+def has_all_matches_below_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> bool:
+    """Return True if matches is non-empty and every match has score < max_score."""
+    return bool(matches) and all(m.score < max_score for m in matches)
