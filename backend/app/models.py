@@ -2095,3 +2095,8 @@ METRICS_EXPORT_FORMATS = (
 def is_valid_metrics_export_format(fmt: str | None) -> bool:
     """Return True if fmt matches supported metrics export formats."""
     return fmt in METRICS_EXPORT_FORMATS
+
+
+def get_all_metrics_export_formats() -> tuple[str, ...]:
+    """Return all supported metrics export formats."""
+    return METRICS_EXPORT_FORMATS
