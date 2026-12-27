@@ -1166,3 +1166,10 @@ def strip_tabs(value: str) -> str:
 def has_no_control_characters(value: str) -> bool:
     """Return True if value contains no ASCII control characters (0x00-0x1F or 0x7F)."""
     return all(ord(ch) >= 32 and ord(ch) != 127 for ch in value)
+
+
+def is_valid_dotted_identifier(value: str) -> bool:
+    """Return True if value is non-empty dot-separated lowercase alphanumeric segments."""
+    if not value or value.startswith(".") or value.endswith(".") or ".." in value:
+        return False
+    return all(("a" <= ch <= "z") or ("0" <= ch <= "9") or ch in (".", "_") for ch in value)
