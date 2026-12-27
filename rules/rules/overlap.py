@@ -2791,3 +2791,10 @@ def has_all_matches_below_score(
 ) -> bool:
     """Return True if matches is non-empty and every match has score < max_score."""
     return bool(matches) and all(m.score < max_score for m in matches)
+
+
+def get_case_external_refs_sorted(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty external_refs across cases."""
+    return sorted({r.strip() for c in cases for r in c.external_refs if r and r.strip()})
