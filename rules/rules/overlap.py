@@ -2805,3 +2805,14 @@ def get_case_bureau_ids_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty bureau_id values across cases."""
     return sorted({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()})
+
+
+def filter_cases_by_matter_type_excluding(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> list[CaseFacts]:
+    """Filter cases excluding those matching the trimmed matter_type."""
+    excluded = matter_type.strip()
+    if not excluded:
+        return list(cases)
+    return [c for c in cases if c.matter_type != excluded]
