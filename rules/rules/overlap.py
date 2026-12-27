@@ -2816,3 +2816,11 @@ def filter_cases_by_matter_type_excluding(
     if not excluded:
         return list(cases)
     return [c for c in cases if c.matter_type != excluded]
+
+
+def count_cases_by_matter_type_excluding(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> int:
+    """Count cases not matching the trimmed matter_type."""
+    return len(filter_cases_by_matter_type_excluding(cases, matter_type))
