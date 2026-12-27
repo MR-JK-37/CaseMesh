@@ -1088,3 +1088,8 @@ def can_read_institutions_or_bureaus(role: str) -> bool:
 def get_roles_with_case_transfer_propose() -> tuple[str, ...]:
     """Return all roles permitted to propose case transfers."""
     return get_roles_with_action("case:transfer_propose")
+
+
+def get_roles_with_case_read_events() -> tuple[str, ...]:
+    """Return all roles permitted to read case event logs."""
+    return get_roles_with_action("case:read_events")
