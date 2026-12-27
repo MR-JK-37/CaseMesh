@@ -1083,3 +1083,8 @@ def can_manage_alerts_list_and_ack(role: str) -> bool:
 def can_read_institutions_or_bureaus(role: str) -> bool:
     """Return True if role can read institutions or list bureaus."""
     return can_any(role, ("institution:read", "bureau:list"))
+
+
+def get_roles_with_case_transfer_propose() -> tuple[str, ...]:
+    """Return all roles permitted to propose case transfers."""
+    return get_roles_with_action("case:transfer_propose")
