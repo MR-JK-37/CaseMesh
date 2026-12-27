@@ -2775,3 +2775,11 @@ def get_match_scores_min_max_tuple(
         return None
     scores = [m.score for m in matches]
     return (min(scores), max(scores))
+
+
+def has_all_matches_above_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> bool:
+    """Return True if matches is non-empty and every match has score > min_score."""
+    return bool(matches) and all(m.score > min_score for m in matches)
