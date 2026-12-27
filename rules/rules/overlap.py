@@ -2798,3 +2798,10 @@ def get_case_external_refs_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty external_refs across cases."""
     return sorted({r.strip() for c in cases for r in c.external_refs if r and r.strip()})
+
+
+def get_case_bureau_ids_sorted(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty bureau_id values across cases."""
+    return sorted({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()})
