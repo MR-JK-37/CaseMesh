@@ -1173,3 +1173,10 @@ def is_valid_dotted_identifier(value: str) -> bool:
     if not value or value.startswith(".") or value.endswith(".") or ".." in value:
         return False
     return all(("a" <= ch <= "z") or ("0" <= ch <= "9") or ch in (".", "_") for ch in value)
+
+
+def is_valid_digits_with_hyphens(value: str) -> bool:
+    """Return True if value is non-empty digits or hyphens without leading/trailing hyphens."""
+    return bool(value) and not value.startswith("-") and not value.endswith("-") and all(
+        ("0" <= ch <= "9") or ch == "-" for ch in value
+    )
