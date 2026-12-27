@@ -2765,3 +2765,13 @@ def get_candidate_institution_ids_sorted(
 ) -> list[str]:
     """Return sorted list of unique trimmed non-empty institution_id values across candidates."""
     return sorted({c.institution_id.strip() for c in candidates if c.institution_id and c.institution_id.strip()})
+
+
+def get_match_scores_min_max_tuple(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> tuple[float, float] | None:
+    """Return (min_score, max_score) tuple across matches, or None if empty."""
+    if not matches:
+        return None
+    scores = [m.score for m in matches]
+    return (min(scores), max(scores))
