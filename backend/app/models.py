@@ -2100,3 +2100,15 @@ def is_valid_metrics_export_format(fmt: str | None) -> bool:
 def get_all_metrics_export_formats() -> tuple[str, ...]:
     """Return all supported metrics export formats."""
     return METRICS_EXPORT_FORMATS
+
+
+TRACING_PROPAGATORS = (
+    "tracecontext",
+    "baggage",
+    "b3",
+)
+
+
+def is_valid_tracing_propagator(propagator: str | None) -> bool:
+    """Return True if propagator matches supported distributed tracing propagators."""
+    return propagator in TRACING_PROPAGATORS
