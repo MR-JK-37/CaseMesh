@@ -1185,3 +1185,8 @@ def is_valid_digits_with_hyphens(value: str) -> bool:
 def strip_punctuation_basic(value: str) -> str:
     """Remove common ASCII punctuation marks (.,!?;:'") from value."""
     return "".join(ch for ch in value if ch not in ".,!?;:'\"")
+
+
+def is_ascii_only(value: str) -> bool:
+    """Return True if every character in value is within the 7-bit ASCII range."""
+    return all(ord(ch) < 128 for ch in value)
