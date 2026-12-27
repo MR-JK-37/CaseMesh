@@ -2112,3 +2112,8 @@ TRACING_PROPAGATORS = (
 def is_valid_tracing_propagator(propagator: str | None) -> bool:
     """Return True if propagator matches supported distributed tracing propagators."""
     return propagator in TRACING_PROPAGATORS
+
+
+def get_all_tracing_propagators() -> tuple[str, ...]:
+    """Return all supported distributed tracing propagators."""
+    return TRACING_PROPAGATORS
