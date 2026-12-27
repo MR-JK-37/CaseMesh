@@ -673,3 +673,7 @@ export function getTooltipZIndexValue(): number {
 export function getHeaderZIndexValue(): number {
   return zIndex.header;
 }
+
+export function getDropdownZIndexValue(): number {
+  return zIndex.dropdown;
+}
