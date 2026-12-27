@@ -1093,3 +1093,8 @@ def get_roles_with_case_transfer_propose() -> tuple[str, ...]:
 def get_roles_with_case_read_events() -> tuple[str, ...]:
     """Return all roles permitted to read case event logs."""
     return get_roles_with_action("case:read_events")
+
+
+def can_propose_or_resolve_transfers(role: str) -> bool:
+    """Return True if role can propose or resolve case transfers."""
+    return can_any(role, ("case:transfer_propose", "case:transfer_resolve"))
