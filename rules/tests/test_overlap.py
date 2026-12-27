@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_match_scores_min_max_tuple,
     get_candidate_institution_ids_sorted,
     count_cases_by_matter_type_exact,
     filter_cases_by_matter_type_exact,
@@ -2972,3 +2973,11 @@ def test_get_candidate_institution_ids_sorted():
     c2 = InstitutionCandidate(institution_id=" i1 ", name="A")
     c3 = InstitutionCandidate(institution_id="i1", name="A dup")
     assert get_candidate_institution_ids_sorted([c1, c2, c3]) == ["i1", "i3"]
+
+
+def test_get_match_scores_min_max_tuple():
+    m1 = ResolutionMatch(institution_id="i1", score=0.4, reason="fuzzy")
+    m2 = ResolutionMatch(institution_id="i2", score=0.95, reason="exact")
+    m3 = ResolutionMatch(institution_id="i3", score=0.7, reason="alias")
+    assert get_match_scores_min_max_tuple([m1, m2, m3]) == (0.4, 0.95)
+    assert get_match_scores_min_max_tuple([]) is None
