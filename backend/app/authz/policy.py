@@ -1098,3 +1098,8 @@ def get_roles_with_case_read_events() -> tuple[str, ...]:
 def can_propose_or_resolve_transfers(role: str) -> bool:
     """Return True if role can propose or resolve case transfers."""
     return can_any(role, ("case:transfer_propose", "case:transfer_resolve"))
+
+
+def can_list_regions_or_bureaus(role: str) -> bool:
+    """Return True if role can list regions or bureaus."""
+    return can_any(role, ("region:list", "bureau:list"))
