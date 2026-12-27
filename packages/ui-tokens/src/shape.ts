@@ -681,3 +681,7 @@ export function getDropdownZIndexValue(): number {
 export function getCardZIndexValue(): number {
   return zIndex.card;
 }
+
+export function getBaseZIndexValue(): number {
+  return zIndex.base;
+}
