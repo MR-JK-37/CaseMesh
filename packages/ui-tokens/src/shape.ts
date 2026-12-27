@@ -685,3 +685,7 @@ export function getCardZIndexValue(): number {
 export function getBaseZIndexValue(): number {
   return zIndex.base;
 }
+
+export function getGridSizeValue(): number {
+  return spacing.grid;
+}
