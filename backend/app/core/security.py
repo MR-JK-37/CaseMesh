@@ -1180,3 +1180,8 @@ def is_valid_digits_with_hyphens(value: str) -> bool:
     return bool(value) and not value.startswith("-") and not value.endswith("-") and all(
         ("0" <= ch <= "9") or ch == "-" for ch in value
     )
+
+
+def strip_punctuation_basic(value: str) -> str:
+    """Remove common ASCII punctuation marks (.,!?;:'") from value."""
+    return "".join(ch for ch in value if ch not in ".,!?;:'\"")
