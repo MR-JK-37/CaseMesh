@@ -2758,3 +2758,10 @@ def count_cases_by_matter_type_exact(
 ) -> int:
     """Count cases matching the exact trimmed matter_type."""
     return len(filter_cases_by_matter_type_exact(cases, matter_type))
+
+
+def get_candidate_institution_ids_sorted(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> list[str]:
+    """Return sorted list of unique trimmed non-empty institution_id values across candidates."""
+    return sorted({c.institution_id.strip() for c in candidates if c.institution_id and c.institution_id.strip()})
