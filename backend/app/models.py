@@ -2083,3 +2083,15 @@ def is_valid_session_storage_backend(backend: str | None) -> bool:
 def get_all_session_storage_backends() -> tuple[str, ...]:
     """Return all supported session storage backends."""
     return SESSION_STORAGE_BACKENDS
+
+
+METRICS_EXPORT_FORMATS = (
+    "prometheus",
+    "otlp",
+    "json",
+)
+
+
+def is_valid_metrics_export_format(fmt: str | None) -> bool:
+    """Return True if fmt matches supported metrics export formats."""
+    return fmt in METRICS_EXPORT_FORMATS
