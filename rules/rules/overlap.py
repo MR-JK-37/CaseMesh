@@ -2848,3 +2848,12 @@ def get_candidate_districts_count_map(
             key = c.district.strip()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def get_match_scores_average(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> float:
+    """Return arithmetic mean of match scores, or 0.0 when matches is empty."""
+    if not matches:
+        return 0.0
+    return sum(m.score for m in matches) / len(matches)
