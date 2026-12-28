@@ -2824,3 +2824,15 @@ def count_cases_by_matter_type_excluding(
 ) -> int:
     """Count cases not matching the trimmed matter_type."""
     return len(filter_cases_by_matter_type_excluding(cases, matter_type))
+
+
+def get_candidate_states_count_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed non-empty candidate state to candidate count."""
+    counts: dict[str, int] = {}
+    for c in candidates:
+        if c.state and c.state.strip():
+            key = c.state.strip()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
