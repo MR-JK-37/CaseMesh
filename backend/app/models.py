@@ -2130,3 +2130,8 @@ STORAGE_TIER_CLASSES = (
 def is_valid_storage_tier_class(tier: str | None) -> bool:
     """Return True if tier matches supported storage tier classes."""
     return tier in STORAGE_TIER_CLASSES
+
+
+def get_all_storage_tier_classes() -> tuple[str, ...]:
+    """Return all supported storage tier classes."""
+    return STORAGE_TIER_CLASSES
