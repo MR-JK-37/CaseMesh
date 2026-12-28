@@ -1198,3 +1198,11 @@ def is_valid_alphanumeric_with_spaces(value: str) -> bool:
         ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == " "
         for ch in value
     )
+
+
+def is_valid_alphanumeric_with_hyphens(value: str) -> bool:
+    """Return True if value is non-empty ASCII letters, digits, or hyphens without leading/trailing hyphens."""
+    return bool(value) and not value.startswith("-") and not value.endswith("-") and all(
+        ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == "-"
+        for ch in value
+    )
