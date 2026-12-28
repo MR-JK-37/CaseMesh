@@ -2880,3 +2880,14 @@ def get_case_received_dates_sorted(
 ) -> list[dt.date]:
     """Return sorted list of unique received_at dates across cases."""
     return sorted({c.received_at.date() for c in cases})
+
+
+def filter_cases_by_case_ids_excluding(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    excluded_ids: set[str] | list[str] | tuple[str, ...],
+) -> list[CaseFacts]:
+    """Filter cases excluding those whose case_id is in excluded_ids."""
+    targets = {cid.strip() for cid in excluded_ids if cid and cid.strip()}
+    if not targets:
+        return list(cases)
+    return [c for c in cases if c.case_id not in targets]
