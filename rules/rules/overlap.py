@@ -2836,3 +2836,15 @@ def get_candidate_states_count_map(
             key = c.state.strip()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def get_candidate_districts_count_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed non-empty candidate district to candidate count."""
+    counts: dict[str, int] = {}
+    for c in candidates:
+        if c.district and c.district.strip():
+            key = c.district.strip()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
