@@ -2891,3 +2891,11 @@ def filter_cases_by_case_ids_excluding(
     if not targets:
         return list(cases)
     return [c for c in cases if c.case_id not in targets]
+
+
+def count_cases_by_case_ids_excluding(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    excluded_ids: set[str] | list[str] | tuple[str, ...],
+) -> int:
+    """Count cases whose case_id is not in excluded_ids."""
+    return len(filter_cases_by_case_ids_excluding(cases, excluded_ids))
