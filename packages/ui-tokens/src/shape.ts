@@ -701,3 +701,7 @@ export function getNormalMotionDurationValue(): number {
 export function getHighlightFadeDurationValue(): number {
   return motion.highlightFadeMs;
 }
+
+export function getSpringDampingValue(): number {
+  return motion.spring.damping;
+}
