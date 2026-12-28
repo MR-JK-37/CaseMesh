@@ -1118,3 +1118,8 @@ def get_roles_with_user_read() -> tuple[str, ...]:
 def can_manage_bureaus_list_and_manage(role: str) -> bool:
     """Return True if role can both list and manage bureaus."""
     return can_all(role, ("bureau:list", "bureau:manage"))
+
+
+def can_manage_regions_list_and_manage(role: str) -> bool:
+    """Return True if role can both list and manage regions."""
+    return can_all(role, ("region:list", "region:manage"))
