@@ -1206,3 +1206,8 @@ def is_valid_alphanumeric_with_hyphens(value: str) -> bool:
         ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == "-"
         for ch in value
     )
+
+
+def strip_digits(value: str) -> str:
+    """Remove all ASCII digit characters (0-9) from value."""
+    return "".join(ch for ch in value if not ("0" <= ch <= "9"))
