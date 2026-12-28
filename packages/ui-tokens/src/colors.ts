@@ -187,3 +187,7 @@ export function getBrandLightColor(): string {
 export function getInkLightColor(): string {
   return ink.light;
 }
+
+export function getInkDarkColor(): string {
+  return ink.dark;
+}
