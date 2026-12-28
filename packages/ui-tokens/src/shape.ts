@@ -693,3 +693,7 @@ export function getGridSizeValue(): number {
 export function getFastMotionDurationValue(): number {
   return motion.durationFastMs;
 }
+
+export function getNormalMotionDurationValue(): number {
+  return motion.durationNormalMs;
+}
