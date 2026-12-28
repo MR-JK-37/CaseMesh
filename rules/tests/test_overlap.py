@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_any_match_above_or_equal_score,
     has_any_match_below_or_equal_score,
     get_match_scores_average,
     get_candidate_districts_count_map,
@@ -3068,3 +3069,11 @@ def test_has_any_match_below_or_equal_score():
     assert has_any_match_below_or_equal_score([m1, m2], 0.5) is True
     assert has_any_match_below_or_equal_score([m1, m2], 0.4) is False
     assert has_any_match_below_or_equal_score([], 0.9) is False
+
+
+def test_has_any_match_above_or_equal_score():
+    m1 = ResolutionMatch(institution_id="i1", score=0.5, reason="fuzzy")
+    m2 = ResolutionMatch(institution_id="i2", score=0.9, reason="exact")
+    assert has_any_match_above_or_equal_score([m1, m2], 0.9) is True
+    assert has_any_match_above_or_equal_score([m1, m2], 0.95) is False
+    assert has_any_match_above_or_equal_score([], 0.1) is False
