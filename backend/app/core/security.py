@@ -1190,3 +1190,11 @@ def strip_punctuation_basic(value: str) -> str:
 def is_ascii_only(value: str) -> bool:
     """Return True if every character in value is within the 7-bit ASCII range."""
     return all(ord(ch) < 128 for ch in value)
+
+
+def is_valid_alphanumeric_with_spaces(value: str) -> bool:
+    """Return True if value is non-empty and contains only ASCII letters, digits, or spaces."""
+    return bool(value.strip()) and all(
+        ("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9") or ch == " "
+        for ch in value
+    )
