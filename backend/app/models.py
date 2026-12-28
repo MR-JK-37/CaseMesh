@@ -2117,3 +2117,16 @@ def is_valid_tracing_propagator(propagator: str | None) -> bool:
 def get_all_tracing_propagators() -> tuple[str, ...]:
     """Return all supported distributed tracing propagators."""
     return TRACING_PROPAGATORS
+
+
+STORAGE_TIER_CLASSES = (
+    "hot",
+    "warm",
+    "cold",
+    "archive",
+)
+
+
+def is_valid_storage_tier_class(tier: str | None) -> bool:
+    """Return True if tier matches supported storage tier classes."""
+    return tier in STORAGE_TIER_CLASSES
