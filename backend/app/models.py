@@ -2148,3 +2148,8 @@ BACKUP_COMPRESSION_MODES = (
 def is_valid_backup_compression_mode(mode: str | None) -> bool:
     """Return True if mode matches supported backup compression modes."""
     return mode in BACKUP_COMPRESSION_MODES
+
+
+def get_all_backup_compression_modes() -> tuple[str, ...]:
+    """Return all supported backup compression modes."""
+    return BACKUP_COMPRESSION_MODES
