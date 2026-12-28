@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    filter_cases_by_case_ids_excluding,
     get_case_received_dates_sorted,
     has_any_match_above_or_equal_score,
     has_any_match_below_or_equal_score,
@@ -3088,3 +3089,11 @@ def test_get_case_received_dates_sorted():
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="exam", external_refs=(), description=None, received_at=d2)
     c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="exam", external_refs=(), description=None, received_at=d3)
     assert get_case_received_dates_sorted([c1, c2, c3]) == [dt.date(2026, 1, 10), dt.date(2026, 1, 15)]
+
+
+def test_filter_cases_by_case_ids_excluding():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="exam", external_refs=(), description=None, received_at=now)
+    assert filter_cases_by_case_ids_excluding([c1, c2], {" c1 "}) == [c2]
+    assert filter_cases_by_case_ids_excluding([c1, c2], set()) == [c1, c2]
