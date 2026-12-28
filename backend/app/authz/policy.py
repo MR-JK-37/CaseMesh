@@ -1108,3 +1108,8 @@ def can_list_regions_or_bureaus(role: str) -> bool:
 def get_roles_with_user_list() -> tuple[str, ...]:
     """Return all roles permitted to list users."""
     return get_roles_with_action("user:list")
+
+
+def get_roles_with_user_read() -> tuple[str, ...]:
+    """Return all roles permitted to read user profiles."""
+    return get_roles_with_action("user:read")
