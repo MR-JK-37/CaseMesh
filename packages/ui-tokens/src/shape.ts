@@ -689,3 +689,7 @@ export function getBaseZIndexValue(): number {
 export function getGridSizeValue(): number {
   return spacing.grid;
 }
+
+export function getFastMotionDurationValue(): number {
+  return motion.durationFastMs;
+}
