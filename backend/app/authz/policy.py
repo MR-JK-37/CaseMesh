@@ -1103,3 +1103,8 @@ def can_propose_or_resolve_transfers(role: str) -> bool:
 def can_list_regions_or_bureaus(role: str) -> bool:
     """Return True if role can list regions or bureaus."""
     return can_any(role, ("region:list", "bureau:list"))
+
+
+def get_roles_with_user_list() -> tuple[str, ...]:
+    """Return all roles permitted to list users."""
+    return get_roles_with_action("user:list")
