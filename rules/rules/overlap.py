@@ -2857,3 +2857,11 @@ def get_match_scores_average(
     if not matches:
         return 0.0
     return sum(m.score for m in matches) / len(matches)
+
+
+def has_any_match_below_or_equal_score(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> bool:
+    """Return True if at least one resolution match has score <= max_score."""
+    return any(m.score <= max_score for m in matches)
