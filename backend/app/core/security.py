@@ -1211,3 +1211,8 @@ def is_valid_alphanumeric_with_hyphens(value: str) -> bool:
 def strip_digits(value: str) -> str:
     """Remove all ASCII digit characters (0-9) from value."""
     return "".join(ch for ch in value if not ("0" <= ch <= "9"))
+
+
+def count_digits(value: str) -> int:
+    """Count ASCII digit characters (0-9) in value."""
+    return sum(1 for ch in value if "0" <= ch <= "9")
