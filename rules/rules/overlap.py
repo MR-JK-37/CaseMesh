@@ -2873,3 +2873,10 @@ def has_any_match_above_or_equal_score(
 ) -> bool:
     """Return True if at least one resolution match has score >= min_score."""
     return any(m.score >= min_score for m in matches)
+
+
+def get_case_received_dates_sorted(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[dt.date]:
+    """Return sorted list of unique received_at dates across cases."""
+    return sorted({c.received_at.date() for c in cases})
