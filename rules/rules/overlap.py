@@ -2899,3 +2899,10 @@ def count_cases_by_case_ids_excluding(
 ) -> int:
     """Count cases whose case_id is not in excluded_ids."""
     return len(filter_cases_by_case_ids_excluding(cases, excluded_ids))
+
+
+def get_candidate_name_length_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of institution_id to trimmed name character length."""
+    return {c.institution_id: len(c.name.strip()) if c.name else 0 for c in candidates}
