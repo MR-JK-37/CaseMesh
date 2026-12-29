@@ -1133,3 +1133,8 @@ def get_roles_with_user_create() -> tuple[str, ...]:
 def get_roles_with_user_deactivate() -> tuple[str, ...]:
     """Return all roles permitted to deactivate user accounts."""
     return get_roles_with_action("user:deactivate")
+
+
+def can_manage_institution_aliases(role: str) -> bool:
+    """Return True if role is permitted to manage institution aliases."""
+    return can_any(role, ("institution:alias_manage",))
