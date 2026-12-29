@@ -2166,3 +2166,8 @@ JOB_SCHEDULER_MODES = (
 def is_valid_job_scheduler_mode(mode: str | None) -> bool:
     """Return True if mode matches supported job scheduler modes."""
     return mode in JOB_SCHEDULER_MODES
+
+
+def get_all_job_scheduler_modes() -> tuple[str, ...]:
+    """Return all supported job scheduler modes."""
+    return JOB_SCHEDULER_MODES
