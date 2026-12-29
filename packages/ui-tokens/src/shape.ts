@@ -709,3 +709,7 @@ export function getSpringDampingValue(): number {
 export function getSpringStiffnessValue(): number {
   return motion.spring.stiffness;
 }
+
+export function getCardPaddingSmValue(): number {
+  return 12;
+}
