@@ -2936,3 +2936,11 @@ def filter_candidates_by_district_exact(
     if not target:
         return []
     return [c for c in candidates if c.district == target]
+
+
+def count_candidates_by_district_exact(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    district: str,
+) -> int:
+    """Count candidates matching the exact trimmed district."""
+    return len(filter_candidates_by_district_exact(candidates, district))
