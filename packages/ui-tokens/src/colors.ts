@@ -191,3 +191,7 @@ export function getInkLightColor(): string {
 export function getInkDarkColor(): string {
   return ink.dark;
 }
+
+export function getOutlineLightColor(): string {
+  return outline.light;
+}
