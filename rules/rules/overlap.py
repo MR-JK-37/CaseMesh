@@ -2917,3 +2917,11 @@ def filter_candidates_by_state_exact(
     if not target:
         return []
     return [c for c in candidates if c.state == target]
+
+
+def count_candidates_by_state_exact(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    state: str,
+) -> int:
+    """Count candidates matching the exact trimmed state."""
+    return len(filter_candidates_by_state_exact(candidates, state))
