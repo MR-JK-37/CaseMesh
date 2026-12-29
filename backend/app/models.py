@@ -2184,3 +2184,8 @@ FEATURE_ROLLOUT_STRATEGIES = (
 def is_valid_feature_rollout_strategy(strategy: str | None) -> bool:
     """Return True if strategy matches supported feature rollout strategies."""
     return strategy in FEATURE_ROLLOUT_STRATEGIES
+
+
+def get_all_feature_rollout_strategies() -> tuple[str, ...]:
+    """Return all supported feature rollout strategies."""
+    return FEATURE_ROLLOUT_STRATEGIES
