@@ -717,3 +717,7 @@ export function getCardPaddingSmValue(): number {
 export function getCardPaddingMdValue(): number {
   return 16;
 }
+
+export function getCardPaddingLgValue(): number {
+  return 24;
+}
