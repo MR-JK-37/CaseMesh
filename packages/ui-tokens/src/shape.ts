@@ -705,3 +705,7 @@ export function getHighlightFadeDurationValue(): number {
 export function getSpringDampingValue(): number {
   return motion.spring.damping;
 }
+
+export function getSpringStiffnessValue(): number {
+  return motion.spring.stiffness;
+}
