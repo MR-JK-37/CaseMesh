@@ -2153,3 +2153,16 @@ def is_valid_backup_compression_mode(mode: str | None) -> bool:
 def get_all_backup_compression_modes() -> tuple[str, ...]:
     """Return all supported backup compression modes."""
     return BACKUP_COMPRESSION_MODES
+
+
+JOB_SCHEDULER_MODES = (
+    "cron",
+    "interval",
+    "one_shot",
+    "event_driven",
+)
+
+
+def is_valid_job_scheduler_mode(mode: str | None) -> bool:
+    """Return True if mode matches supported job scheduler modes."""
+    return mode in JOB_SCHEDULER_MODES
