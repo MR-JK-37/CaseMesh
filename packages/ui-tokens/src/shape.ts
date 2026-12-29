@@ -713,3 +713,7 @@ export function getSpringStiffnessValue(): number {
 export function getCardPaddingSmValue(): number {
   return 12;
 }
+
+export function getCardPaddingMdValue(): number {
+  return 16;
+}
