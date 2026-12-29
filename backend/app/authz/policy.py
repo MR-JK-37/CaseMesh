@@ -1128,3 +1128,8 @@ def can_manage_regions_list_and_manage(role: str) -> bool:
 def get_roles_with_user_create() -> tuple[str, ...]:
     """Return all roles permitted to create user accounts."""
     return get_roles_with_action("user:create")
+
+
+def get_roles_with_user_deactivate() -> tuple[str, ...]:
+    """Return all roles permitted to deactivate user accounts."""
+    return get_roles_with_action("user:deactivate")
