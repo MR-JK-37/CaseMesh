@@ -2952,3 +2952,10 @@ def get_match_scores_rounded_tuple(
 ) -> tuple[float, ...]:
     """Return tuple of resolution match scores rounded to the specified decimal digits."""
     return tuple(round(m.score, digits) for m in matches)
+
+
+def get_case_external_refs_count_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping of case_id to number of external references on that case."""
+    return {c.case_id: len(c.external_refs) for c in cases}
