@@ -1221,3 +1221,8 @@ def count_digits(value: str) -> int:
 def count_letters(value: str) -> int:
     """Count ASCII letter characters (A-Z, a-z) in value."""
     return sum(1 for ch in value if ("a" <= ch <= "z") or ("A" <= ch <= "Z"))
+
+
+def strip_letters(value: str) -> str:
+    """Remove all ASCII letter characters (A-Z, a-z) from value."""
+    return "".join(ch for ch in value if not (("a" <= ch <= "z") or ("A" <= ch <= "Z")))
