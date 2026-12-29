@@ -1226,3 +1226,8 @@ def count_letters(value: str) -> int:
 def strip_letters(value: str) -> str:
     """Remove all ASCII letter characters (A-Z, a-z) from value."""
     return "".join(ch for ch in value if not (("a" <= ch <= "z") or ("A" <= ch <= "Z")))
+
+
+def has_uppercase(value: str) -> bool:
+    """Return True if value contains at least one uppercase ASCII letter (A-Z)."""
+    return any("A" <= ch <= "Z" for ch in value)
