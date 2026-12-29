@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    filter_candidates_by_state_exact,
     get_candidate_name_length_map,
     count_cases_by_case_ids_excluding,
     filter_cases_by_case_ids_excluding,
@@ -3113,3 +3114,10 @@ def test_get_candidate_name_length_map():
     c1 = InstitutionCandidate(institution_id="i1", name=" Alpha ")
     c2 = InstitutionCandidate(institution_id="i2", name="Beta")
     assert get_candidate_name_length_map([c1, c2]) == {"i1": 5, "i2": 4}
+
+
+def test_filter_candidates_by_state_exact():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", state="Karnataka")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", state="Kerala")
+    assert filter_candidates_by_state_exact([c1, c2], " Karnataka ") == [c1]
+    assert filter_candidates_by_state_exact([c1], "") == []
