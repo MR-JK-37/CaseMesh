@@ -2171,3 +2171,16 @@ def is_valid_job_scheduler_mode(mode: str | None) -> bool:
 def get_all_job_scheduler_modes() -> tuple[str, ...]:
     """Return all supported job scheduler modes."""
     return JOB_SCHEDULER_MODES
+
+
+FEATURE_ROLLOUT_STRATEGIES = (
+    "all_at_once",
+    "percentage",
+    "allowlist",
+    "canary",
+)
+
+
+def is_valid_feature_rollout_strategy(strategy: str | None) -> bool:
+    """Return True if strategy matches supported feature rollout strategies."""
+    return strategy in FEATURE_ROLLOUT_STRATEGIES
