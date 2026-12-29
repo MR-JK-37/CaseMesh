@@ -74,6 +74,7 @@
   "common.open": "Open",
   "common.submitted": "Submitted",
   "common.onHold": "On hold",
+  "common.underReview": "Under review",
   "common.inProgress": "In progress",
   "common.draft": "Draft",
   "common.closed": "Closed",
