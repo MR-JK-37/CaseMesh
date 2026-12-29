@@ -1231,3 +1231,8 @@ def strip_letters(value: str) -> str:
 def has_uppercase(value: str) -> bool:
     """Return True if value contains at least one uppercase ASCII letter (A-Z)."""
     return any("A" <= ch <= "Z" for ch in value)
+
+
+def has_lowercase(value: str) -> bool:
+    """Return True if value contains at least one lowercase ASCII letter (a-z)."""
+    return any("a" <= ch <= "z" for ch in value)
