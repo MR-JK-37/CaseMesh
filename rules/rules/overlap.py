@@ -2906,3 +2906,14 @@ def get_candidate_name_length_map(
 ) -> dict[str, int]:
     """Return mapping of institution_id to trimmed name character length."""
     return {c.institution_id: len(c.name.strip()) if c.name else 0 for c in candidates}
+
+
+def filter_candidates_by_state_exact(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+    state: str,
+) -> list[InstitutionCandidate]:
+    """Filter candidates matching the exact trimmed state."""
+    target = state.strip()
+    if not target:
+        return []
+    return [c for c in candidates if c.state == target]
