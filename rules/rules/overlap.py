@@ -2944,3 +2944,11 @@ def count_candidates_by_district_exact(
 ) -> int:
     """Count candidates matching the exact trimmed district."""
     return len(filter_candidates_by_district_exact(candidates, district))
+
+
+def get_match_scores_rounded_tuple(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    digits: int = 2,
+) -> tuple[float, ...]:
+    """Return tuple of resolution match scores rounded to the specified decimal digits."""
+    return tuple(round(m.score, digits) for m in matches)
