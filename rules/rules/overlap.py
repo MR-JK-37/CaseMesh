@@ -2959,3 +2959,15 @@ def get_case_external_refs_count_map(
 ) -> dict[str, int]:
     """Return mapping of case_id to number of external references on that case."""
     return {c.case_id: len(c.external_refs) for c in cases}
+
+
+def get_case_bureau_ids_count_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed non-empty bureau_id to case count."""
+    counts: dict[str, int] = {}
+    for c in cases:
+        if c.bureau_id and c.bureau_id.strip():
+            key = c.bureau_id.strip()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
