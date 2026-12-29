@@ -1123,3 +1123,8 @@ def can_manage_bureaus_list_and_manage(role: str) -> bool:
 def can_manage_regions_list_and_manage(role: str) -> bool:
     """Return True if role can both list and manage regions."""
     return can_all(role, ("region:list", "region:manage"))
+
+
+def get_roles_with_user_create() -> tuple[str, ...]:
+    """Return all roles permitted to create user accounts."""
+    return get_roles_with_action("user:create")
