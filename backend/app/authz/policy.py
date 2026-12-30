@@ -1153,3 +1153,8 @@ def get_roles_with_user_assign() -> tuple[str, ...]:
 def get_roles_with_user_update_role() -> tuple[str, ...]:
     """Return all roles permitted to update user roles."""
     return get_roles_with_action("user:update_role")
+
+
+def can_manage_sessions_list_and_revoke(role: str) -> bool:
+    """Return True if role can both list and revoke own sessions."""
+    return can_all(role, ("session:list_own", "session:revoke_own"))
