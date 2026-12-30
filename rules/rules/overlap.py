@@ -3035,3 +3035,10 @@ def get_case_matter_types_count_map(
             key = c.matter_type.strip()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def get_case_external_refs_flat_list(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> list[str]:
+    """Return flattened list of trimmed non-empty external references across cases preserving order."""
+    return [r.strip() for c in cases for r in c.external_refs if r and r.strip()]
