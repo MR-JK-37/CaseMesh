@@ -2996,3 +2996,11 @@ def filter_matches_by_reason_exact(
     if not target:
         return []
     return [m for m in matches if m.reason == target]
+
+
+def count_matches_by_reason_exact(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> int:
+    """Count resolution matches matching the exact trimmed reason."""
+    return len(filter_matches_by_reason_exact(matches, reason))
