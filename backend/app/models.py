@@ -2207,3 +2207,14 @@ def is_valid_api_key_scope(scope: str | None) -> bool:
 def get_all_api_key_scopes() -> tuple[str, ...]:
     """Return all supported API key scopes."""
     return API_KEY_SCOPES
+
+
+TLS_PROTOCOL_VERSIONS = (
+    "TLSv1.2",
+    "TLSv1.3",
+)
+
+
+def is_valid_tls_protocol_version(version: str | None) -> bool:
+    """Return True if version matches supported TLS protocol versions."""
+    return version in TLS_PROTOCOL_VERSIONS
