@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_case_matter_types_count_map,
     count_matches_by_reason_excluding,
     filter_matches_by_reason_excluding,
     count_matches_by_reason_exact,
@@ -3215,3 +3216,11 @@ def test_count_matches_by_reason_excluding():
     m2 = ResolutionMatch(institution_id="i2", score=0.7, reason="fuzzy")
     m3 = ResolutionMatch(institution_id="i3", score=0.8, reason="alias")
     assert count_matches_by_reason_excluding([m1, m2, m3], "exact") == 2
+
+
+def test_get_case_matter_types_count_map():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type=" admission ", external_refs=(), description=None, received_at=now)
+    c3 = CaseFacts(case_id="c3", bureau_id="b1", matter_type="exam", external_refs=(), description=None, received_at=now)
+    assert get_case_matter_types_count_map([c1, c2, c3]) == {"admission": 2, "exam": 1}
