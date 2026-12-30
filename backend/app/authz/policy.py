@@ -1148,3 +1148,8 @@ def can_list_or_read_audit_and_cases(role: str) -> bool:
 def get_roles_with_user_assign() -> tuple[str, ...]:
     """Return all roles permitted to assign users."""
     return get_roles_with_action("user:assign")
+
+
+def get_roles_with_user_update_role() -> tuple[str, ...]:
+    """Return all roles permitted to update user roles."""
+    return get_roles_with_action("user:update_role")
