@@ -725,3 +725,7 @@ export function getCardPaddingLgValue(): number {
 export function getBorderWidthThinValue(): number {
   return 1;
 }
+
+export function getBorderWidthMediumValue(): number {
+  return 2;
+}
