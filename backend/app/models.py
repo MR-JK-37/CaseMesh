@@ -2189,3 +2189,16 @@ def is_valid_feature_rollout_strategy(strategy: str | None) -> bool:
 def get_all_feature_rollout_strategies() -> tuple[str, ...]:
     """Return all supported feature rollout strategies."""
     return FEATURE_ROLLOUT_STRATEGIES
+
+
+API_KEY_SCOPES = (
+    "ingest:write",
+    "case:read",
+    "audit:read",
+    "health:read",
+)
+
+
+def is_valid_api_key_scope(scope: str | None) -> bool:
+    """Return True if scope matches supported API key scopes."""
+    return scope in API_KEY_SCOPES
