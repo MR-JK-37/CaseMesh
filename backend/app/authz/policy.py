@@ -1158,3 +1158,8 @@ def get_roles_with_user_update_role() -> tuple[str, ...]:
 def can_manage_sessions_list_and_revoke(role: str) -> bool:
     """Return True if role can both list and revoke own sessions."""
     return can_all(role, ("session:list_own", "session:revoke_own"))
+
+
+def can_manage_own_totp(role: str) -> bool:
+    """Return True if role is permitted to enroll self TOTP."""
+    return can_any(role, ("totp:enroll_self",))
