@@ -1236,3 +1236,8 @@ def has_uppercase(value: str) -> bool:
 def has_lowercase(value: str) -> bool:
     """Return True if value contains at least one lowercase ASCII letter (a-z)."""
     return any("a" <= ch <= "z" for ch in value)
+
+
+def has_digit(value: str) -> bool:
+    """Return True if value contains at least one ASCII digit (0-9)."""
+    return any("0" <= ch <= "9" for ch in value)
