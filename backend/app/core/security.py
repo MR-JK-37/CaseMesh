@@ -1250,3 +1250,8 @@ def has_special_character(value: str) -> bool:
         and not (("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9"))
         for ch in value
     )
+
+
+def strip_underscores(value: str) -> str:
+    """Remove all underscore characters from value."""
+    return value.replace("_", "")
