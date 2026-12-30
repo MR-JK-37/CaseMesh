@@ -3015,3 +3015,11 @@ def filter_matches_by_reason_excluding(
     if not excluded:
         return list(matches)
     return [m for m in matches if m.reason != excluded]
+
+
+def count_matches_by_reason_excluding(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> int:
+    """Count resolution matches not matching the trimmed reason."""
+    return len(filter_matches_by_reason_excluding(matches, reason))
