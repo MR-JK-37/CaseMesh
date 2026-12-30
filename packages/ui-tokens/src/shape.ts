@@ -733,3 +733,7 @@ export function getBorderWidthMediumValue(): number {
 export function getBorderWidthThickValue(): number {
   return 4;
 }
+
+export function getAvatarSizeSmValue(): number {
+  return 24;
+}
