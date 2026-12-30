@@ -2985,3 +2985,14 @@ def get_candidate_districts_length_map(
 ) -> dict[str, int]:
     """Return mapping of institution_id to trimmed district character length (0 if missing)."""
     return {c.institution_id: len(c.district.strip()) if c.district else 0 for c in candidates}
+
+
+def filter_matches_by_reason_exact(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches matching the exact trimmed reason."""
+    target = reason.strip()
+    if not target:
+        return []
+    return [m for m in matches if m.reason == target]
