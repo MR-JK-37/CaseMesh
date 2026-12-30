@@ -3023,3 +3023,15 @@ def count_matches_by_reason_excluding(
 ) -> int:
     """Count resolution matches not matching the trimmed reason."""
     return len(filter_matches_by_reason_excluding(matches, reason))
+
+
+def get_case_matter_types_count_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed non-empty matter_type to case count."""
+    counts: dict[str, int] = {}
+    for c in cases:
+        if c.matter_type and c.matter_type.strip():
+            key = c.matter_type.strip()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
