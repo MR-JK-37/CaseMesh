@@ -1241,3 +1241,12 @@ def has_lowercase(value: str) -> bool:
 def has_digit(value: str) -> bool:
     """Return True if value contains at least one ASCII digit (0-9)."""
     return any("0" <= ch <= "9" for ch in value)
+
+
+def has_special_character(value: str) -> bool:
+    """Return True if value contains at least one printable non-alphanumeric, non-space ASCII character."""
+    return any(
+        33 <= ord(ch) <= 126
+        and not (("a" <= ch <= "z") or ("A" <= ch <= "Z") or ("0" <= ch <= "9"))
+        for ch in value
+    )
