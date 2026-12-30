@@ -3004,3 +3004,14 @@ def count_matches_by_reason_exact(
 ) -> int:
     """Count resolution matches matching the exact trimmed reason."""
     return len(filter_matches_by_reason_exact(matches, reason))
+
+
+def filter_matches_by_reason_excluding(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches excluding those matching the trimmed reason."""
+    excluded = reason.strip()
+    if not excluded:
+        return list(matches)
+    return [m for m in matches if m.reason != excluded]
