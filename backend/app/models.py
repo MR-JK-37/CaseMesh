@@ -2218,3 +2218,8 @@ TLS_PROTOCOL_VERSIONS = (
 def is_valid_tls_protocol_version(version: str | None) -> bool:
     """Return True if version matches supported TLS protocol versions."""
     return version in TLS_PROTOCOL_VERSIONS
+
+
+def get_all_tls_protocol_versions() -> tuple[str, ...]:
+    """Return all supported TLS protocol versions."""
+    return TLS_PROTOCOL_VERSIONS
