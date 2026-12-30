@@ -75,6 +75,7 @@
   "common.submitted": "Submitted",
   "common.onHold": "On hold",
   "common.escalating": "Escalating",
+  "common.flagged": "Flagged",
   "common.underReview": "Under review",
   "common.inProgress": "In progress",
   "common.draft": "Draft",
