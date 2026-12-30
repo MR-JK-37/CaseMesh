@@ -729,3 +729,7 @@ export function getBorderWidthThinValue(): number {
 export function getBorderWidthMediumValue(): number {
   return 2;
 }
+
+export function getBorderWidthThickValue(): number {
+  return 4;
+}
