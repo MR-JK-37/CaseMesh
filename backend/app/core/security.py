@@ -1255,3 +1255,8 @@ def has_special_character(value: str) -> bool:
 def strip_underscores(value: str) -> str:
     """Remove all underscore characters from value."""
     return value.replace("_", "")
+
+
+def strip_hyphens(value: str) -> str:
+    """Remove all hyphen characters from value."""
+    return value.replace("-", "")
