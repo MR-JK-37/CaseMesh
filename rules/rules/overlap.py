@@ -2978,3 +2978,10 @@ def get_candidate_states_length_map(
 ) -> dict[str, int]:
     """Return mapping of institution_id to trimmed state character length (0 if missing)."""
     return {c.institution_id: len(c.state.strip()) if c.state else 0 for c in candidates}
+
+
+def get_candidate_districts_length_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of institution_id to trimmed district character length (0 if missing)."""
+    return {c.institution_id: len(c.district.strip()) if c.district else 0 for c in candidates}
