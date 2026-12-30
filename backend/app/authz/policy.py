@@ -1143,3 +1143,8 @@ def can_manage_institution_aliases(role: str) -> bool:
 def can_list_or_read_audit_and_cases(role: str) -> bool:
     """Return True if role can read audit logs and list cases."""
     return can_all(role, ("audit:read", "case:list"))
+
+
+def get_roles_with_user_assign() -> tuple[str, ...]:
+    """Return all roles permitted to assign users."""
+    return get_roles_with_action("user:assign")
