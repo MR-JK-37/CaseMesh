@@ -2971,3 +2971,10 @@ def get_case_bureau_ids_count_map(
             key = c.bureau_id.strip()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def get_candidate_states_length_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of institution_id to trimmed state character length (0 if missing)."""
+    return {c.institution_id: len(c.state.strip()) if c.state else 0 for c in candidates}
