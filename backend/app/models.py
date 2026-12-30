@@ -2202,3 +2202,8 @@ API_KEY_SCOPES = (
 def is_valid_api_key_scope(scope: str | None) -> bool:
     """Return True if scope matches supported API key scopes."""
     return scope in API_KEY_SCOPES
+
+
+def get_all_api_key_scopes() -> tuple[str, ...]:
+    """Return all supported API key scopes."""
+    return API_KEY_SCOPES
