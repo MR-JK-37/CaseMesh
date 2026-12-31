@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_candidate_permanent_ids_length_map,
     get_case_external_refs_flat_list,
     get_case_matter_types_count_map,
     count_matches_by_reason_excluding,
@@ -3232,3 +3233,9 @@ def test_get_case_external_refs_flat_list():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(" R1 ", "R2"), description=None, received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="exam", external_refs=("", "R1"), description=None, received_at=now)
     assert get_case_external_refs_flat_list([c1, c2]) == ["R1", "R2", "R1"]
+
+
+def test_get_candidate_permanent_ids_length_map():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", permanent_id=" 1-101 ")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", permanent_id=None)
+    assert get_candidate_permanent_ids_length_map([c1, c2]) == {"i1": 5, "i2": 0}
