@@ -3042,3 +3042,10 @@ def get_case_external_refs_flat_list(
 ) -> list[str]:
     """Return flattened list of trimmed non-empty external references across cases preserving order."""
     return [r.strip() for c in cases for r in c.external_refs if r and r.strip()]
+
+
+def get_candidate_permanent_ids_length_map(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> dict[str, int]:
+    """Return mapping of institution_id to trimmed permanent_id character length (0 if missing)."""
+    return {c.institution_id: len(c.permanent_id.strip()) if c.permanent_id else 0 for c in candidates}
