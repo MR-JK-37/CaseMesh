@@ -1270,3 +1270,8 @@ def strip_colons(value: str) -> str:
 def strip_slashes(value: str) -> str:
     """Remove forward and backward slash characters from value."""
     return value.replace("/", "").replace("\\", "")
+
+
+def count_uppercase(value: str) -> int:
+    """Count uppercase ASCII letters (A-Z) in value."""
+    return sum(1 for ch in value if "A" <= ch <= "Z")
