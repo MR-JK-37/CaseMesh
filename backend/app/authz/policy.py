@@ -1173,3 +1173,8 @@ def get_roles_with_view_manage() -> tuple[str, ...]:
 def get_roles_with_institution_verify() -> tuple[str, ...]:
     """Return all roles permitted to verify institutions."""
     return get_roles_with_action("institution:verify")
+
+
+def can_manage_cases_assign_and_escalate(role: str) -> bool:
+    """Return True if role can both assign and escalate cases."""
+    return can_all(role, ("case:assign", "case:escalate"))
