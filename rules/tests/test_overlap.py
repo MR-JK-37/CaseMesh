@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_any_case_with_matter_type,
     get_case_external_refs_unique_count_map,
     count_matches_by_max_score_exclusive,
     filter_matches_by_max_score_exclusive,
@@ -3277,3 +3278,11 @@ def test_get_case_external_refs_unique_count_map():
     c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", " R1 ", "R2"), description=None, received_at=now)
     c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="exam", external_refs=("",), description=None, received_at=now)
     assert get_case_external_refs_unique_count_map([c1, c2]) == {"c1": 2, "c2": 0}
+
+
+def test_has_any_case_with_matter_type():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=(), description=None, received_at=now)
+    assert has_any_case_with_matter_type([c1], " admission ") is True
+    assert has_any_case_with_matter_type([c1], "exam") is False
+    assert has_any_case_with_matter_type([c1], "") is False
