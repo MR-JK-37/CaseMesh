@@ -745,3 +745,7 @@ export function getAvatarSizeMdValue(): number {
 export function getAvatarSizeLgValue(): number {
   return 40;
 }
+
+export function getAvatarSizeXlValue(): number {
+  return 48;
+}
