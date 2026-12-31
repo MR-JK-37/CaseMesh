@@ -2254,3 +2254,8 @@ REPORT_REFRESH_INTERVALS = (
 def is_valid_report_refresh_interval(interval: str | None) -> bool:
     """Return True if interval matches supported report refresh intervals."""
     return interval in REPORT_REFRESH_INTERVALS
+
+
+def get_all_report_refresh_intervals() -> tuple[str, ...]:
+    """Return all supported report refresh intervals."""
+    return REPORT_REFRESH_INTERVALS
