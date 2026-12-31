@@ -1168,3 +1168,8 @@ def can_manage_own_totp(role: str) -> bool:
 def get_roles_with_view_manage() -> tuple[str, ...]:
     """Return all roles permitted to manage saved views."""
     return get_roles_with_action("view:manage")
+
+
+def get_roles_with_institution_verify() -> tuple[str, ...]:
+    """Return all roles permitted to verify institutions."""
+    return get_roles_with_action("institution:verify")
