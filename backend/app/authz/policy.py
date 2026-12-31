@@ -1178,3 +1178,8 @@ def get_roles_with_institution_verify() -> tuple[str, ...]:
 def can_manage_cases_assign_and_escalate(role: str) -> bool:
     """Return True if role can both assign and escalate cases."""
     return can_all(role, ("case:assign", "case:escalate"))
+
+
+def can_read_audit_and_list_alerts(role: str) -> bool:
+    """Return True if role can both read audit logs and list alerts."""
+    return can_all(role, ("audit:read", "alert:list"))
