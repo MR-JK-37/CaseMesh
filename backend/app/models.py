@@ -2223,3 +2223,16 @@ def is_valid_tls_protocol_version(version: str | None) -> bool:
 def get_all_tls_protocol_versions() -> tuple[str, ...]:
     """Return all supported TLS protocol versions."""
     return TLS_PROTOCOL_VERSIONS
+
+
+AUDIT_LOG_TARGETS = (
+    "stdout",
+    "database",
+    "syslog",
+    "webhook",
+)
+
+
+def is_valid_audit_log_target(target: str | None) -> bool:
+    """Return True if target matches supported audit log sink targets."""
+    return target in AUDIT_LOG_TARGETS
