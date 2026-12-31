@@ -1265,3 +1265,8 @@ def strip_hyphens(value: str) -> str:
 def strip_colons(value: str) -> str:
     """Remove all colon characters from value."""
     return value.replace(":", "")
+
+
+def strip_slashes(value: str) -> str:
+    """Remove forward and backward slash characters from value."""
+    return value.replace("/", "").replace("\\", "")
