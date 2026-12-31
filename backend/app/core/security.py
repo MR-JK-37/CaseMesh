@@ -1275,3 +1275,8 @@ def strip_slashes(value: str) -> str:
 def count_uppercase(value: str) -> int:
     """Count uppercase ASCII letters (A-Z) in value."""
     return sum(1 for ch in value if "A" <= ch <= "Z")
+
+
+def count_lowercase(value: str) -> int:
+    """Count lowercase ASCII letters (a-z) in value."""
+    return sum(1 for ch in value if "a" <= ch <= "z")
