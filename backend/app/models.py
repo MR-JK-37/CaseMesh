@@ -2236,3 +2236,8 @@ AUDIT_LOG_TARGETS = (
 def is_valid_audit_log_target(target: str | None) -> bool:
     """Return True if target matches supported audit log sink targets."""
     return target in AUDIT_LOG_TARGETS
+
+
+def get_all_audit_log_targets() -> tuple[str, ...]:
+    """Return all supported audit log sink targets."""
+    return AUDIT_LOG_TARGETS
