@@ -749,3 +749,7 @@ export function getAvatarSizeLgValue(): number {
 export function getAvatarSizeXlValue(): number {
   return 48;
 }
+
+export function getHighlightFadeMsValue(): number {
+  return motion.highlightFadeMs;
+}
