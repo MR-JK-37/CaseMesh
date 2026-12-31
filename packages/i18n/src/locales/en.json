@@ -76,6 +76,7 @@
   "common.onHold": "On hold",
   "common.escalating": "Escalating",
   "common.cleared": "Cleared",
+  "common.verifiedRecord": "Verified record",
   "common.flagged": "Flagged",
   "common.underReview": "Under review",
   "common.inProgress": "In progress",
