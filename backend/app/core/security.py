@@ -1260,3 +1260,8 @@ def strip_underscores(value: str) -> str:
 def strip_hyphens(value: str) -> str:
     """Remove all hyphen characters from value."""
     return value.replace("-", "")
+
+
+def strip_colons(value: str) -> str:
+    """Remove all colon characters from value."""
+    return value.replace(":", "")
