@@ -3049,3 +3049,11 @@ def get_candidate_permanent_ids_length_map(
 ) -> dict[str, int]:
     """Return mapping of institution_id to trimmed permanent_id character length (0 if missing)."""
     return {c.institution_id: len(c.permanent_id.strip()) if c.permanent_id else 0 for c in candidates}
+
+
+def filter_matches_by_min_score_exclusive(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    min_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches keeping those with score strictly greater than min_score."""
+    return [m for m in matches if m.score > min_score]
