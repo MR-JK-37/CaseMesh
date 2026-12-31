@@ -3102,3 +3102,14 @@ def has_any_case_with_matter_type(
     if not target:
         return False
     return any(c.matter_type == target for c in cases)
+
+
+def has_any_case_with_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> bool:
+    """Return True if at least one case matches the trimmed bureau_id."""
+    target = bureau_id.strip()
+    if not target:
+        return False
+    return any(c.bureau_id == target for c in cases)
