@@ -3091,3 +3091,14 @@ def get_case_external_refs_unique_count_map(
         c.case_id: len({r.strip() for r in c.external_refs if r and r.strip()})
         for c in cases
     }
+
+
+def has_any_case_with_matter_type(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> bool:
+    """Return True if at least one case matches the trimmed matter_type."""
+    target = matter_type.strip()
+    if not target:
+        return False
+    return any(c.matter_type == target for c in cases)
