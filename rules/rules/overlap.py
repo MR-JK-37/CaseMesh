@@ -3065,3 +3065,11 @@ def count_matches_by_min_score_exclusive(
 ) -> int:
     """Count resolution matches with score strictly greater than min_score."""
     return len(filter_matches_by_min_score_exclusive(matches, min_score))
+
+
+def filter_matches_by_max_score_exclusive(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    max_score: float,
+) -> list[ResolutionMatch]:
+    """Filter resolution matches keeping those with score strictly less than max_score."""
+    return [m for m in matches if m.score < max_score]
