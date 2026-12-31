@@ -1163,3 +1163,8 @@ def can_manage_sessions_list_and_revoke(role: str) -> bool:
 def can_manage_own_totp(role: str) -> bool:
     """Return True if role is permitted to enroll self TOTP."""
     return can_any(role, ("totp:enroll_self",))
+
+
+def get_roles_with_view_manage() -> tuple[str, ...]:
+    """Return all roles permitted to manage saved views."""
+    return get_roles_with_action("view:manage")
