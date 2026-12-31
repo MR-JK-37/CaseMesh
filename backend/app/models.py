@@ -2241,3 +2241,16 @@ def is_valid_audit_log_target(target: str | None) -> bool:
 def get_all_audit_log_targets() -> tuple[str, ...]:
     """Return all supported audit log sink targets."""
     return AUDIT_LOG_TARGETS
+
+
+REPORT_REFRESH_INTERVALS = (
+    "manual",
+    "hourly",
+    "daily",
+    "weekly",
+)
+
+
+def is_valid_report_refresh_interval(interval: str | None) -> bool:
+    """Return True if interval matches supported report refresh intervals."""
+    return interval in REPORT_REFRESH_INTERVALS
