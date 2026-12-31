@@ -3081,3 +3081,13 @@ def count_matches_by_max_score_exclusive(
 ) -> int:
     """Count resolution matches with score strictly less than max_score."""
     return len(filter_matches_by_max_score_exclusive(matches, max_score))
+
+
+def get_case_external_refs_unique_count_map(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> dict[str, int]:
+    """Return mapping of case_id to count of unique trimmed non-empty external references."""
+    return {
+        c.case_id: len({r.strip() for r in c.external_refs if r and r.strip()})
+        for c in cases
+    }
