@@ -77,6 +77,7 @@
   "common.escalating": "Escalating",
   "common.cleared": "Cleared",
   "common.needsAction": "Needs action",
+  "common.acknowledged": "Acknowledged",
   "common.awaitingReview": "Awaiting review",
   "common.verifiedRecord": "Verified record",
   "common.flagged": "Flagged",
