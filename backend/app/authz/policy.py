@@ -1183,3 +1183,8 @@ def can_manage_cases_assign_and_escalate(role: str) -> bool:
 def can_read_audit_and_list_alerts(role: str) -> bool:
     """Return True if role can both read audit logs and list alerts."""
     return can_all(role, ("audit:read", "alert:list"))
+
+
+def get_roles_with_bureau_list() -> tuple[str, ...]:
+    """Return all roles permitted to list bureaus."""
+    return get_roles_with_action("bureau:list")
