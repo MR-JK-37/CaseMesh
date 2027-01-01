@@ -2272,3 +2272,8 @@ SEARCH_SORT_ORDERS = (
 def is_valid_search_sort_order(order: str | None) -> bool:
     """Return True if order matches supported search sort orders."""
     return order in SEARCH_SORT_ORDERS
+
+
+def get_all_search_sort_orders() -> tuple[str, ...]:
+    """Return all supported search sort orders."""
+    return SEARCH_SORT_ORDERS
