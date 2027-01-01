@@ -1290,3 +1290,8 @@ def strip_dots(value: str) -> str:
 def strip_commas(value: str) -> str:
     """Remove all comma characters from value."""
     return value.replace(",", "")
+
+
+def is_digits_only(value: str) -> bool:
+    """Return True if value is non-empty and contains only ASCII digits (0-9)."""
+    return bool(value) and all("0" <= ch <= "9" for ch in value)
