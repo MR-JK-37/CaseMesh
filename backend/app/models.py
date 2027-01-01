@@ -2290,3 +2290,8 @@ EXPORT_DELIMITERS = (
 def is_valid_export_delimiter(delimiter: str | None) -> bool:
     """Return True if delimiter matches supported tabular export delimiters."""
     return delimiter in EXPORT_DELIMITERS
+
+
+def get_all_export_delimiters() -> tuple[str, ...]:
+    """Return all supported tabular export delimiters."""
+    return EXPORT_DELIMITERS
