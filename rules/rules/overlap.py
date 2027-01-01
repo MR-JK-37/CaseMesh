@@ -3127,3 +3127,15 @@ def get_candidate_districts_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty candidate district values."""
     return len({c.district.strip() for c in candidates if c.district and c.district.strip()})
+
+
+def get_match_reasons_count_map(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> dict[str, int]:
+    """Return mapping of trimmed non-empty match reason to match count."""
+    counts: dict[str, int] = {}
+    for m in matches:
+        if m.reason and m.reason.strip():
+            key = m.reason.strip()
+            counts[key] = counts.get(key, 0) + 1
+    return counts
