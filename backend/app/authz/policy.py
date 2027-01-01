@@ -1193,3 +1193,8 @@ def get_roles_with_bureau_list() -> tuple[str, ...]:
 def get_roles_with_region_list() -> tuple[str, ...]:
     """Return all roles permitted to list regions."""
     return get_roles_with_action("region:list")
+
+
+def can_manage_overlaps_confirm_and_dismiss(role: str) -> bool:
+    """Return True if role can both confirm and dismiss overlap flags."""
+    return can_all(role, ("overlap:confirm", "overlap:dismiss"))
