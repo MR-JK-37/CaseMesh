@@ -1295,3 +1295,8 @@ def strip_commas(value: str) -> str:
 def is_digits_only(value: str) -> bool:
     """Return True if value is non-empty and contains only ASCII digits (0-9)."""
     return bool(value) and all("0" <= ch <= "9" for ch in value)
+
+
+def is_letters_only(value: str) -> bool:
+    """Return True if value is non-empty and contains only ASCII letters (A-Z, a-z)."""
+    return bool(value) and all(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in value)
