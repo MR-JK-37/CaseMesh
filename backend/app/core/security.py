@@ -1285,3 +1285,8 @@ def count_lowercase(value: str) -> int:
 def strip_dots(value: str) -> str:
     """Remove all period characters from value."""
     return value.replace(".", "")
+
+
+def strip_commas(value: str) -> str:
+    """Remove all comma characters from value."""
+    return value.replace(",", "")
