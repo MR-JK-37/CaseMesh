@@ -761,3 +761,7 @@ export function getIconSizeSmValue(): number {
 export function getIconSizeMdValue(): number {
   return 20;
 }
+
+export function getIconSizeLgValue(): number {
+  return 24;
+}
