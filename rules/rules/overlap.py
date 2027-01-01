@@ -3161,3 +3161,10 @@ def has_all_matches_with_reason(
     if not target or not matches:
         return False
     return all(m.reason == target for m in matches)
+
+
+def get_case_matter_types_unique_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return count of unique trimmed non-empty matter_type values across cases."""
+    return len({c.matter_type.strip() for c in cases if c.matter_type and c.matter_type.strip()})
