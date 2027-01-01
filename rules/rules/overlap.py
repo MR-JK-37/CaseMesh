@@ -3139,3 +3139,14 @@ def get_match_reasons_count_map(
             key = m.reason.strip()
             counts[key] = counts.get(key, 0) + 1
     return counts
+
+
+def has_any_match_with_reason(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> bool:
+    """Return True if at least one resolution match matches the trimmed reason."""
+    target = reason.strip()
+    if not target:
+        return False
+    return any(m.reason == target for m in matches)
