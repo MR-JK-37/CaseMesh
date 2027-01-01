@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_candidate_districts_unique_count,
     get_candidate_states_unique_count,
     has_any_case_with_bureau,
     has_any_case_with_matter_type,
@@ -3304,3 +3305,11 @@ def test_get_candidate_states_unique_count():
     c3 = InstitutionCandidate(institution_id="i3", name="C", state="Kerala")
     c4 = InstitutionCandidate(institution_id="i4", name="D", state=None)
     assert get_candidate_states_unique_count([c1, c2, c3, c4]) == 2
+
+
+def test_get_candidate_districts_unique_count():
+    c1 = InstitutionCandidate(institution_id="i1", name="A", district="Pune")
+    c2 = InstitutionCandidate(institution_id="i2", name="B", district=" Pune ")
+    c3 = InstitutionCandidate(institution_id="i3", name="C", district="Nagpur")
+    c4 = InstitutionCandidate(institution_id="i4", name="D", district="")
+    assert get_candidate_districts_unique_count([c1, c2, c3, c4]) == 2
