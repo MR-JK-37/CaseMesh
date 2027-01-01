@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    has_all_matches_with_reason,
     has_any_match_with_reason,
     get_match_reasons_count_map,
     get_candidate_districts_unique_count,
@@ -3330,3 +3331,12 @@ def test_has_any_match_with_reason():
     assert has_any_match_with_reason([m1, m2], " exact ") is True
     assert has_any_match_with_reason([m1, m2], "alias") is False
     assert has_any_match_with_reason([m1], "") is False
+
+
+def test_has_all_matches_with_reason():
+    m1 = ResolutionMatch(institution_id="i1", score=1.0, reason="exact")
+    m2 = ResolutionMatch(institution_id="i2", score=0.9, reason="exact")
+    m3 = ResolutionMatch(institution_id="i3", score=0.7, reason="fuzzy")
+    assert has_all_matches_with_reason([m1, m2], " exact ") is True
+    assert has_all_matches_with_reason([m1, m3], "exact") is False
+    assert has_all_matches_with_reason([], "exact") is False
