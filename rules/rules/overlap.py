@@ -3175,3 +3175,10 @@ def get_case_bureau_ids_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty bureau_id values across cases."""
     return len({c.bureau_id.strip() for c in cases if c.bureau_id and c.bureau_id.strip()})
+
+
+def get_case_ids_unique_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return count of unique trimmed non-empty case_id values across cases."""
+    return len({c.case_id.strip() for c in cases if c.case_id and c.case_id.strip()})
