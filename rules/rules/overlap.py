@@ -3120,3 +3120,10 @@ def get_candidate_states_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty candidate state values."""
     return len({c.state.strip() for c in candidates if c.state and c.state.strip()})
+
+
+def get_candidate_districts_unique_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Return count of unique trimmed non-empty candidate district values."""
+    return len({c.district.strip() for c in candidates if c.district and c.district.strip()})
