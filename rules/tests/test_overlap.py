@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_match_reasons_count_map,
     get_candidate_districts_unique_count,
     get_candidate_states_unique_count,
     has_any_case_with_bureau,
@@ -3313,3 +3314,10 @@ def test_get_candidate_districts_unique_count():
     c3 = InstitutionCandidate(institution_id="i3", name="C", district="Nagpur")
     c4 = InstitutionCandidate(institution_id="i4", name="D", district="")
     assert get_candidate_districts_unique_count([c1, c2, c3, c4]) == 2
+
+
+def test_get_match_reasons_count_map():
+    m1 = ResolutionMatch(institution_id="i1", score=1.0, reason="exact")
+    m2 = ResolutionMatch(institution_id="i2", score=0.9, reason=" exact ")
+    m3 = ResolutionMatch(institution_id="i3", score=0.7, reason="fuzzy")
+    assert get_match_reasons_count_map([m1, m2, m3]) == {"exact": 2, "fuzzy": 1}
