@@ -2277,3 +2277,16 @@ def is_valid_search_sort_order(order: str | None) -> bool:
 def get_all_search_sort_orders() -> tuple[str, ...]:
     """Return all supported search sort orders."""
     return SEARCH_SORT_ORDERS
+
+
+EXPORT_DELIMITERS = (
+    ",",
+    ";",
+    "\t",
+    "|",
+)
+
+
+def is_valid_export_delimiter(delimiter: str | None) -> bool:
+    """Return True if delimiter matches supported tabular export delimiters."""
+    return delimiter in EXPORT_DELIMITERS
