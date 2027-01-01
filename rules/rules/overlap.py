@@ -3113,3 +3113,10 @@ def has_any_case_with_bureau(
     if not target:
         return False
     return any(c.bureau_id == target for c in cases)
+
+
+def get_candidate_states_unique_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Return count of unique trimmed non-empty candidate state values."""
+    return len({c.state.strip() for c in candidates if c.state and c.state.strip()})
