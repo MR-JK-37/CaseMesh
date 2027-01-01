@@ -765,3 +765,7 @@ export function getIconSizeMdValue(): number {
 export function getIconSizeLgValue(): number {
   return 24;
 }
+
+export function getBadgeHeightSmValue(): number {
+  return 18;
+}
