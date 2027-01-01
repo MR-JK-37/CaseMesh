@@ -2259,3 +2259,16 @@ def is_valid_report_refresh_interval(interval: str | None) -> bool:
 def get_all_report_refresh_intervals() -> tuple[str, ...]:
     """Return all supported report refresh intervals."""
     return REPORT_REFRESH_INTERVALS
+
+
+SEARCH_SORT_ORDERS = (
+    "relevance",
+    "newest",
+    "oldest",
+    "priority_desc",
+)
+
+
+def is_valid_search_sort_order(order: str | None) -> bool:
+    """Return True if order matches supported search sort orders."""
+    return order in SEARCH_SORT_ORDERS
