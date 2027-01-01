@@ -3150,3 +3150,14 @@ def has_any_match_with_reason(
     if not target:
         return False
     return any(m.reason == target for m in matches)
+
+
+def has_all_matches_with_reason(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+    reason: str,
+) -> bool:
+    """Return True if matches is non-empty and every match has the trimmed reason."""
+    target = reason.strip()
+    if not target or not matches:
+        return False
+    return all(m.reason == target for m in matches)
