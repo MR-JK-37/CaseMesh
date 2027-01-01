@@ -757,3 +757,7 @@ export function getHighlightFadeMsValue(): number {
 export function getIconSizeSmValue(): number {
   return 16;
 }
+
+export function getIconSizeMdValue(): number {
+  return 20;
+}
