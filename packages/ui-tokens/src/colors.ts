@@ -203,3 +203,7 @@ export function getOutlineDarkColor(): string {
 export function getInkMutedLightColor(): string {
   return inkMuted.light;
 }
+
+export function getInkMutedDarkColor(): string {
+  return inkMuted.dark;
+}
