@@ -1280,3 +1280,8 @@ def count_uppercase(value: str) -> int:
 def count_lowercase(value: str) -> int:
     """Count lowercase ASCII letters (a-z) in value."""
     return sum(1 for ch in value if "a" <= ch <= "z")
+
+
+def strip_dots(value: str) -> str:
+    """Remove all period characters from value."""
+    return value.replace(".", "")
