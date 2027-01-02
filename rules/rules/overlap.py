@@ -3182,3 +3182,10 @@ def get_case_ids_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty case_id values across cases."""
     return len({c.case_id.strip() for c in cases if c.case_id and c.case_id.strip()})
+
+
+def get_candidate_names_unique_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Return count of unique trimmed non-empty candidate name values."""
+    return len({c.name.strip() for c in candidates if c.name and c.name.strip()})
