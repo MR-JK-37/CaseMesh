@@ -3224,3 +3224,14 @@ def get_case_external_refs_total_count(
 ) -> int:
     """Return total count of non-empty trimmed external references across all cases."""
     return sum(1 for c in cases for r in c.external_refs if r and r.strip())
+
+
+def has_all_cases_with_matter_type(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    matter_type: str,
+) -> bool:
+    """Return True if cases is non-empty and every case matches the trimmed matter_type."""
+    target = matter_type.strip()
+    if not target or not cases:
+        return False
+    return all(c.matter_type == target for c in cases)
