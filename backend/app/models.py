@@ -2295,3 +2295,19 @@ def is_valid_export_delimiter(delimiter: str | None) -> bool:
 def get_all_export_delimiters() -> tuple[str, ...]:
     """Return all supported tabular export delimiters."""
     return EXPORT_DELIMITERS
+
+
+NOTIFICATION_DIGEST_DAYS = (
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+)
+
+
+def is_valid_notification_digest_day(day: str | None) -> bool:
+    """Return True if day matches supported notification digest days."""
+    return day in NOTIFICATION_DIGEST_DAYS
