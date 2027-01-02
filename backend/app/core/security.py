@@ -1315,3 +1315,8 @@ def strip_quotes(value: str) -> str:
 def is_blank_string(value: str | None) -> bool:
     """Return True if value is None, empty, or contains only whitespace."""
     return value is None or not value.strip()
+
+
+def has_leading_or_trailing_space(value: str) -> bool:
+    """Return True if value starts or ends with whitespace."""
+    return bool(value) and (value[0].isspace() or value[-1].isspace())
