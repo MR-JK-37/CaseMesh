@@ -2329,3 +2329,8 @@ APPROVAL_DECISION_TYPES = (
 def is_valid_approval_decision_type(decision: str | None) -> bool:
     """Return True if decision matches supported approval decision types."""
     return decision in APPROVAL_DECISION_TYPES
+
+
+def get_all_approval_decision_types() -> tuple[str, ...]:
+    """Return all supported approval decision types."""
+    return APPROVAL_DECISION_TYPES
