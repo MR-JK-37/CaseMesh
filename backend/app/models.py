@@ -2311,3 +2311,8 @@ NOTIFICATION_DIGEST_DAYS = (
 def is_valid_notification_digest_day(day: str | None) -> bool:
     """Return True if day matches supported notification digest days."""
     return day in NOTIFICATION_DIGEST_DAYS
+
+
+def get_all_notification_digest_days() -> tuple[str, ...]:
+    """Return all supported notification digest days."""
+    return NOTIFICATION_DIGEST_DAYS
