@@ -3196,3 +3196,10 @@ def get_candidate_permanent_ids_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty candidate permanent_id values."""
     return len({c.permanent_id.strip() for c in candidates if c.permanent_id and c.permanent_id.strip()})
+
+
+def get_candidate_institution_ids_unique_count(
+    candidates: list[InstitutionCandidate] | tuple[InstitutionCandidate, ...],
+) -> int:
+    """Return count of unique trimmed non-empty institution_id values across candidates."""
+    return len({c.institution_id.strip() for c in candidates if c.institution_id and c.institution_id.strip()})
