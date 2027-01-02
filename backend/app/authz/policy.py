@@ -1203,3 +1203,8 @@ def can_manage_overlaps_confirm_and_dismiss(role: str) -> bool:
 def can_read_users_and_bureaus(role: str) -> bool:
     """Return True if role can both read users and list bureaus."""
     return can_all(role, ("user:read", "bureau:list"))
+
+
+def get_roles_with_institution_list() -> tuple[str, ...]:
+    """Return all roles permitted to list institutions."""
+    return get_roles_with_action("institution:list")
