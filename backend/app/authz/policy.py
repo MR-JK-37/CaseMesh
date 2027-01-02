@@ -1213,3 +1213,8 @@ def get_roles_with_institution_list() -> tuple[str, ...]:
 def get_roles_with_institution_read() -> tuple[str, ...]:
     """Return all roles permitted to read institution records."""
     return get_roles_with_action("institution:read")
+
+
+def can_manage_cases_dispose_and_reopen(role: str) -> bool:
+    """Return True if role can both dispose and reopen cases."""
+    return can_all(role, ("case:dispose", "case:reopen"))
