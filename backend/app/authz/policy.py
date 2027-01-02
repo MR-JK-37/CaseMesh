@@ -1218,3 +1218,8 @@ def get_roles_with_institution_read() -> tuple[str, ...]:
 def can_manage_cases_dispose_and_reopen(role: str) -> bool:
     """Return True if role can both dispose and reopen cases."""
     return can_all(role, ("case:dispose", "case:reopen"))
+
+
+def can_list_bureaus_and_regions(role: str) -> bool:
+    """Return True if role can both list bureaus and list regions."""
+    return can_all(role, ("bureau:list", "region:list"))
