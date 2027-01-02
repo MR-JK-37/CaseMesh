@@ -777,3 +777,7 @@ export function getBadgeHeightMdValue(): number {
 export function getBadgeHeightLgValue(): number {
   return 26;
 }
+
+export function getButtonHeightSmValue(): number {
+  return 32;
+}
