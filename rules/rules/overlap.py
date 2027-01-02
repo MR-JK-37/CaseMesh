@@ -3235,3 +3235,14 @@ def has_all_cases_with_matter_type(
     if not target or not cases:
         return False
     return all(c.matter_type == target for c in cases)
+
+
+def has_all_cases_with_bureau(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+    bureau_id: str,
+) -> bool:
+    """Return True if cases is non-empty and every case matches the trimmed bureau_id."""
+    target = bureau_id.strip()
+    if not target or not cases:
+        return False
+    return all(c.bureau_id == target for c in cases)
