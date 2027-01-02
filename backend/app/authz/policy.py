@@ -1208,3 +1208,8 @@ def can_read_users_and_bureaus(role: str) -> bool:
 def get_roles_with_institution_list() -> tuple[str, ...]:
     """Return all roles permitted to list institutions."""
     return get_roles_with_action("institution:list")
+
+
+def get_roles_with_institution_read() -> tuple[str, ...]:
+    """Return all roles permitted to read institution records."""
+    return get_roles_with_action("institution:read")
