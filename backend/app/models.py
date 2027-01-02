@@ -2316,3 +2316,16 @@ def is_valid_notification_digest_day(day: str | None) -> bool:
 def get_all_notification_digest_days() -> tuple[str, ...]:
     """Return all supported notification digest days."""
     return NOTIFICATION_DIGEST_DAYS
+
+
+APPROVAL_DECISION_TYPES = (
+    "approved",
+    "rejected",
+    "deferred",
+    "returned",
+)
+
+
+def is_valid_approval_decision_type(decision: str | None) -> bool:
+    """Return True if decision matches supported approval decision types."""
+    return decision in APPROVAL_DECISION_TYPES
