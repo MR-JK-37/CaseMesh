@@ -3217,3 +3217,10 @@ def get_match_reasons_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty match reason values."""
     return len({m.reason.strip() for m in matches if m.reason and m.reason.strip()})
+
+
+def get_case_external_refs_total_count(
+    cases: list[CaseFacts] | tuple[CaseFacts, ...],
+) -> int:
+    """Return total count of non-empty trimmed external references across all cases."""
+    return sum(1 for c in cases for r in c.external_refs if r and r.strip())
