@@ -43,6 +43,7 @@ from rules.overlap import (
     count_unique_institutions_in_matches,
     create_case_facts,
     filter_candidates_by_min_score,
+    get_case_external_refs_total_count,
     get_match_reasons_unique_count,
     get_match_institution_ids_unique_count,
     get_candidate_institution_ids_unique_count,
@@ -3408,3 +3409,10 @@ def test_get_match_reasons_unique_count():
     m2 = ResolutionMatch(institution_id="i2", score=0.9, reason=" exact ")
     m3 = ResolutionMatch(institution_id="i3", score=0.7, reason="fuzzy")
     assert get_match_reasons_unique_count([m1, m2, m3]) == 2
+
+
+def test_get_case_external_refs_total_count():
+    now = dt.datetime(2026, 1, 10, tzinfo=dt.timezone.utc)
+    c1 = CaseFacts(case_id="c1", bureau_id="b1", matter_type="admission", external_refs=("R1", " ", "R2"), description=None, received_at=now)
+    c2 = CaseFacts(case_id="c2", bureau_id="b1", matter_type="exam", external_refs=("R3",), description=None, received_at=now)
+    assert get_case_external_refs_total_count([c1, c2]) == 3
