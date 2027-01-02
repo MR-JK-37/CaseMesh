@@ -78,6 +78,7 @@
   "common.cleared": "Cleared",
   "common.needsAction": "Needs action",
   "common.acknowledged": "Acknowledged",
+  "common.escalatedNotice": "Escalated notice",
   "common.unassigned": "Unassigned",
   "common.awaitingReview": "Awaiting review",
   "common.verifiedRecord": "Verified record",
