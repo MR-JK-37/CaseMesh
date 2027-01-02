@@ -3210,3 +3210,10 @@ def get_match_institution_ids_unique_count(
 ) -> int:
     """Return count of unique trimmed non-empty institution_id values across matches."""
     return len({m.institution_id.strip() for m in matches if m.institution_id and m.institution_id.strip()})
+
+
+def get_match_reasons_unique_count(
+    matches: list[ResolutionMatch] | tuple[ResolutionMatch, ...],
+) -> int:
+    """Return count of unique trimmed non-empty match reason values."""
+    return len({m.reason.strip() for m in matches if m.reason and m.reason.strip()})
