@@ -207,3 +207,7 @@ export function getInkMutedLightColor(): string {
 export function getInkMutedDarkColor(): string {
   return inkMuted.dark;
 }
+
+export function getSurfaceLightZeroColor(): string {
+  return surface.light["0"];
+}
