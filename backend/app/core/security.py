@@ -1300,3 +1300,8 @@ def is_digits_only(value: str) -> bool:
 def is_letters_only(value: str) -> bool:
     """Return True if value is non-empty and contains only ASCII letters (A-Z, a-z)."""
     return bool(value) and all(("a" <= ch <= "z") or ("A" <= ch <= "Z") for ch in value)
+
+
+def strip_semicolons(value: str) -> str:
+    """Remove all semicolon characters from value."""
+    return value.replace(";", "")
