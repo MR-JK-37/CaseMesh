@@ -1305,3 +1305,8 @@ def is_letters_only(value: str) -> bool:
 def strip_semicolons(value: str) -> str:
     """Remove all semicolon characters from value."""
     return value.replace(";", "")
+
+
+def strip_quotes(value: str) -> str:
+    """Remove single and double quote characters from value."""
+    return value.replace("'", "").replace('"', "")
