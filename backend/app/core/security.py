@@ -1310,3 +1310,8 @@ def strip_semicolons(value: str) -> str:
 def strip_quotes(value: str) -> str:
     """Remove single and double quote characters from value."""
     return value.replace("'", "").replace('"', "")
+
+
+def is_blank_string(value: str | None) -> bool:
+    """Return True if value is None, empty, or contains only whitespace."""
+    return value is None or not value.strip()
